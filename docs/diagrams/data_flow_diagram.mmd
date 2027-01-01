@@ -1,0 +1,21 @@
+flowchart TD
+    Citizen([Citizen / User]) -->|1.0 Natural Language Query in Tamil or English| P1[1. Language ID & Input Preprocessing]
+    P1 -->|Query Text + Detected Language| P2[2. Cross-Lingual Domain Expansion]
+    
+    Glossary[(Domain Glossary DB)] -->|Tamil/English Term Pairs| P2
+    P2 -->|Expanded Bilingual Query| P3[3. Dense Vector Retrieval]
+    
+    Chroma[(ChromaDB Embeddings)] <-->|Cosine Search & Metadata Filter| P3
+    P3 -->|Top-k Evidence Passages + Page Citations| P4{4. Evidence Sufficiency Gate}
+    
+    P4 -->|Top Similarity < 0.38 or OOD| AbstainMsg[Generate Evidence-Aware Abstention Notice]
+    AbstainMsg -->|Explain Missing Information| Citizen
+    
+    P4 -->|Score >= 0.38| P5[5. Evidence-Grounded Answer Synthesis]
+    P5 -->|Generated Answer Text| P6[6. Atomic Claim Decomposition]
+    
+    P6 -->|Ordered List of Claims| P7[7. NLI Entailment & Numerical Alignment]
+    P3 -.->|Retrieved Passages| P7
+    
+    P7 -->|Supported / Partial / Contradicted Badges| P8[8. Response Formulation]
+    P8 -->|Ground-Truth Citations + Verified Claims| Citizen

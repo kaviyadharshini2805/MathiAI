@@ -1,0 +1,92 @@
+erDiagram
+    USERS ||--o{ CONVERSATIONS : initiates
+    USERS ||--o{ ELIGIBILITY_ASSESSMENTS : performs
+    SCHEMES ||--|{ GOVERNMENT_DOCUMENTS : specifies
+    SCHEMES ||--o{ ELIGIBILITY_RULES : defines
+    SCHEMES ||--o{ ELIGIBILITY_ASSESSMENTS : assesses
+    SCHEMES ||--o{ CONTRADICTIONS : has_conflicts
+    GOVERNMENT_DOCUMENTS ||--|{ DOCUMENT_CHUNKS : contains
+    GOVERNMENT_DOCUMENTS ||--o| GOVERNMENT_DOCUMENTS : supersedes
+    CONVERSATIONS ||--|{ CHAT_MESSAGES : contains
+    CHAT_MESSAGES ||--o{ VERIFIED_CLAIMS : verifies
+
+    USERS {
+        string id PK
+        string email
+        string hashed_password
+        string role
+        string preferred_language
+    }
+
+    SCHEMES {
+        string id PK
+        string code
+        string title_en
+        string title_ta
+        string category
+        string jurisdiction
+        string department
+        string official_portal_url
+    }
+
+    GOVERNMENT_DOCUMENTS {
+        string id PK
+        string scheme_id FK
+        string document_number
+        string version
+        date publication_date
+        date effective_date
+        string status
+        string superseded_by_id FK
+        string file_hash_sha256
+    }
+
+    DOCUMENT_CHUNKS {
+        string id PK
+        string document_id FK
+        int page_number
+        int chunk_index
+        text content
+        string language
+    }
+
+    ELIGIBILITY_RULES {
+        string id PK
+        string scheme_id FK
+        string rule_name
+        string attribute_name
+        string operator
+        text target_value
+        boolean is_mandatory
+        string source_doc_id FK
+        int source_page
+    }
+
+    CONTRADICTIONS {
+        string id PK
+        string scheme_id FK
+        string primary_doc_id FK
+        string conflicting_doc_id FK
+        string topic
+        text primary_passage
+        text conflicting_passage
+        string resolution_status
+    }
+
+    CHAT_MESSAGES {
+        string id PK
+        string conversation_id FK
+        string sender
+        text content
+        boolean is_abstained
+    }
+
+    VERIFIED_CLAIMS {
+        string id PK
+        string chat_message_id FK
+        text claim_text
+        string verification_status
+        float confidence_score
+        string source_doc_number
+        int source_page
+    }

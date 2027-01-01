@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    actor Citizen as Citizen / Student / Farmer
+    participant UI as React Frontend
+    participant API as FastAPI Router
+    participant Lang as Cross-Lingual Service
+    participant Vector as ChromaDB & Embedder
+    participant LLM as Grounded Generator
+    participant Verifier as Claim NLI Verifier
+    participant Rules as Deterministic Rule Engine
+    participant DB as Relational Database
+
+    Citizen->>UI: Types question ("புதுமைப் பெண் திட்டத்தின் கல்வி உதவித்தொகை எவ்வளவு?")
+    UI->>API: POST /api/v1/chat {query, preferred_language: 'ta'}
+    API->>Lang: detect_language(query) -> 'ta'
+    API->>Lang: expand_cross_lingual_query(query, 'ta')
+    Lang-->>API: Expanded bilingual representation
+    API->>Vector: search(expanded_query, top_k=4, prefer_active=True)
+    Vector-->>API: Returns active G.O. chunks with exact page numbers
+    API->>API: AbstentionEngine.evaluate_abstention(query, passages)
+    API->>LLM: generate_response(query, evidence_chunks, lang='ta')
+    LLM-->>API: Synthesizes preliminary grounded answer
+    API->>Verifier: extract_atomic_claims(answer)
+    loop For each proposition
+        Verifier->>Verifier: Cosine Entailment + Numerical Match
+        Verifier->>Verifier: Assign SUPPORTED / PARTIAL / CONTRADICTED
+    end
+    Verifier-->>API: Verified claims list with confidence & excerpts
+    API->>DB: Store conversation & verified claims history
+    API-->>UI: ChatResponse (response_text, verified_claims, citations)
+    UI-->>Citizen: Renders response with interactive claim badges and page references

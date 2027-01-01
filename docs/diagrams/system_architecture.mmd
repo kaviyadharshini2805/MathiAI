@@ -1,0 +1,57 @@
+graph TB
+    subgraph ClientLayer["1. Client & Presentation Layer (React + TypeScript + Tailwind)"]
+        UI_Chat["Multilingual Conversational Interface<br/>(Tamil / English / Hindi)"]
+        UI_Claims["Claim Verification Badge Viewer<br/>(Supported / Partial / Contradicted)"]
+        UI_Elig["Deterministic Eligibility Assessment Wizard"]
+        UI_Docs["PDF Document Viewer & Version Timeline"]
+        UI_Admin["Knowledge Governance & Quality Dashboard"]
+    end
+
+    subgraph APILayer["2. API Gateway & Microservice Layer (FastAPI)"]
+        Router["FastAPI REST Router & Pydantic Validation"]
+        AuthService["JWT Security & Role-Based Auth (Citizen / Admin)"]
+        LangService["Language Identification & Domain Glossary Expansion"]
+    end
+
+    subgraph LogicLayer["3. Core AI/ML & Research Engines"]
+        subgraph RetrievalEng["Cross-Lingual Semantic Retrieval Engine"]
+            Embedder["Multilingual Transformer Embedder<br/>(Sentence-Transformers all-MiniLM-L6-v2)"]
+            ChromaStore[("ChromaDB Vector Store<br/>(Cosine Space + Page Metadata)")]
+            Filter["Active Policy & Metadata Filter<br/>(status != 'superseded')"]
+        end
+
+        subgraph GenEng["Evidence-Strict Generator"]
+            LLMInterface["Configurable LLM Provider<br/>(Gemini 1.5 Flash / Local Grounded Fallback)"]
+            PromptTemplate["Strict Evidence Injection Template"]
+        end
+
+        subgraph VerifierEng["Claim-Level NLI Verification Engine"]
+            ClaimSplitter["Atomic Proposition Extractor<br/>(Sentence Tokenizer + Clause Splitter)"]
+            NLIChecker["Natural Language Inference Engine<br/>(Cosine Entailment + Numerical Validator)"]
+            AbstentionModule["Evidence-Aware Abstention Gate<br/>(Calibrated Thresholding)"]
+        end
+
+        subgraph ReasoningEng["Deterministic Symbolic Reasoners"]
+            PredicateEngine["Structured Eligibility Rule Engine<br/>(3-Valued Predicate Logic)"]
+            ContradictionModule["Cross-Document Conflict Detector<br/>(Effective-Date Authority Resolver)"]
+            VersionGraph["Temporal Document Version Graph"]
+        end
+    end
+
+    subgraph StorageLayer["4. Persistent Data & Knowledge Store"]
+        RelDB[("Relational Database (SQLite / PostgreSQL)<br/>Schemes, Documents, Rules, Contradictions")]
+        PDFStore["Authentic Multi-Page Government PDF Corpus<br/>(Tamil Nadu & Central Pilot Schemes)"]
+    end
+
+    %% Flow Connections
+    ClientLayer <-->|REST API JSON| APILayer
+    Router --> LangService
+    Router --> AuthService
+    LangService --> RetrievalEng
+    RetrievalEng --> GenEng
+    GenEng --> VerifierEng
+    VerifierEng --> Router
+    Router <--> ReasoningEng
+    ReasoningEng <--> RelDB
+    RetrievalEng <--> RelDB
+    PDFStore --> RetrievalEng

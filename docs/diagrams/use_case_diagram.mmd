@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph Actors
+        Citizen["Citizen / Student / Farmer"]
+        Admin["System Administrator / Policy Analyst"]
+    end
+
+    subgraph CitizenUseCases["Citizen Public Services"]
+        UC1["Search Welfare Schemes (Category / State)"]
+        UC2["Ask Natural Language Questions (Tamil / English)"]
+        UC3["Inspect Claim-Level Verification Evidence"]
+        UC4["Screen Scheme Eligibility Deterministically"]
+        UC5["View Official PDF Government Orders & Citations"]
+        UC6["Review Superseded Policy Amendments"]
+    end
+
+    subgraph AdminUseCases["Administrative Governance"]
+        UC7["Upload Authentic Government Orders (PDF)"]
+        UC8["Inspect Cross-Document Policy Contradictions"]
+        UC9["Monitor Knowledge Base Quality Metrics"]
+        UC10["Manage Scheme Metadata & Structured Conditions"]
+    end
+
+    Citizen --> UC1
+    Citizen --> UC2
+    Citizen --> UC3
+    Citizen --> UC4
+    Citizen --> UC5
+    Citizen --> UC6
+
+    Admin --> UC7
+    Admin --> UC8
+    Admin --> UC9
+    Admin --> UC10
