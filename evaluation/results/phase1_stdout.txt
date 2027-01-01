@@ -1,0 +1,65 @@
+Loading embedding model: sentence-transformers/all-MiniLM-L6-v2 (Device: cpu)...
+Embedding model loaded successfully. Dimension: 384
+============================================================================================
+REPRODUCIBLE BENCHMARK SUITE (PHASE 1) — MEASURED VALUES ONLY
+============================================================================================
+Timestamp (UTC): 2027-01-01T11:24:28.915885+00:00
+Queries loaded:  80 (60 dev, 20 test, 9 needs_review)
+Embedding model: sentence-transformers/all-MiniLM-L6-v2 (local_files_only=True)
+LLM configured:  GEMINI_API_KEY=NOT SET (offline extractive fallback)
+OOD threshold:   0.38
+
+Running 5 warm-up queries before timing...
+
+--- RETRIEVAL ABLATION BY SPLIT (95% bootstrap CI, 1000 resamples) ---
+
+[Split: ALL]
+Config                | P@1                        | P@3                        | MRR                      | Page@1                     | Med/p95 ms
+-------------------------------------------------------------------------------------------------------------------------------------------------
+dense_only            |  50.8% [38.5-61.5%] (n=65) |  75.4% [64.6-86.2%] (n=65) | 0.613 [0.502-0.705] (n=65) |  44.6% [32.3-56.9%] (n=65) | 16.5 / 19.8
+version_filter_only   |  60.0% [47.7-70.8%] (n=65) |  76.9% [66.1-86.2%] (n=65) | 0.669 [0.554-0.769] (n=65) |  52.3% [40.0-64.6%] (n=65) | 17.6 / 21.3
+glossary_only         |  67.7% [55.4-78.5%] (n=65) |  89.2% [81.5-96.9%] (n=65) | 0.769 [0.682-0.856] (n=65) |  58.5% [46.2-70.8%] (n=65) | 15.5 / 19.7
+full_pipeline         |  80.0% [69.2-89.2%] (n=65) |  89.2% [81.5-96.9%] (n=65) | 0.836 [0.749-0.918] (n=65) |  69.2% [58.5-80.0%] (n=65) | 18.2 / 22.8
+
+[Split: DEV]
+Config                | P@1                        | P@3                        | MRR                      | Page@1                     | Med/p95 ms
+-------------------------------------------------------------------------------------------------------------------------------------------------
+dense_only            |  51.0% [36.7-65.3%] (n=49) |  77.5% [65.3-87.8%] (n=49) | 0.622 [0.503-0.735] (n=49) |  44.9% [32.6-59.2%] (n=49) | 16.5 / 19.0
+version_filter_only   |  61.2% [46.9-75.5%] (n=49) |  79.6% [67.3-89.8%] (n=49) | 0.687 [0.571-0.803] (n=49) |  53.1% [40.8-67.3%] (n=49) | 17.6 / 23.6
+glossary_only         |  67.3% [55.1-79.6%] (n=49) |  89.8% [81.6-98.0%] (n=49) | 0.765 [0.670-0.861] (n=49) |  59.2% [44.9-73.5%] (n=49) | 15.5 / 19.0
+full_pipeline         |  77.5% [65.3-89.8%] (n=49) |  89.8% [81.6-98.0%] (n=49) | 0.823 [0.728-0.915] (n=49) |  67.3% [53.1-81.6%] (n=49) | 17.9 / 23.1
+
+[Split: TEST]
+Config                | P@1                        | P@3                        | MRR                      | Page@1                     | Med/p95 ms
+-------------------------------------------------------------------------------------------------------------------------------------------------
+dense_only            |  50.0% [25.0-75.0%] (n=16) |  68.8% [43.8-87.5%] (n=16) | 0.583 [0.365-0.781] (n=16) |  43.8% [18.8-68.8%] (n=16) | 16.3 / 20.4
+version_filter_only   |  56.2% [31.2-81.2%] (n=16) |  68.8% [43.8-87.5%] (n=16) | 0.615 [0.385-0.833] (n=16) |  50.0% [25.0-68.9%] (n=16) | 17.3 / 19.4
+glossary_only         |  68.8% [49.8-93.8%] (n=16) |  87.5% [68.8-100.0%] (n=16) | 0.781 [0.594-0.938] (n=16) |  56.2% [31.2-81.2%] (n=16) | 15.5 / 19.7
+full_pipeline         |  87.5% [68.8-100.0%] (n=16) |  87.5% [68.8-100.0%] (n=16) | 0.875 [0.688-1.000] (n=16) |  75.0% [50.0-93.8%] (n=16) | 18.7 / 21.5
+
+--- FULL PIPELINE BY LANGUAGE (Hindi reported separately, small n) ---
+English (en)                 | P@1=100.0% [100.0-100.0%] (n=26) | P@3=100.0% [100.0-100.0%] (n=26) | MRR=1.000 [1.000-1.000] (n=26)
+Tamil pure (ta_in_domain)    | P@1= 54.5% [31.8-77.3%] (n=22) | P@3= 72.7% [54.5-90.9%] (n=22) | MRR=0.614 [0.439-0.803] (n=22)
+Tamil-English code-mix       | P@1= 80.0% [50.0-100.0%] (n=10) | P@3=100.0% [100.0-100.0%] (n=10) | MRR=0.883 [0.717-1.000] (n=10)
+Tamil all (ta)               | P@1= 61.8% [47.1-76.5%] (n=34) | P@3= 79.4% [64.7-91.2%] (n=34) | MRR=0.686 [0.544-0.819] (n=34)
+Hindi (hi) [SEPARATE]        | P@1=100.0% [100.0-100.0%] (n=5) | P@3=100.0% [100.0-100.0%] (n=5) | MRR=1.000 [1.000-1.000] (n=5)
+
+--- VERSION-TRAP & OOD ABSTENTION (REAL MEASURED VALUES) ---
+dense_only            | Superseded@1= 40.0% | OOD abstain (cosine<0.38 only)= 26.7% (non-kw= 30.8%) | with kw gate= 40.0%
+version_filter_only   | Superseded@1=  0.0% | OOD abstain (cosine<0.38 only)= 26.7% (non-kw= 30.8%) | with kw gate= 40.0%
+glossary_only         | Superseded@1= 50.0% | OOD abstain (cosine<0.38 only)= 26.7% (non-kw= 30.8%) | with kw gate= 40.0%
+full_pipeline         | Superseded@1=  0.0% | OOD abstain (cosine<0.38 only)= 26.7% (non-kw= 30.8%) | with kw gate= 40.0%
+
+--- COMPARATIVE EVALUATION SUMMARY (NO HARDCODED VALUES) ---
+Metric                             | Baseline LLM       | Dense-Only RAG     | Full Pipeline
+------------------------------------------------------------------------------------------------
+Hallucination Rate (LLM)           | N/A (not measured) | N/A (not measured) | N/A (no LLM key)
+Page Citation Accuracy @1          | N/A (not measured) |  44.6%             |  69.2%
+Eligibility Accuracy (6 cases)     | N/A (not measured) | N/A (not measured) | 100.0% (6/6)
+Avoid Superseded @1 (10 traps)     | N/A (not measured) |  60.0%             | 100.0%
+Cross-Lingual Recall@3 (Tamil)     | N/A (not measured) |  61.8%             |  79.4%
+OOD Abstention (cosine<0.38)       | N/A (not measured) |  26.7%             |  26.7%
+OOD Abstention (w/ kw gate)        | N/A (not measured) |  40.0%             |  40.0%
+Claim Check (exact / safe)         | N/A (not measured) | N/A (not measured) | 5/8 exact, 6/8 safe
+Contradiction DB Lookup            | N/A (not measured) | N/A (not measured) | 1/1
+============================================================================================

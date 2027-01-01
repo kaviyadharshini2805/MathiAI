@@ -1,0 +1,29 @@
+# Pinned runtime & test dependencies for the Government Schemes Assistant backend
+# Generated from pip freeze (filtered to app/test packages only)
+argon2-cffi==25.1.0
+bcrypt==4.0.1
+chromadb==0.4.22
+fastapi==0.139.0
+google-generativeai==0.8.6
+httpx==0.28.1
+matplotlib==3.11.0
+numpy==2.4.6
+openai==2.44.0
+passlib==1.7.4
+pydantic-settings==2.14.2
+pydantic==2.13.4
+pypdf==7.1.0
+pytest==9.1.1
+python-dotenv==1.0.1
+python-jose==3.5.0
+python-multipart==0.0.32
+reportlab==5.0.0
+requests==2.34.2
+scikit-learn==1.9.0
+scipy==1.17.1
+sentence-transformers==5.6.0
+SQLAlchemy==2.0.51
+starlette==1.3.1
+torch==2.12.1
+transformers==5.13.0
+uvicorn==0.49.0

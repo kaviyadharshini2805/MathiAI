@@ -1,0 +1,1923 @@
+{
+  "metadata": {
+    "timestamp_utc": "2027-01-01T11:24:35.252073+00:00",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "local_files_only": true,
+    "llm_configured": false,
+    "ood_similarity_threshold": 0.38,
+    "warmup_queries": 5,
+    "bootstrap_resamples": 1000,
+    "queries_csv": "evaluation/queries.csv",
+    "n_queries": 80,
+    "n_dev": 60,
+    "n_test": 20,
+    "n_needs_review": 9
+  },
+  "retrieval": {
+    "dense_only": {
+      "use_glossary": false,
+      "prefer_active": false,
+      "all": {
+        "n_total": 80,
+        "n_in_domain": 65,
+        "n_ood": 15,
+        "precision_at_1": {
+          "mean": 0.5077,
+          "ci_low": 0.3846,
+          "ci_high": 0.6154,
+          "n": 65
+        },
+        "precision_at_3": {
+          "mean": 0.7538,
+          "ci_low": 0.6462,
+          "ci_high": 0.8615,
+          "n": 65
+        },
+        "mrr": {
+          "mean": 0.6128,
+          "ci_low": 0.5025,
+          "ci_high": 0.7051,
+          "n": 65
+        },
+        "page_citation_at_1": {
+          "mean": 0.4462,
+          "ci_low": 0.3227,
+          "ci_high": 0.5692,
+          "n": 65
+        },
+        "page_citation_at_3": {
+          "mean": 0.6769,
+          "ci_low": 0.5538,
+          "ci_high": 0.785,
+          "n": 65
+        },
+        "latency": {
+          "mean_ms": 16.43,
+          "median_ms": 16.46,
+          "p95_ms": 19.78,
+          "n": 80
+        },
+        "version_traps": {
+          "n": 10,
+          "superseded_at_1_rate": 0.4,
+          "superseded_in_top3_rate": 0.6,
+          "avoided_superseded_at_1_rate": 0.6
+        },
+        "ood_abstention": {
+          "n": 15,
+          "n_without_ood_keyword": 13,
+          "cosine_only_rate": 0.2667,
+          "cosine_only_non_keyword_rate": 0.3077,
+          "with_keyword_gate_rate": 0.4
+        }
+      },
+      "dev": {
+        "n_total": 60,
+        "n_in_domain": 49,
+        "n_ood": 11,
+        "precision_at_1": {
+          "mean": 0.5102,
+          "ci_low": 0.3673,
+          "ci_high": 0.6531,
+          "n": 49
+        },
+        "precision_at_3": {
+          "mean": 0.7755,
+          "ci_low": 0.6531,
+          "ci_high": 0.8776,
+          "n": 49
+        },
+        "mrr": {
+          "mean": 0.6224,
+          "ci_low": 0.5034,
+          "ci_high": 0.7347,
+          "n": 49
+        },
+        "page_citation_at_1": {
+          "mean": 0.449,
+          "ci_low": 0.326,
+          "ci_high": 0.5918,
+          "n": 49
+        },
+        "page_citation_at_3": {
+          "mean": 0.7143,
+          "ci_low": 0.5714,
+          "ci_high": 0.8367,
+          "n": 49
+        },
+        "latency": {
+          "mean_ms": 16.3,
+          "median_ms": 16.5,
+          "p95_ms": 19.04,
+          "n": 60
+        },
+        "version_traps": {
+          "n": 8,
+          "superseded_at_1_rate": 0.375,
+          "superseded_in_top3_rate": 0.625,
+          "avoided_superseded_at_1_rate": 0.625
+        },
+        "ood_abstention": {
+          "n": 11,
+          "n_without_ood_keyword": 10,
+          "cosine_only_rate": 0.2727,
+          "cosine_only_non_keyword_rate": 0.3,
+          "with_keyword_gate_rate": 0.3636
+        }
+      },
+      "test": {
+        "n_total": 20,
+        "n_in_domain": 16,
+        "n_ood": 4,
+        "precision_at_1": {
+          "mean": 0.5,
+          "ci_low": 0.25,
+          "ci_high": 0.75,
+          "n": 16
+        },
+        "precision_at_3": {
+          "mean": 0.6875,
+          "ci_low": 0.4375,
+          "ci_high": 0.875,
+          "n": 16
+        },
+        "mrr": {
+          "mean": 0.5833,
+          "ci_low": 0.3646,
+          "ci_high": 0.7815,
+          "n": 16
+        },
+        "page_citation_at_1": {
+          "mean": 0.4375,
+          "ci_low": 0.1875,
+          "ci_high": 0.6875,
+          "n": 16
+        },
+        "page_citation_at_3": {
+          "mean": 0.5625,
+          "ci_low": 0.3125,
+          "ci_high": 0.8125,
+          "n": 16
+        },
+        "latency": {
+          "mean_ms": 16.8,
+          "median_ms": 16.34,
+          "p95_ms": 20.43,
+          "n": 20
+        },
+        "version_traps": {
+          "n": 2,
+          "superseded_at_1_rate": 0.5,
+          "superseded_in_top3_rate": 0.5,
+          "avoided_superseded_at_1_rate": 0.5
+        },
+        "ood_abstention": {
+          "n": 4,
+          "n_without_ood_keyword": 3,
+          "cosine_only_rate": 0.25,
+          "cosine_only_non_keyword_rate": 0.3333,
+          "with_keyword_gate_rate": 0.5
+        }
+      },
+      "by_language": {
+        "en": {
+          "n_total": 37,
+          "n_in_domain": 26,
+          "n_ood": 11,
+          "precision_at_1": {
+            "mean": 0.7692,
+            "ci_low": 0.5769,
+            "ci_high": 0.9231,
+            "n": 26
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "mrr": {
+            "mean": 0.8718,
+            "ci_low": 0.7821,
+            "ci_high": 0.9489,
+            "n": 26
+          },
+          "page_citation_at_1": {
+            "mean": 0.7308,
+            "ci_low": 0.5769,
+            "ci_high": 0.8846,
+            "n": 26
+          },
+          "page_citation_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "latency": {
+            "mean_ms": 15.64,
+            "median_ms": 14.89,
+            "p95_ms": 18.87,
+            "n": 37
+          },
+          "version_traps": {
+            "n": 8,
+            "superseded_at_1_rate": 0.5,
+            "superseded_in_top3_rate": 0.75,
+            "avoided_superseded_at_1_rate": 0.5
+          },
+          "ood_abstention": {
+            "n": 11,
+            "n_without_ood_keyword": 10,
+            "cosine_only_rate": 0.1818,
+            "cosine_only_non_keyword_rate": 0.2,
+            "with_keyword_gate_rate": 0.2727
+          }
+        },
+        "ta_all": {
+          "n_total": 38,
+          "n_in_domain": 34,
+          "n_ood": 4,
+          "precision_at_1": {
+            "mean": 0.3529,
+            "ci_low": 0.2059,
+            "ci_high": 0.5,
+            "n": 34
+          },
+          "precision_at_3": {
+            "mean": 0.6176,
+            "ci_low": 0.4412,
+            "ci_high": 0.7647,
+            "n": 34
+          },
+          "mrr": {
+            "mean": 0.4608,
+            "ci_low": 0.3186,
+            "ci_high": 0.6078,
+            "n": 34
+          },
+          "page_citation_at_1": {
+            "mean": 0.2941,
+            "ci_low": 0.1471,
+            "ci_high": 0.4706,
+            "n": 34
+          },
+          "page_citation_at_3": {
+            "mean": 0.5,
+            "ci_low": 0.3522,
+            "ci_high": 0.6478,
+            "n": 34
+          },
+          "latency": {
+            "mean_ms": 16.81,
+            "median_ms": 16.65,
+            "p95_ms": 18.86,
+            "n": 38
+          },
+          "version_traps": {
+            "n": 2,
+            "superseded_at_1_rate": 0.0,
+            "superseded_in_top3_rate": 0.0,
+            "avoided_superseded_at_1_rate": 1.0
+          },
+          "ood_abstention": {
+            "n": 4,
+            "n_without_ood_keyword": 3,
+            "cosine_only_rate": 0.5,
+            "cosine_only_non_keyword_rate": 0.6667,
+            "with_keyword_gate_rate": 0.75
+          }
+        },
+        "ta_pure": {
+          "n_total": 22,
+          "n_in_domain": 22,
+          "n_ood": 0,
+          "precision_at_1": {
+            "mean": 0.1818,
+            "ci_low": 0.0455,
+            "ci_high": 0.3636,
+            "n": 22
+          },
+          "precision_at_3": {
+            "mean": 0.4545,
+            "ci_low": 0.2727,
+            "ci_high": 0.6818,
+            "n": 22
+          },
+          "mrr": {
+            "mean": 0.2879,
+            "ci_low": 0.1364,
+            "ci_high": 0.4623,
+            "n": 22
+          },
+          "page_citation_at_1": {
+            "mean": 0.0909,
+            "ci_low": 0.0,
+            "ci_high": 0.2273,
+            "n": 22
+          },
+          "page_citation_at_3": {
+            "mean": 0.2727,
+            "ci_low": 0.0909,
+            "ci_high": 0.4545,
+            "n": 22
+          },
+          "latency": {
+            "mean_ms": 16.99,
+            "median_ms": 16.66,
+            "p95_ms": 18.94,
+            "n": 22
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null,
+            "superseded_in_top3_rate": null,
+            "avoided_superseded_at_1_rate": null
+          },
+          "ood_abstention": {
+            "n": 0,
+            "n_without_ood_keyword": 0,
+            "cosine_only_rate": null,
+            "cosine_only_non_keyword_rate": null,
+            "with_keyword_gate_rate": null
+          }
+        },
+        "ta_codemix": {
+          "n_total": 10,
+          "n_in_domain": 10,
+          "n_ood": 0,
+          "precision_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "mrr": {
+            "mean": 0.8833,
+            "ci_low": 0.7167,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "page_citation_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "page_citation_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "latency": {
+            "mean_ms": 17.23,
+            "median_ms": 17.14,
+            "p95_ms": 18.66,
+            "n": 10
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null,
+            "superseded_in_top3_rate": null,
+            "avoided_superseded_at_1_rate": null
+          },
+          "ood_abstention": {
+            "n": 0,
+            "n_without_ood_keyword": 0,
+            "cosine_only_rate": null,
+            "cosine_only_non_keyword_rate": null,
+            "with_keyword_gate_rate": null
+          }
+        },
+        "hi": {
+          "n_total": 5,
+          "n_in_domain": 5,
+          "n_ood": 0,
+          "precision_at_1": {
+            "mean": 0.2,
+            "ci_low": 0.0,
+            "ci_high": 0.6,
+            "n": 5
+          },
+          "precision_at_3": {
+            "mean": 0.4,
+            "ci_low": 0.0,
+            "ci_high": 0.8,
+            "n": 5
+          },
+          "mrr": {
+            "mean": 0.3,
+            "ci_low": 0.0,
+            "ci_high": 0.7,
+            "n": 5
+          },
+          "page_citation_at_1": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n": 5
+          },
+          "page_citation_at_3": {
+            "mean": 0.2,
+            "ci_low": 0.0,
+            "ci_high": 0.6,
+            "n": 5
+          },
+          "latency": {
+            "mean_ms": 19.41,
+            "median_ms": 19.87,
+            "p95_ms": 20.28,
+            "n": 5
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null,
+            "superseded_in_top3_rate": null,
+            "avoided_superseded_at_1_rate": null
+          },
+          "ood_abstention": {
+            "n": 0,
+            "n_without_ood_keyword": 0,
+            "cosine_only_rate": null,
+            "cosine_only_non_keyword_rate": null,
+            "with_keyword_gate_rate": null
+          }
+        }
+      }
+    },
+    "version_filter_only": {
+      "use_glossary": false,
+      "prefer_active": true,
+      "all": {
+        "n_total": 80,
+        "n_in_domain": 65,
+        "n_ood": 15,
+        "precision_at_1": {
+          "mean": 0.6,
+          "ci_low": 0.4769,
+          "ci_high": 0.7077,
+          "n": 65
+        },
+        "precision_at_3": {
+          "mean": 0.7692,
+          "ci_low": 0.6615,
+          "ci_high": 0.8615,
+          "n": 65
+        },
+        "mrr": {
+          "mean": 0.6692,
+          "ci_low": 0.5538,
+          "ci_high": 0.7692,
+          "n": 65
+        },
+        "page_citation_at_1": {
+          "mean": 0.5231,
+          "ci_low": 0.4,
+          "ci_high": 0.6462,
+          "n": 65
+        },
+        "page_citation_at_3": {
+          "mean": 0.6923,
+          "ci_low": 0.5842,
+          "ci_high": 0.8,
+          "n": 65
+        },
+        "latency": {
+          "mean_ms": 18.24,
+          "median_ms": 17.64,
+          "p95_ms": 21.28,
+          "n": 80
+        },
+        "version_traps": {
+          "n": 10,
+          "superseded_at_1_rate": 0.0,
+          "superseded_in_top3_rate": 0.0,
+          "avoided_superseded_at_1_rate": 1.0
+        },
+        "ood_abstention": {
+          "n": 15,
+          "n_without_ood_keyword": 13,
+          "cosine_only_rate": 0.2667,
+          "cosine_only_non_keyword_rate": 0.3077,
+          "with_keyword_gate_rate": 0.4
+        }
+      },
+      "dev": {
+        "n_total": 60,
+        "n_in_domain": 49,
+        "n_ood": 11,
+        "precision_at_1": {
+          "mean": 0.6122,
+          "ci_low": 0.4694,
+          "ci_high": 0.7551,
+          "n": 49
+        },
+        "precision_at_3": {
+          "mean": 0.7959,
+          "ci_low": 0.6735,
+          "ci_high": 0.898,
+          "n": 49
+        },
+        "mrr": {
+          "mean": 0.6871,
+          "ci_low": 0.5713,
+          "ci_high": 0.8027,
+          "n": 49
+        },
+        "page_citation_at_1": {
+          "mean": 0.5306,
+          "ci_low": 0.4082,
+          "ci_high": 0.6735,
+          "n": 49
+        },
+        "page_citation_at_3": {
+          "mean": 0.7347,
+          "ci_low": 0.6117,
+          "ci_high": 0.8571,
+          "n": 49
+        },
+        "latency": {
+          "mean_ms": 18.46,
+          "median_ms": 17.65,
+          "p95_ms": 23.59,
+          "n": 60
+        },
+        "version_traps": {
+          "n": 8,
+          "superseded_at_1_rate": 0.0,
+          "superseded_in_top3_rate": 0.0,
+          "avoided_superseded_at_1_rate": 1.0
+        },
+        "ood_abstention": {
+          "n": 11,
+          "n_without_ood_keyword": 10,
+          "cosine_only_rate": 0.2727,
+          "cosine_only_non_keyword_rate": 0.3,
+          "with_keyword_gate_rate": 0.3636
+        }
+      },
+      "test": {
+        "n_total": 20,
+        "n_in_domain": 16,
+        "n_ood": 4,
+        "precision_at_1": {
+          "mean": 0.5625,
+          "ci_low": 0.3125,
+          "ci_high": 0.8125,
+          "n": 16
+        },
+        "precision_at_3": {
+          "mean": 0.6875,
+          "ci_low": 0.4375,
+          "ci_high": 0.875,
+          "n": 16
+        },
+        "mrr": {
+          "mean": 0.6146,
+          "ci_low": 0.3854,
+          "ci_high": 0.8333,
+          "n": 16
+        },
+        "page_citation_at_1": {
+          "mean": 0.5,
+          "ci_low": 0.25,
+          "ci_high": 0.6891,
+          "n": 16
+        },
+        "page_citation_at_3": {
+          "mean": 0.5625,
+          "ci_low": 0.3125,
+          "ci_high": 0.8125,
+          "n": 16
+        },
+        "latency": {
+          "mean_ms": 17.57,
+          "median_ms": 17.34,
+          "p95_ms": 19.38,
+          "n": 20
+        },
+        "version_traps": {
+          "n": 2,
+          "superseded_at_1_rate": 0.0,
+          "superseded_in_top3_rate": 0.0,
+          "avoided_superseded_at_1_rate": 1.0
+        },
+        "ood_abstention": {
+          "n": 4,
+          "n_without_ood_keyword": 3,
+          "cosine_only_rate": 0.25,
+          "cosine_only_non_keyword_rate": 0.3333,
+          "with_keyword_gate_rate": 0.5
+        }
+      },
+      "by_language": {
+        "en": {
+          "n_total": 37,
+          "n_in_domain": 26,
+          "n_ood": 11,
+          "precision_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "page_citation_at_1": {
+            "mean": 0.9231,
+            "ci_low": 0.8077,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "page_citation_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "latency": {
+            "mean_ms": 18.34,
+            "median_ms": 17.03,
+            "p95_ms": 24.91,
+            "n": 37
+          },
+          "version_traps": {
+            "n": 8,
+            "superseded_at_1_rate": 0.0,
+            "superseded_in_top3_rate": 0.0,
+            "avoided_superseded_at_1_rate": 1.0
+          },
+          "ood_abstention": {
+            "n": 11,
+            "n_without_ood_keyword": 10,
+            "cosine_only_rate": 0.1818,
+            "cosine_only_non_keyword_rate": 0.2,
+            "with_keyword_gate_rate": 0.2727
+          }
+        },
+        "ta_all": {
+          "n_total": 38,
+          "n_in_domain": 34,
+          "n_ood": 4,
+          "precision_at_1": {
+            "mean": 0.3529,
+            "ci_low": 0.2059,
+            "ci_high": 0.5,
+            "n": 34
+          },
+          "precision_at_3": {
+            "mean": 0.6471,
+            "ci_low": 0.4706,
+            "ci_high": 0.7941,
+            "n": 34
+          },
+          "mrr": {
+            "mean": 0.4706,
+            "ci_low": 0.3284,
+            "ci_high": 0.6127,
+            "n": 34
+          },
+          "page_citation_at_1": {
+            "mean": 0.2941,
+            "ci_low": 0.1471,
+            "ci_high": 0.4706,
+            "n": 34
+          },
+          "page_citation_at_3": {
+            "mean": 0.5294,
+            "ci_low": 0.3529,
+            "ci_high": 0.6765,
+            "n": 34
+          },
+          "latency": {
+            "mean_ms": 18.03,
+            "median_ms": 17.92,
+            "p95_ms": 19.53,
+            "n": 38
+          },
+          "version_traps": {
+            "n": 2,
+            "superseded_at_1_rate": 0.0,
+            "superseded_in_top3_rate": 0.0,
+            "avoided_superseded_at_1_rate": 1.0
+          },
+          "ood_abstention": {
+            "n": 4,
+            "n_without_ood_keyword": 3,
+            "cosine_only_rate": 0.5,
+            "cosine_only_non_keyword_rate": 0.6667,
+            "with_keyword_gate_rate": 0.75
+          }
+        },
+        "ta_pure": {
+          "n_total": 22,
+          "n_in_domain": 22,
+          "n_ood": 0,
+          "precision_at_1": {
+            "mean": 0.1818,
+            "ci_low": 0.0455,
+            "ci_high": 0.3636,
+            "n": 22
+          },
+          "precision_at_3": {
+            "mean": 0.5,
+            "ci_low": 0.2727,
+            "ci_high": 0.683,
+            "n": 22
+          },
+          "mrr": {
+            "mean": 0.303,
+            "ci_low": 0.1591,
+            "ci_high": 0.4773,
+            "n": 22
+          },
+          "page_citation_at_1": {
+            "mean": 0.0909,
+            "ci_low": 0.0,
+            "ci_high": 0.2273,
+            "n": 22
+          },
+          "page_citation_at_3": {
+            "mean": 0.3182,
+            "ci_low": 0.1364,
+            "ci_high": 0.5455,
+            "n": 22
+          },
+          "latency": {
+            "mean_ms": 18.02,
+            "median_ms": 17.92,
+            "p95_ms": 19.29,
+            "n": 22
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null,
+            "superseded_in_top3_rate": null,
+            "avoided_superseded_at_1_rate": null
+          },
+          "ood_abstention": {
+            "n": 0,
+            "n_without_ood_keyword": 0,
+            "cosine_only_rate": null,
+            "cosine_only_non_keyword_rate": null,
+            "with_keyword_gate_rate": null
+          }
+        },
+        "ta_codemix": {
+          "n_total": 10,
+          "n_in_domain": 10,
+          "n_ood": 0,
+          "precision_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "mrr": {
+            "mean": 0.8833,
+            "ci_low": 0.7167,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "page_citation_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "page_citation_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "latency": {
+            "mean_ms": 18.47,
+            "median_ms": 18.31,
+            "p95_ms": 22.12,
+            "n": 10
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null,
+            "superseded_in_top3_rate": null,
+            "avoided_superseded_at_1_rate": null
+          },
+          "ood_abstention": {
+            "n": 0,
+            "n_without_ood_keyword": 0,
+            "cosine_only_rate": null,
+            "cosine_only_non_keyword_rate": null,
+            "with_keyword_gate_rate": null
+          }
+        },
+        "hi": {
+          "n_total": 5,
+          "n_in_domain": 5,
+          "n_ood": 0,
+          "precision_at_1": {
+            "mean": 0.2,
+            "ci_low": 0.0,
+            "ci_high": 0.6,
+            "n": 5
+          },
+          "precision_at_3": {
+            "mean": 0.4,
+            "ci_low": 0.0,
+            "ci_high": 0.8,
+            "n": 5
+          },
+          "mrr": {
+            "mean": 0.3,
+            "ci_low": 0.0,
+            "ci_high": 0.7,
+            "n": 5
+          },
+          "page_citation_at_1": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n": 5
+          },
+          "page_citation_at_3": {
+            "mean": 0.2,
+            "ci_low": 0.0,
+            "ci_high": 0.6,
+            "n": 5
+          },
+          "latency": {
+            "mean_ms": 19.08,
+            "median_ms": 18.9,
+            "p95_ms": 20.88,
+            "n": 5
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null,
+            "superseded_in_top3_rate": null,
+            "avoided_superseded_at_1_rate": null
+          },
+          "ood_abstention": {
+            "n": 0,
+            "n_without_ood_keyword": 0,
+            "cosine_only_rate": null,
+            "cosine_only_non_keyword_rate": null,
+            "with_keyword_gate_rate": null
+          }
+        }
+      }
+    },
+    "glossary_only": {
+      "use_glossary": true,
+      "prefer_active": false,
+      "all": {
+        "n_total": 80,
+        "n_in_domain": 65,
+        "n_ood": 15,
+        "precision_at_1": {
+          "mean": 0.6769,
+          "ci_low": 0.5538,
+          "ci_high": 0.7846,
+          "n": 65
+        },
+        "precision_at_3": {
+          "mean": 0.8923,
+          "ci_low": 0.8154,
+          "ci_high": 0.9692,
+          "n": 65
+        },
+        "mrr": {
+          "mean": 0.7692,
+          "ci_low": 0.6821,
+          "ci_high": 0.8564,
+          "n": 65
+        },
+        "page_citation_at_1": {
+          "mean": 0.5846,
+          "ci_low": 0.4615,
+          "ci_high": 0.7077,
+          "n": 65
+        },
+        "page_citation_at_3": {
+          "mean": 0.8154,
+          "ci_low": 0.7077,
+          "ci_high": 0.9081,
+          "n": 65
+        },
+        "latency": {
+          "mean_ms": 15.84,
+          "median_ms": 15.5,
+          "p95_ms": 19.66,
+          "n": 80
+        },
+        "version_traps": {
+          "n": 10,
+          "superseded_at_1_rate": 0.5,
+          "superseded_in_top3_rate": 0.7,
+          "avoided_superseded_at_1_rate": 0.5
+        },
+        "ood_abstention": {
+          "n": 15,
+          "n_without_ood_keyword": 13,
+          "cosine_only_rate": 0.2667,
+          "cosine_only_non_keyword_rate": 0.3077,
+          "with_keyword_gate_rate": 0.4
+        }
+      },
+      "dev": {
+        "n_total": 60,
+        "n_in_domain": 49,
+        "n_ood": 11,
+        "precision_at_1": {
+          "mean": 0.6735,
+          "ci_low": 0.551,
+          "ci_high": 0.7959,
+          "n": 49
+        },
+        "precision_at_3": {
+          "mean": 0.898,
+          "ci_low": 0.8163,
+          "ci_high": 0.9796,
+          "n": 49
+        },
+        "mrr": {
+          "mean": 0.7653,
+          "ci_low": 0.6701,
+          "ci_high": 0.8605,
+          "n": 49
+        },
+        "page_citation_at_1": {
+          "mean": 0.5918,
+          "ci_low": 0.449,
+          "ci_high": 0.7347,
+          "n": 49
+        },
+        "page_citation_at_3": {
+          "mean": 0.8163,
+          "ci_low": 0.6939,
+          "ci_high": 0.9184,
+          "n": 49
+        },
+        "latency": {
+          "mean_ms": 15.81,
+          "median_ms": 15.49,
+          "p95_ms": 19.03,
+          "n": 60
+        },
+        "version_traps": {
+          "n": 8,
+          "superseded_at_1_rate": 0.375,
+          "superseded_in_top3_rate": 0.625,
+          "avoided_superseded_at_1_rate": 0.625
+        },
+        "ood_abstention": {
+          "n": 11,
+          "n_without_ood_keyword": 10,
+          "cosine_only_rate": 0.2727,
+          "cosine_only_non_keyword_rate": 0.3,
+          "with_keyword_gate_rate": 0.3636
+        }
+      },
+      "test": {
+        "n_total": 20,
+        "n_in_domain": 16,
+        "n_ood": 4,
+        "precision_at_1": {
+          "mean": 0.6875,
+          "ci_low": 0.4984,
+          "ci_high": 0.9375,
+          "n": 16
+        },
+        "precision_at_3": {
+          "mean": 0.875,
+          "ci_low": 0.6875,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "mrr": {
+          "mean": 0.7812,
+          "ci_low": 0.5938,
+          "ci_high": 0.9375,
+          "n": 16
+        },
+        "page_citation_at_1": {
+          "mean": 0.5625,
+          "ci_low": 0.3125,
+          "ci_high": 0.8125,
+          "n": 16
+        },
+        "page_citation_at_3": {
+          "mean": 0.8125,
+          "ci_low": 0.625,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "latency": {
+          "mean_ms": 15.92,
+          "median_ms": 15.51,
+          "p95_ms": 19.66,
+          "n": 20
+        },
+        "version_traps": {
+          "n": 2,
+          "superseded_at_1_rate": 1.0,
+          "superseded_in_top3_rate": 1.0,
+          "avoided_superseded_at_1_rate": 0.0
+        },
+        "ood_abstention": {
+          "n": 4,
+          "n_without_ood_keyword": 3,
+          "cosine_only_rate": 0.25,
+          "cosine_only_non_keyword_rate": 0.3333,
+          "with_keyword_gate_rate": 0.5
+        }
+      },
+      "by_language": {
+        "en": {
+          "n_total": 37,
+          "n_in_domain": 26,
+          "n_ood": 11,
+          "precision_at_1": {
+            "mean": 0.7692,
+            "ci_low": 0.5769,
+            "ci_high": 0.9231,
+            "n": 26
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "mrr": {
+            "mean": 0.8718,
+            "ci_low": 0.7821,
+            "ci_high": 0.9489,
+            "n": 26
+          },
+          "page_citation_at_1": {
+            "mean": 0.7308,
+            "ci_low": 0.5769,
+            "ci_high": 0.8846,
+            "n": 26
+          },
+          "page_citation_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "latency": {
+            "mean_ms": 15.21,
+            "median_ms": 15.04,
+            "p95_ms": 17.05,
+            "n": 37
+          },
+          "version_traps": {
+            "n": 8,
+            "superseded_at_1_rate": 0.5,
+            "superseded_in_top3_rate": 0.75,
+            "avoided_superseded_at_1_rate": 0.5
+          },
+          "ood_abstention": {
+            "n": 11,
+            "n_without_ood_keyword": 10,
+            "cosine_only_rate": 0.1818,
+            "cosine_only_non_keyword_rate": 0.2,
+            "with_keyword_gate_rate": 0.2727
+          }
+        },
+        "ta_all": {
+          "n_total": 38,
+          "n_in_domain": 34,
+          "n_ood": 4,
+          "precision_at_1": {
+            "mean": 0.5588,
+            "ci_low": 0.3824,
+            "ci_high": 0.7059,
+            "n": 34
+          },
+          "precision_at_3": {
+            "mean": 0.7941,
+            "ci_low": 0.6471,
+            "ci_high": 0.9118,
+            "n": 34
+          },
+          "mrr": {
+            "mean": 0.6569,
+            "ci_low": 0.5196,
+            "ci_high": 0.7844,
+            "n": 34
+          },
+          "page_citation_at_1": {
+            "mean": 0.4412,
+            "ci_low": 0.2647,
+            "ci_high": 0.6176,
+            "n": 34
+          },
+          "page_citation_at_3": {
+            "mean": 0.6765,
+            "ci_low": 0.5294,
+            "ci_high": 0.8235,
+            "n": 34
+          },
+          "latency": {
+            "mean_ms": 16.09,
+            "median_ms": 15.77,
+            "p95_ms": 19.2,
+            "n": 38
+          },
+          "version_traps": {
+            "n": 2,
+            "superseded_at_1_rate": 0.5,
+            "superseded_in_top3_rate": 0.5,
+            "avoided_superseded_at_1_rate": 0.5
+          },
+          "ood_abstention": {
+            "n": 4,
+            "n_without_ood_keyword": 3,
+            "cosine_only_rate": 0.5,
+            "cosine_only_non_keyword_rate": 0.6667,
+            "with_keyword_gate_rate": 0.75
+          }
+        },
+        "ta_pure": {
+          "n_total": 22,
+          "n_in_domain": 22,
+          "n_ood": 0,
+          "precision_at_1": {
+            "mean": 0.5,
+            "ci_low": 0.2727,
+            "ci_high": 0.6818,
+            "n": 22
+          },
+          "precision_at_3": {
+            "mean": 0.7273,
+            "ci_low": 0.5455,
+            "ci_high": 0.9091,
+            "n": 22
+          },
+          "mrr": {
+            "mean": 0.5909,
+            "ci_low": 0.4167,
+            "ci_high": 0.7879,
+            "n": 22
+          },
+          "page_citation_at_1": {
+            "mean": 0.3182,
+            "ci_low": 0.1364,
+            "ci_high": 0.5,
+            "n": 22
+          },
+          "page_citation_at_3": {
+            "mean": 0.5455,
+            "ci_low": 0.3625,
+            "ci_high": 0.7284,
+            "n": 22
+          },
+          "latency": {
+            "mean_ms": 16.54,
+            "median_ms": 15.96,
+            "p95_ms": 19.86,
+            "n": 22
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null,
+            "superseded_in_top3_rate": null,
+            "avoided_superseded_at_1_rate": null
+          },
+          "ood_abstention": {
+            "n": 0,
+            "n_without_ood_keyword": 0,
+            "cosine_only_rate": null,
+            "cosine_only_non_keyword_rate": null,
+            "with_keyword_gate_rate": null
+          }
+        },
+        "ta_codemix": {
+          "n_total": 10,
+          "n_in_domain": 10,
+          "n_ood": 0,
+          "precision_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "mrr": {
+            "mean": 0.8833,
+            "ci_low": 0.7167,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "page_citation_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "page_citation_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "latency": {
+            "mean_ms": 14.9,
+            "median_ms": 14.56,
+            "p95_ms": 16.86,
+            "n": 10
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null,
+            "superseded_in_top3_rate": null,
+            "avoided_superseded_at_1_rate": null
+          },
+          "ood_abstention": {
+            "n": 0,
+            "n_without_ood_keyword": 0,
+            "cosine_only_rate": null,
+            "cosine_only_non_keyword_rate": null,
+            "with_keyword_gate_rate": null
+          }
+        },
+        "hi": {
+          "n_total": 5,
+          "n_in_domain": 5,
+          "n_ood": 0,
+          "precision_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "page_citation_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.4,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "page_citation_at_3": {
+            "mean": 0.8,
+            "ci_low": 0.4,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "latency": {
+            "mean_ms": 18.69,
+            "median_ms": 18.53,
+            "p95_ms": 22.04,
+            "n": 5
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null,
+            "superseded_in_top3_rate": null,
+            "avoided_superseded_at_1_rate": null
+          },
+          "ood_abstention": {
+            "n": 0,
+            "n_without_ood_keyword": 0,
+            "cosine_only_rate": null,
+            "cosine_only_non_keyword_rate": null,
+            "with_keyword_gate_rate": null
+          }
+        }
+      }
+    },
+    "full_pipeline": {
+      "use_glossary": true,
+      "prefer_active": true,
+      "all": {
+        "n_total": 80,
+        "n_in_domain": 65,
+        "n_ood": 15,
+        "precision_at_1": {
+          "mean": 0.8,
+          "ci_low": 0.6923,
+          "ci_high": 0.8923,
+          "n": 65
+        },
+        "precision_at_3": {
+          "mean": 0.8923,
+          "ci_low": 0.8154,
+          "ci_high": 0.9692,
+          "n": 65
+        },
+        "mrr": {
+          "mean": 0.8359,
+          "ci_low": 0.7487,
+          "ci_high": 0.9179,
+          "n": 65
+        },
+        "page_citation_at_1": {
+          "mean": 0.6923,
+          "ci_low": 0.5846,
+          "ci_high": 0.8,
+          "n": 65
+        },
+        "page_citation_at_3": {
+          "mean": 0.8154,
+          "ci_low": 0.7077,
+          "ci_high": 0.9081,
+          "n": 65
+        },
+        "latency": {
+          "mean_ms": 18.04,
+          "median_ms": 18.16,
+          "p95_ms": 22.82,
+          "n": 80
+        },
+        "version_traps": {
+          "n": 10,
+          "superseded_at_1_rate": 0.0,
+          "superseded_in_top3_rate": 0.0,
+          "avoided_superseded_at_1_rate": 1.0
+        },
+        "ood_abstention": {
+          "n": 15,
+          "n_without_ood_keyword": 13,
+          "cosine_only_rate": 0.2667,
+          "cosine_only_non_keyword_rate": 0.3077,
+          "with_keyword_gate_rate": 0.4
+        }
+      },
+      "dev": {
+        "n_total": 60,
+        "n_in_domain": 49,
+        "n_ood": 11,
+        "precision_at_1": {
+          "mean": 0.7755,
+          "ci_low": 0.6531,
+          "ci_high": 0.898,
+          "n": 49
+        },
+        "precision_at_3": {
+          "mean": 0.898,
+          "ci_low": 0.8163,
+          "ci_high": 0.9796,
+          "n": 49
+        },
+        "mrr": {
+          "mean": 0.8231,
+          "ci_low": 0.7279,
+          "ci_high": 0.9151,
+          "n": 49
+        },
+        "page_citation_at_1": {
+          "mean": 0.6735,
+          "ci_low": 0.5306,
+          "ci_high": 0.8163,
+          "n": 49
+        },
+        "page_citation_at_3": {
+          "mean": 0.8163,
+          "ci_low": 0.6939,
+          "ci_high": 0.9184,
+          "n": 49
+        },
+        "latency": {
+          "mean_ms": 18.01,
+          "median_ms": 17.85,
+          "p95_ms": 23.11,
+          "n": 60
+        },
+        "version_traps": {
+          "n": 8,
+          "superseded_at_1_rate": 0.0,
+          "superseded_in_top3_rate": 0.0,
+          "avoided_superseded_at_1_rate": 1.0
+        },
+        "ood_abstention": {
+          "n": 11,
+          "n_without_ood_keyword": 10,
+          "cosine_only_rate": 0.2727,
+          "cosine_only_non_keyword_rate": 0.3,
+          "with_keyword_gate_rate": 0.3636
+        }
+      },
+      "test": {
+        "n_total": 20,
+        "n_in_domain": 16,
+        "n_ood": 4,
+        "precision_at_1": {
+          "mean": 0.875,
+          "ci_low": 0.6875,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "precision_at_3": {
+          "mean": 0.875,
+          "ci_low": 0.6875,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "mrr": {
+          "mean": 0.875,
+          "ci_low": 0.6875,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "page_citation_at_1": {
+          "mean": 0.75,
+          "ci_low": 0.5,
+          "ci_high": 0.9375,
+          "n": 16
+        },
+        "page_citation_at_3": {
+          "mean": 0.8125,
+          "ci_low": 0.625,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "latency": {
+          "mean_ms": 18.14,
+          "median_ms": 18.7,
+          "p95_ms": 21.52,
+          "n": 20
+        },
+        "version_traps": {
+          "n": 2,
+          "superseded_at_1_rate": 0.0,
+          "superseded_in_top3_rate": 0.0,
+          "avoided_superseded_at_1_rate": 1.0
+        },
+        "ood_abstention": {
+          "n": 4,
+          "n_without_ood_keyword": 3,
+          "cosine_only_rate": 0.25,
+          "cosine_only_non_keyword_rate": 0.3333,
+          "with_keyword_gate_rate": 0.5
+        }
+      },
+      "by_language": {
+        "en": {
+          "n_total": 37,
+          "n_in_domain": 26,
+          "n_ood": 11,
+          "precision_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "page_citation_at_1": {
+            "mean": 0.9231,
+            "ci_low": 0.8077,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "page_citation_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "latency": {
+            "mean_ms": 17.24,
+            "median_ms": 17.0,
+            "p95_ms": 20.23,
+            "n": 37
+          },
+          "version_traps": {
+            "n": 8,
+            "superseded_at_1_rate": 0.0,
+            "superseded_in_top3_rate": 0.0,
+            "avoided_superseded_at_1_rate": 1.0
+          },
+          "ood_abstention": {
+            "n": 11,
+            "n_without_ood_keyword": 10,
+            "cosine_only_rate": 0.1818,
+            "cosine_only_non_keyword_rate": 0.2,
+            "with_keyword_gate_rate": 0.2727
+          }
+        },
+        "ta_all": {
+          "n_total": 38,
+          "n_in_domain": 34,
+          "n_ood": 4,
+          "precision_at_1": {
+            "mean": 0.6176,
+            "ci_low": 0.4706,
+            "ci_high": 0.7647,
+            "n": 34
+          },
+          "precision_at_3": {
+            "mean": 0.7941,
+            "ci_low": 0.6471,
+            "ci_high": 0.9118,
+            "n": 34
+          },
+          "mrr": {
+            "mean": 0.6863,
+            "ci_low": 0.5441,
+            "ci_high": 0.8187,
+            "n": 34
+          },
+          "page_citation_at_1": {
+            "mean": 0.5,
+            "ci_low": 0.3235,
+            "ci_high": 0.6765,
+            "n": 34
+          },
+          "page_citation_at_3": {
+            "mean": 0.6765,
+            "ci_low": 0.5294,
+            "ci_high": 0.8235,
+            "n": 34
+          },
+          "latency": {
+            "mean_ms": 18.64,
+            "median_ms": 19.17,
+            "p95_ms": 23.38,
+            "n": 38
+          },
+          "version_traps": {
+            "n": 2,
+            "superseded_at_1_rate": 0.0,
+            "superseded_in_top3_rate": 0.0,
+            "avoided_superseded_at_1_rate": 1.0
+          },
+          "ood_abstention": {
+            "n": 4,
+            "n_without_ood_keyword": 3,
+            "cosine_only_rate": 0.5,
+            "cosine_only_non_keyword_rate": 0.6667,
+            "with_keyword_gate_rate": 0.75
+          }
+        },
+        "ta_pure": {
+          "n_total": 22,
+          "n_in_domain": 22,
+          "n_ood": 0,
+          "precision_at_1": {
+            "mean": 0.5455,
+            "ci_low": 0.3182,
+            "ci_high": 0.7727,
+            "n": 22
+          },
+          "precision_at_3": {
+            "mean": 0.7273,
+            "ci_low": 0.5455,
+            "ci_high": 0.9091,
+            "n": 22
+          },
+          "mrr": {
+            "mean": 0.6136,
+            "ci_low": 0.4394,
+            "ci_high": 0.8032,
+            "n": 22
+          },
+          "page_citation_at_1": {
+            "mean": 0.3636,
+            "ci_low": 0.1818,
+            "ci_high": 0.5455,
+            "n": 22
+          },
+          "page_citation_at_3": {
+            "mean": 0.5455,
+            "ci_low": 0.3625,
+            "ci_high": 0.7284,
+            "n": 22
+          },
+          "latency": {
+            "mean_ms": 20.63,
+            "median_ms": 20.43,
+            "p95_ms": 23.49,
+            "n": 22
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null,
+            "superseded_in_top3_rate": null,
+            "avoided_superseded_at_1_rate": null
+          },
+          "ood_abstention": {
+            "n": 0,
+            "n_without_ood_keyword": 0,
+            "cosine_only_rate": null,
+            "cosine_only_non_keyword_rate": null,
+            "with_keyword_gate_rate": null
+          }
+        },
+        "ta_codemix": {
+          "n_total": 10,
+          "n_in_domain": 10,
+          "n_ood": 0,
+          "precision_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "mrr": {
+            "mean": 0.8833,
+            "ci_low": 0.7167,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "page_citation_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "page_citation_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "latency": {
+            "mean_ms": 15.33,
+            "median_ms": 14.39,
+            "p95_ms": 19.89,
+            "n": 10
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null,
+            "superseded_in_top3_rate": null,
+            "avoided_superseded_at_1_rate": null
+          },
+          "ood_abstention": {
+            "n": 0,
+            "n_without_ood_keyword": 0,
+            "cosine_only_rate": null,
+            "cosine_only_non_keyword_rate": null,
+            "with_keyword_gate_rate": null
+          }
+        },
+        "hi": {
+          "n_total": 5,
+          "n_in_domain": 5,
+          "n_ood": 0,
+          "precision_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "page_citation_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.4,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "page_citation_at_3": {
+            "mean": 0.8,
+            "ci_low": 0.4,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "latency": {
+            "mean_ms": 19.5,
+            "median_ms": 19.36,
+            "p95_ms": 21.2,
+            "n": 5
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null,
+            "superseded_in_top3_rate": null,
+            "avoided_superseded_at_1_rate": null
+          },
+          "ood_abstention": {
+            "n": 0,
+            "n_without_ood_keyword": 0,
+            "cosine_only_rate": null,
+            "cosine_only_non_keyword_rate": null,
+            "with_keyword_gate_rate": null
+          }
+        }
+      }
+    }
+  },
+  "eligibility": {
+    "correct": 6,
+    "total": 6,
+    "accuracy": 1.0,
+    "details": [
+      {
+        "case_id": "EL_01",
+        "expected": "ELIGIBLE",
+        "got": "ELIGIBLE",
+        "ok": true
+      },
+      {
+        "case_id": "EL_02",
+        "expected": "INELIGIBLE",
+        "got": "INELIGIBLE",
+        "ok": true
+      },
+      {
+        "case_id": "EL_03",
+        "expected": "ELIGIBLE",
+        "got": "ELIGIBLE",
+        "ok": true
+      },
+      {
+        "case_id": "EL_04",
+        "expected": "INELIGIBLE",
+        "got": "INELIGIBLE",
+        "ok": true
+      },
+      {
+        "case_id": "EL_05",
+        "expected": "INELIGIBLE",
+        "got": "INELIGIBLE",
+        "ok": true
+      },
+      {
+        "case_id": "EL_06",
+        "expected": "ELIGIBLE",
+        "got": "ELIGIBLE",
+        "ok": true
+      }
+    ]
+  },
+  "contradictions": {
+    "correct": 1,
+    "total": 1,
+    "accuracy": 1.0,
+    "details": [
+      {
+        "scheme_code": "TN_CMCHIS",
+        "topic": "income_ceiling",
+        "ok": true
+      }
+    ]
+  },
+  "claim_verification_smoke": {
+    "exact_correct": 5,
+    "safe_correct": 6,
+    "total": 8,
+    "exact_accuracy": 0.625,
+    "safe_accuracy": 0.75,
+    "details": [
+      {
+        "claim": "The scheme grants Rs. 1,000 monthly financial stipend.",
+        "expected": "supported",
+        "got": "supported",
+        "confidence": 0.8196,
+        "source_doc": "G.O. (Ms) No. 12",
+        "source_page": 1,
+        "exact_match": true,
+        "safe_flag": true
+      },
+      {
+        "claim": "The scheme grants Rs. 50,000 monthly cash allowance.",
+        "expected": "unsupported",
+        "got": "unsupported",
+        "confidence": 0.2785,
+        "source_doc": "G.O. (Ms) No. 12",
+        "source_page": 1,
+        "exact_match": true,
+        "safe_flag": true
+      },
+      {
+        "claim": "Girl students from Tamil medium government-aided schools are eligible for Rs. 1,000.",
+        "expected": "supported",
+        "got": "supported",
+        "confidence": 0.7969,
+        "source_doc": "G.O. (Ms) No. 12",
+        "source_page": 1,
+        "exact_match": true,
+        "safe_flag": true
+      },
+      {
+        "claim": "Private unaided school students are strictly eligible for the scheme.",
+        "expected": "contradicted",
+        "got": "unsupported",
+        "confidence": 0.421,
+        "source_doc": "G.O. (Ms) No. 12",
+        "source_page": 1,
+        "exact_match": false,
+        "safe_flag": true
+      },
+      {
+        "claim": "PM-KISAN provides Rs. 6,000 per year in three installments of Rs. 2,000.",
+        "expected": "supported",
+        "got": "unsupported",
+        "confidence": 0.2718,
+        "source_doc": "F.No. 1-1/2019-Credit-II",
+        "source_page": 1,
+        "exact_match": false,
+        "safe_flag": false
+      },
+      {
+        "claim": "PM-KISAN provides Rs. 24,000 per year in twelve installments.",
+        "expected": "unsupported",
+        "got": "unsupported",
+        "confidence": 0.2741,
+        "source_doc": "F.No. 1-1/2019-Credit-II",
+        "source_page": 1,
+        "exact_match": true,
+        "safe_flag": true
+      },
+      {
+        "claim": "CMCHIS enhanced annual family income ceiling is Rs. 1,20,000.",
+        "expected": "supported",
+        "got": "supported",
+        "confidence": 0.8543,
+        "source_doc": "G.O. (Ms) No. 412",
+        "source_page": 2,
+        "exact_match": true,
+        "safe_flag": true
+      },
+      {
+        "claim": "CMCHIS annual health cover is Rs. 5,00,000 per family per year.",
+        "expected": "supported",
+        "got": "unsupported",
+        "confidence": 0.2877,
+        "source_doc": "G.O. (Ms) No. 412",
+        "source_page": 1,
+        "exact_match": false,
+        "safe_flag": false
+      }
+    ]
+  },
+  "db_logged_claims": {
+    "unsupported": 11,
+    "supported": 18,
+    "partially_supported": 12
+  },
+  "baseline_llm_metrics": {
+    "hallucination_rate": null,
+    "note": "Not measured — no GEMINI_API_KEY / LLM API key configured offline."
+  }
+}

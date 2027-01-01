@@ -1,0 +1,1043 @@
+{
+  "status": "PROVISIONAL — evaluated on suggested_label, NOT human_label; do NOT cite as results.",
+  "label_column_used": "suggested_label",
+  "timestamp_utc": "2027-01-01T13:22:02.678476+00:00",
+  "dev_tuned_cutoffs": {
+    "cosine_e5_supported_cutoff": 0.765,
+    "nli_entail_cutoff": 0.45,
+    "nli_contra_cutoff": 0.5,
+    "nli_mapping": "entailment=supported, contradiction=contradicted, neutral=unsupported"
+  },
+  "peak_rss_mb_separate_processes": {
+    "cosine_e5_process": 1088.6,
+    "nli_process": 875.3
+  },
+  "results": {
+    "cosine_e5": {
+      "dev": {
+        "n": 91,
+        "accuracy": 0.4835,
+        "macro_f1": 0.3621,
+        "per_class": {
+          "supported": {
+            "support": 38,
+            "precision": 0.5517,
+            "recall": 0.4211,
+            "f1": 0.4776
+          },
+          "unsupported": {
+            "support": 30,
+            "precision": 0.4516,
+            "recall": 0.9333,
+            "f1": 0.6087
+          },
+          "contradicted": {
+            "support": 23,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": {
+          "supported": {
+            "supported": 16,
+            "unsupported": 22,
+            "contradicted": 0
+          },
+          "unsupported": {
+            "supported": 2,
+            "unsupported": 28,
+            "contradicted": 0
+          },
+          "contradicted": {
+            "supported": 11,
+            "unsupported": 12,
+            "contradicted": 0
+          }
+        }
+      },
+      "test": {
+        "n": 42,
+        "accuracy": 0.4762,
+        "macro_f1": 0.3698,
+        "per_class": {
+          "supported": {
+            "support": 19,
+            "precision": 0.52,
+            "recall": 0.6842,
+            "f1": 0.5909
+          },
+          "unsupported": {
+            "support": 10,
+            "precision": 0.4118,
+            "recall": 0.7,
+            "f1": 0.5185
+          },
+          "contradicted": {
+            "support": 13,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": {
+          "supported": {
+            "supported": 13,
+            "unsupported": 6,
+            "contradicted": 0
+          },
+          "unsupported": {
+            "supported": 3,
+            "unsupported": 7,
+            "contradicted": 0
+          },
+          "contradicted": {
+            "supported": 9,
+            "unsupported": 4,
+            "contradicted": 0
+          }
+        }
+      },
+      "test_by_language": {
+        "en": {
+          "n": 29,
+          "accuracy": 0.4483,
+          "macro_f1": 0.3404,
+          "per_class": {
+            "supported": {
+              "support": 13,
+              "precision": 0.5294,
+              "recall": 0.6923,
+              "f1": 0.6
+            },
+            "unsupported": {
+              "support": 7,
+              "precision": 0.3333,
+              "recall": 0.5714,
+              "f1": 0.4211
+            },
+            "contradicted": {
+              "support": 9,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 9,
+              "unsupported": 4,
+              "contradicted": 0
+            },
+            "unsupported": {
+              "supported": 3,
+              "unsupported": 4,
+              "contradicted": 0
+            },
+            "contradicted": {
+              "supported": 5,
+              "unsupported": 4,
+              "contradicted": 0
+            }
+          }
+        },
+        "ta": {
+          "n": 10,
+          "accuracy": 0.5,
+          "macro_f1": 0.3981,
+          "per_class": {
+            "supported": {
+              "support": 4,
+              "precision": 0.4,
+              "recall": 0.5,
+              "f1": 0.4444
+            },
+            "unsupported": {
+              "support": 3,
+              "precision": 0.6,
+              "recall": 1.0,
+              "f1": 0.75
+            },
+            "contradicted": {
+              "support": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 2,
+              "unsupported": 2,
+              "contradicted": 0
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 3,
+              "contradicted": 0
+            },
+            "contradicted": {
+              "supported": 3,
+              "unsupported": 0,
+              "contradicted": 0
+            }
+          }
+        },
+        "hi": {
+          "n": 3,
+          "accuracy": 0.6667,
+          "macro_f1": 0.2667,
+          "per_class": {
+            "supported": {
+              "support": 2,
+              "precision": 0.6667,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            "unsupported": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 2,
+              "unsupported": 0,
+              "contradicted": 0
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 0,
+              "contradicted": 0
+            },
+            "contradicted": {
+              "supported": 1,
+              "unsupported": 0,
+              "contradicted": 0
+            }
+          }
+        }
+      },
+      "all_by_language": {
+        "en": {
+          "n": 86,
+          "accuracy": 0.4767,
+          "macro_f1": 0.3668,
+          "per_class": {
+            "supported": {
+              "support": 38,
+              "precision": 0.5676,
+              "recall": 0.5526,
+              "f1": 0.56
+            },
+            "unsupported": {
+              "support": 25,
+              "precision": 0.4082,
+              "recall": 0.8,
+              "f1": 0.5405
+            },
+            "contradicted": {
+              "support": 23,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 21,
+              "unsupported": 17,
+              "contradicted": 0
+            },
+            "unsupported": {
+              "supported": 5,
+              "unsupported": 20,
+              "contradicted": 0
+            },
+            "contradicted": {
+              "supported": 11,
+              "unsupported": 12,
+              "contradicted": 0
+            }
+          }
+        },
+        "ta": {
+          "n": 35,
+          "accuracy": 0.4857,
+          "macro_f1": 0.3635,
+          "per_class": {
+            "supported": {
+              "support": 13,
+              "precision": 0.3846,
+              "recall": 0.3846,
+              "f1": 0.3846
+            },
+            "unsupported": {
+              "support": 12,
+              "precision": 0.5455,
+              "recall": 1.0,
+              "f1": 0.7059
+            },
+            "contradicted": {
+              "support": 10,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 5,
+              "unsupported": 8,
+              "contradicted": 0
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 12,
+              "contradicted": 0
+            },
+            "contradicted": {
+              "supported": 8,
+              "unsupported": 2,
+              "contradicted": 0
+            }
+          }
+        },
+        "hi": {
+          "n": 12,
+          "accuracy": 0.5,
+          "macro_f1": 0.3818,
+          "per_class": {
+            "supported": {
+              "support": 6,
+              "precision": 0.75,
+              "recall": 0.5,
+              "f1": 0.6
+            },
+            "unsupported": {
+              "support": 3,
+              "precision": 0.375,
+              "recall": 1.0,
+              "f1": 0.5455
+            },
+            "contradicted": {
+              "support": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 3,
+              "unsupported": 3,
+              "contradicted": 0
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 3,
+              "contradicted": 0
+            },
+            "contradicted": {
+              "supported": 1,
+              "unsupported": 2,
+              "contradicted": 0
+            }
+          }
+        }
+      }
+    },
+    "nli": {
+      "dev": {
+        "n": 91,
+        "accuracy": 0.4835,
+        "macro_f1": 0.4651,
+        "per_class": {
+          "supported": {
+            "support": 38,
+            "precision": 0.7778,
+            "recall": 0.1842,
+            "f1": 0.2979
+          },
+          "unsupported": {
+            "support": 30,
+            "precision": 0.4,
+            "recall": 0.8667,
+            "f1": 0.5474
+          },
+          "contradicted": {
+            "support": 23,
+            "precision": 0.6471,
+            "recall": 0.4783,
+            "f1": 0.55
+          }
+        },
+        "confusion_matrix": {
+          "supported": {
+            "supported": 7,
+            "unsupported": 29,
+            "contradicted": 2
+          },
+          "unsupported": {
+            "supported": 0,
+            "unsupported": 26,
+            "contradicted": 4
+          },
+          "contradicted": {
+            "supported": 2,
+            "unsupported": 10,
+            "contradicted": 11
+          }
+        }
+      },
+      "test": {
+        "n": 42,
+        "accuracy": 0.3333,
+        "macro_f1": 0.3311,
+        "per_class": {
+          "supported": {
+            "support": 19,
+            "precision": 0.8,
+            "recall": 0.2105,
+            "f1": 0.3333
+          },
+          "unsupported": {
+            "support": 10,
+            "precision": 0.2609,
+            "recall": 0.6,
+            "f1": 0.3636
+          },
+          "contradicted": {
+            "support": 13,
+            "precision": 0.2857,
+            "recall": 0.3077,
+            "f1": 0.2963
+          }
+        },
+        "confusion_matrix": {
+          "supported": {
+            "supported": 4,
+            "unsupported": 9,
+            "contradicted": 6
+          },
+          "unsupported": {
+            "supported": 0,
+            "unsupported": 6,
+            "contradicted": 4
+          },
+          "contradicted": {
+            "supported": 1,
+            "unsupported": 8,
+            "contradicted": 4
+          }
+        }
+      },
+      "test_by_language": {
+        "en": {
+          "n": 29,
+          "accuracy": 0.3793,
+          "macro_f1": 0.378,
+          "per_class": {
+            "supported": {
+              "support": 13,
+              "precision": 0.75,
+              "recall": 0.2308,
+              "f1": 0.3529
+            },
+            "unsupported": {
+              "support": 7,
+              "precision": 0.3077,
+              "recall": 0.5714,
+              "f1": 0.4
+            },
+            "contradicted": {
+              "support": 9,
+              "precision": 0.3333,
+              "recall": 0.4444,
+              "f1": 0.381
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 3,
+              "unsupported": 5,
+              "contradicted": 5
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 4,
+              "contradicted": 3
+            },
+            "contradicted": {
+              "supported": 1,
+              "unsupported": 4,
+              "contradicted": 4
+            }
+          }
+        },
+        "ta": {
+          "n": 10,
+          "accuracy": 0.3,
+          "macro_f1": 0.2545,
+          "per_class": {
+            "supported": {
+              "support": 4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "f1": 0.4
+            },
+            "unsupported": {
+              "support": 3,
+              "precision": 0.25,
+              "recall": 0.6667,
+              "f1": 0.3636
+            },
+            "contradicted": {
+              "support": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 1,
+              "unsupported": 3,
+              "contradicted": 0
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 2,
+              "contradicted": 1
+            },
+            "contradicted": {
+              "supported": 0,
+              "unsupported": 3,
+              "contradicted": 0
+            }
+          }
+        },
+        "hi": {
+          "n": 3,
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "per_class": {
+            "supported": {
+              "support": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "unsupported": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 0,
+              "unsupported": 1,
+              "contradicted": 1
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 0,
+              "contradicted": 0
+            },
+            "contradicted": {
+              "supported": 0,
+              "unsupported": 1,
+              "contradicted": 0
+            }
+          }
+        }
+      },
+      "all_by_language": {
+        "en": {
+          "n": 86,
+          "accuracy": 0.4302,
+          "macro_f1": 0.4141,
+          "per_class": {
+            "supported": {
+              "support": 38,
+              "precision": 0.7778,
+              "recall": 0.1842,
+              "f1": 0.2979
+            },
+            "unsupported": {
+              "support": 25,
+              "precision": 0.3636,
+              "recall": 0.8,
+              "f1": 0.5
+            },
+            "contradicted": {
+              "support": 23,
+              "precision": 0.4545,
+              "recall": 0.4348,
+              "f1": 0.4444
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 7,
+              "unsupported": 24,
+              "contradicted": 7
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 20,
+              "contradicted": 5
+            },
+            "contradicted": {
+              "supported": 2,
+              "unsupported": 11,
+              "contradicted": 10
+            }
+          }
+        },
+        "ta": {
+          "n": 35,
+          "accuracy": 0.4857,
+          "macro_f1": 0.4743,
+          "per_class": {
+            "supported": {
+              "support": 13,
+              "precision": 0.75,
+              "recall": 0.2308,
+              "f1": 0.3529
+            },
+            "unsupported": {
+              "support": 12,
+              "precision": 0.3913,
+              "recall": 0.75,
+              "f1": 0.5143
+            },
+            "contradicted": {
+              "support": 10,
+              "precision": 0.625,
+              "recall": 0.5,
+              "f1": 0.5556
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 3,
+              "unsupported": 10,
+              "contradicted": 0
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 9,
+              "contradicted": 3
+            },
+            "contradicted": {
+              "supported": 1,
+              "unsupported": 4,
+              "contradicted": 5
+            }
+          }
+        },
+        "hi": {
+          "n": 12,
+          "accuracy": 0.3333,
+          "macro_f1": 0.2491,
+          "per_class": {
+            "supported": {
+              "support": 6,
+              "precision": 1.0,
+              "recall": 0.1667,
+              "f1": 0.2857
+            },
+            "unsupported": {
+              "support": 3,
+              "precision": 0.3,
+              "recall": 1.0,
+              "f1": 0.4615
+            },
+            "contradicted": {
+              "support": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 1,
+              "unsupported": 4,
+              "contradicted": 1
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 3,
+              "contradicted": 0
+            },
+            "contradicted": {
+              "supported": 0,
+              "unsupported": 3,
+              "contradicted": 0
+            }
+          }
+        }
+      }
+    },
+    "hybrid": {
+      "dev": {
+        "n": 91,
+        "accuracy": 0.4835,
+        "macro_f1": 0.4651,
+        "per_class": {
+          "supported": {
+            "support": 38,
+            "precision": 0.7778,
+            "recall": 0.1842,
+            "f1": 0.2979
+          },
+          "unsupported": {
+            "support": 30,
+            "precision": 0.4,
+            "recall": 0.8667,
+            "f1": 0.5474
+          },
+          "contradicted": {
+            "support": 23,
+            "precision": 0.6471,
+            "recall": 0.4783,
+            "f1": 0.55
+          }
+        },
+        "confusion_matrix": {
+          "supported": {
+            "supported": 7,
+            "unsupported": 29,
+            "contradicted": 2
+          },
+          "unsupported": {
+            "supported": 0,
+            "unsupported": 26,
+            "contradicted": 4
+          },
+          "contradicted": {
+            "supported": 2,
+            "unsupported": 10,
+            "contradicted": 11
+          }
+        }
+      },
+      "test": {
+        "n": 42,
+        "accuracy": 0.3333,
+        "macro_f1": 0.3311,
+        "per_class": {
+          "supported": {
+            "support": 19,
+            "precision": 0.8,
+            "recall": 0.2105,
+            "f1": 0.3333
+          },
+          "unsupported": {
+            "support": 10,
+            "precision": 0.2609,
+            "recall": 0.6,
+            "f1": 0.3636
+          },
+          "contradicted": {
+            "support": 13,
+            "precision": 0.2857,
+            "recall": 0.3077,
+            "f1": 0.2963
+          }
+        },
+        "confusion_matrix": {
+          "supported": {
+            "supported": 4,
+            "unsupported": 9,
+            "contradicted": 6
+          },
+          "unsupported": {
+            "supported": 0,
+            "unsupported": 6,
+            "contradicted": 4
+          },
+          "contradicted": {
+            "supported": 1,
+            "unsupported": 8,
+            "contradicted": 4
+          }
+        }
+      },
+      "test_by_language": {
+        "en": {
+          "n": 29,
+          "accuracy": 0.3793,
+          "macro_f1": 0.378,
+          "per_class": {
+            "supported": {
+              "support": 13,
+              "precision": 0.75,
+              "recall": 0.2308,
+              "f1": 0.3529
+            },
+            "unsupported": {
+              "support": 7,
+              "precision": 0.3077,
+              "recall": 0.5714,
+              "f1": 0.4
+            },
+            "contradicted": {
+              "support": 9,
+              "precision": 0.3333,
+              "recall": 0.4444,
+              "f1": 0.381
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 3,
+              "unsupported": 5,
+              "contradicted": 5
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 4,
+              "contradicted": 3
+            },
+            "contradicted": {
+              "supported": 1,
+              "unsupported": 4,
+              "contradicted": 4
+            }
+          }
+        },
+        "ta": {
+          "n": 10,
+          "accuracy": 0.3,
+          "macro_f1": 0.2545,
+          "per_class": {
+            "supported": {
+              "support": 4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "f1": 0.4
+            },
+            "unsupported": {
+              "support": 3,
+              "precision": 0.25,
+              "recall": 0.6667,
+              "f1": 0.3636
+            },
+            "contradicted": {
+              "support": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 1,
+              "unsupported": 3,
+              "contradicted": 0
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 2,
+              "contradicted": 1
+            },
+            "contradicted": {
+              "supported": 0,
+              "unsupported": 3,
+              "contradicted": 0
+            }
+          }
+        },
+        "hi": {
+          "n": 3,
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "per_class": {
+            "supported": {
+              "support": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "unsupported": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 0,
+              "unsupported": 1,
+              "contradicted": 1
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 0,
+              "contradicted": 0
+            },
+            "contradicted": {
+              "supported": 0,
+              "unsupported": 1,
+              "contradicted": 0
+            }
+          }
+        }
+      },
+      "all_by_language": {
+        "en": {
+          "n": 86,
+          "accuracy": 0.4302,
+          "macro_f1": 0.4141,
+          "per_class": {
+            "supported": {
+              "support": 38,
+              "precision": 0.7778,
+              "recall": 0.1842,
+              "f1": 0.2979
+            },
+            "unsupported": {
+              "support": 25,
+              "precision": 0.3636,
+              "recall": 0.8,
+              "f1": 0.5
+            },
+            "contradicted": {
+              "support": 23,
+              "precision": 0.4545,
+              "recall": 0.4348,
+              "f1": 0.4444
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 7,
+              "unsupported": 24,
+              "contradicted": 7
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 20,
+              "contradicted": 5
+            },
+            "contradicted": {
+              "supported": 2,
+              "unsupported": 11,
+              "contradicted": 10
+            }
+          }
+        },
+        "ta": {
+          "n": 35,
+          "accuracy": 0.4857,
+          "macro_f1": 0.4743,
+          "per_class": {
+            "supported": {
+              "support": 13,
+              "precision": 0.75,
+              "recall": 0.2308,
+              "f1": 0.3529
+            },
+            "unsupported": {
+              "support": 12,
+              "precision": 0.3913,
+              "recall": 0.75,
+              "f1": 0.5143
+            },
+            "contradicted": {
+              "support": 10,
+              "precision": 0.625,
+              "recall": 0.5,
+              "f1": 0.5556
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 3,
+              "unsupported": 10,
+              "contradicted": 0
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 9,
+              "contradicted": 3
+            },
+            "contradicted": {
+              "supported": 1,
+              "unsupported": 4,
+              "contradicted": 5
+            }
+          }
+        },
+        "hi": {
+          "n": 12,
+          "accuracy": 0.3333,
+          "macro_f1": 0.2491,
+          "per_class": {
+            "supported": {
+              "support": 6,
+              "precision": 1.0,
+              "recall": 0.1667,
+              "f1": 0.2857
+            },
+            "unsupported": {
+              "support": 3,
+              "precision": 0.3,
+              "recall": 1.0,
+              "f1": 0.4615
+            },
+            "contradicted": {
+              "support": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": {
+            "supported": {
+              "supported": 1,
+              "unsupported": 4,
+              "contradicted": 1
+            },
+            "unsupported": {
+              "supported": 0,
+              "unsupported": 3,
+              "contradicted": 0
+            },
+            "contradicted": {
+              "supported": 0,
+              "unsupported": 3,
+              "contradicted": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

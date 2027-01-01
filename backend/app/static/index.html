@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidence-Grounded Multilingual AI Assistant | Government Schemes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#07172C',
+              900: '#0B2240',
+              800: '#12315B',
+              700: '#1B4375',
+              100: '#E8EFF7',
+              50: '#F4F7FB',
+            },
+            gold: {
+              600: '#A97C16',
+              500: '#C89722',
+              400: '#E3B341',
+              100: '#FAF1D6',
+              50: '#FDF9EC',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(11, 34, 64, 0.06), 0 1px 2px rgba(11, 34, 64, 0.04)',
+            elevated: '0 12px 32px -8px rgba(11, 34, 64, 0.12), 0 4px 12px -4px rgba(11, 34, 64, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body { font-family: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif; background: #F5F7FA; color: #0F172A; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .hero-fade {
+      background: linear-gradient(90deg, #FFFFFF 0%, rgba(255,255,255,0.92) 22%, rgba(255,255,255,0.18) 52%, rgba(255,255,255,0) 100%),
+                  linear-gradient(0deg, #FFFFFF 0%, rgba(255,255,255,0) 24%);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    /* -------------------- Minimalist SVG Icons -------------------- */
+    const Icon = ({ name, className = 'w-4 h-4' }) => {
+      const props = { className, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' };
+      switch (name) {
+        case 'chat': return <svg {...props}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>;
+        case 'home': return <svg {...props}><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>;
+        case 'grid': return <svg {...props}><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>;
+        case 'scale': return <svg {...props}><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2.5 6h5z"/><path d="M19 7l-2.5 6h5z"/><path d="M8 21h8"/></svg>;
+        case 'folder': return <svg {...props}><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>;
+        case 'file': return <svg {...props}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg>;
+        case 'history': return <svg {...props}><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>;
+        case 'alert': return <svg {...props}><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18.4A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.6L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>;
+        case 'user': return <svg {...props}><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>;
+        case 'shield': return <svg {...props}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>;
+        case 'chart': return <svg {...props}><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-6"/></svg>;
+        case 'logout': return <svg {...props}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>;
+        case 'send': return <svg {...props}><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>;
+        case 'clip': return <svg {...props}><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>;
+        case 'upload': return <svg {...props}><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>;
+        case 'download': return <svg {...props}><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>;
+        case 'trash': return <svg {...props}><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>;
+        case 'mail': return <svg {...props}><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>;
+        case 'lock': return <svg {...props}><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>;
+        case 'eye': return <svg {...props}><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>;
+        case 'eyeOff': return <svg {...props}><path d="M9.9 4.2A9.8 9.8 0 0 1 12 4c6 0 10 8 10 8a18.5 18.5 0 0 1-3.2 4.3"/><path d="M6.6 6.6A18.3 18.3 0 0 0 2 12s4 8 10 8a9.8 9.8 0 0 0 5.4-1.6"/><path d="M3 3l18 18"/></svg>;
+        case 'menu': return <svg {...props}><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>;
+        case 'close': return <svg {...props}><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>;
+        case 'check': return <svg {...props}><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>;
+        case 'globe': return <svg {...props}><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>;
+        case 'sparkle': return <svg {...props}><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>;
+        case 'users': return <svg {...props}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>;
+        case 'arrowRight': return <svg {...props}><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>;
+        case 'external': return <svg {...props}><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>;
+        case 'plus': return <svg {...props}><path d="M12 5v14"/><path d="M5 12h14"/></svg>;
+        default: return null;
+      }
+    };
+
+    const BrandEmblem = ({ size = 'md' }) => {
+      const dim = size === 'sm' ? 'w-8 h-8' : size === 'lg' ? 'w-12 h-12' : 'w-10 h-10';
+      return (
+        <div class={`${dim} rounded-full bg-gold-400 flex items-center justify-center shrink-0 ring-2 ring-white/25 shadow-sm`}>
+          <svg class={size === 'sm' ? 'w-4 h-4' : 'w-5 h-5'} viewBox="0 0 24 24" fill="none" stroke="#0B2240" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 10h18" /><path d="M5 10v8" /><path d="M9.5 10v8" /><path d="M14.5 10v8" /><path d="M19 10v8" />
+            <path d="M3 18h18" /><path d="M2 21h20" /><path d="M12 3 3 7.5V10h18V7.5L12 3z" />
+          </svg>
+        </div>
+      );
+    };
+
+    /* -------------------- Trilingual Strings -------------------- */
+    const I18N = {
+      en: {
+        brandTitle: 'Multilingual AI Welfare Assistant',
+        brandShort: 'GovSchemes AI',
+        brandSub: 'Evidence-grounded government scheme guidance',
+        navHome: 'Home',
+        navChat: 'AI Assistant',
+        navSchemes: 'Schemes',
+        navEligibility: 'Eligibility',
+        navMyDocs: 'My Documents',
+        navHistory: 'Chat History',
+        navDocs: 'G.O. Versions',
+        navContradictions: 'Contradictions',
+        navProfile: 'Profile',
+        navAdmin: 'Admin',
+        signIn: 'Sign In',
+        register: 'Register',
+        signOut: 'Sign Out',
+        heroTitle: 'Reliable AI guidance for government welfare schemes',
+        heroSub: 'Ask in Tamil, English, or Hindi and receive concise answers grounded in official Government Orders with page-level citations.',
+        heroCheck1: 'Multilingual support across Tamil, English & Hindi',
+        heroCheck2: 'Claim-level verification with official citations',
+        heroCheck3: 'Deterministic eligibility checks with zero guesswork',
+        heroCtaPrimary: 'Get Started',
+        heroCtaSecondary: 'Browse Schemes',
+        trust1: 'Multilingual',
+        trust2: 'Evidence-Verified',
+        trust3: 'AI-Assisted',
+        trust4: 'Citizen-First',
+        authWelcomeTitle: 'Civic information made clear and verifiable',
+        authWelcomeSub: 'Sign in to access private document storage, saved chat history, and personalized eligibility screening.',
+        loginHeading: 'Sign in to your account',
+        registerHeading: 'Create a new account',
+        emailLabel: 'Email Address',
+        passwordLabel: 'Password',
+        nameLabel: 'Full Name',
+        prefLangLabel: 'Preferred Language',
+        noAccount: 'New here? Create an account',
+        haveAccount: 'Already have an account? Sign in',
+        demoAdminNote: 'First registered account receives admin access for local demo; subsequent accounts are citizens.',
+        chatPlaceholder: 'Type your question in Tamil, English, or Hindi...',
+        send: 'Send',
+        allSchemes: 'All Government Schemes',
+        suggestedLabel: 'Suggested questions',
+        prompt1: 'What is the monthly stipend for Pudhumai Penn scheme?',
+        prompt2: 'PM-KISAN eligibility and exclusion criteria?',
+        prompt3: 'CMCHIS income ceiling and hospital coverage?',
+        welcomeMsg: 'Welcome! I answer questions strictly from verified Tamil Nadu and Central Government Orders. Choose a scheme or ask anything below.',
+        newChat: 'New Chat',
+        abstentionTitle: 'Insufficient Evidence — Abstained',
+        claimsTitle: 'Claim Verification',
+        citationsTitle: 'Official Citations',
+        myDocsTitle: 'My Documents',
+        myDocsSub: 'Private, owner-isolated storage for your supporting certificates.',
+        uploadTitle: 'Drop a file here or click to browse',
+        uploadBtn: 'Select File',
+        uploadHint: 'Supported formats: PDF, JPG, PNG · Max 5 MB',
+        uploadedList: 'Uploaded Documents',
+        noDocs: 'No private documents uploaded yet.',
+        historyTitle: 'Chat History',
+        historySub: 'Your saved evidence-grounded conversations.',
+        noHistory: 'No saved conversations yet.',
+        profileTitle: 'Profile & Settings',
+        profileSub: 'Manage your identity, language preference, and password.',
+        saveChanges: 'Save Changes',
+        changePassword: 'Change Password',
+        currentPw: 'Current Password',
+        newPw: 'New Password (min 8 chars)',
+        updatePw: 'Update Password',
+        memberSince: 'Member Since',
+        roleLabel: 'Account Role',
+        disclaimer: 'Statutory Notice: Automated preliminary guidance based on retrieved Government Orders. Final eligibility is determined by the competent authority.',
+      },
+      ta: {
+        brandTitle: 'அரசு நலத்திட்ட AI உதவியாளர்',
+        brandShort: 'அரசு திட்ட AI',
+        brandSub: 'அதிகாரப்பூர்வ அரசாணை ஆதாரங்களுடன் நம்பகமான தகவல்',
+        navHome: 'முகப்பு',
+        navChat: 'AI உதவியாளர்',
+        navSchemes: 'திட்டங்கள்',
+        navEligibility: 'தகுதி அறிதல்',
+        navMyDocs: 'என் ஆவணங்கள்',
+        navHistory: 'உரையாடல் வரலாறு',
+        navDocs: 'அரசாணை பதிப்புகள்',
+        navContradictions: 'முரண்பாடுகள்',
+        navProfile: 'சுயவிவரம்',
+        navAdmin: 'நிர்வாகம்',
+        signIn: 'உள்நுழைக',
+        register: 'பதிவு செய்க',
+        signOut: 'வெளியேறு',
+        heroTitle: 'அரசு திட்டங்கள் குறித்து நம்பகமான AI வழிகாட்டுதல்',
+        heroSub: 'தமிழ், ஆங்கிலம் அல்லது இந்தியில் கேட்டு, அதிகாரப்பூர்வ அரசாணை ஆதாரங்களுடன் தெளிவான பதில்களைப் பெறுங்கள்.',
+        heroCheck1: 'தமிழ், ஆங்கிலம் மற்றும் இந்தி மொழி ஆதரவு',
+        heroCheck2: 'பக்க எண் மேற்கோளுடன் கூற்று வாரியான சரிபார்ப்பு',
+        heroCheck3: 'துல்லியமான தகுதி மதிப்பீட்டு விதி முறைகள்',
+        heroCtaPrimary: 'இப்போது தொடங்குங்கள்',
+        heroCtaSecondary: 'திட்டங்களை பார்க்க',
+        trust1: 'பல மொழிகள்',
+        trust2: 'ஆதார சரிபார்ப்பு',
+        trust3: 'AI உதவி',
+        trust4: 'மக்கள் நலன் முதன்மை',
+        authWelcomeTitle: 'உங்கள் உரிமைகளுக்கான அரசு சேவைகள் இப்போது எளிதாக',
+        authWelcomeSub: 'தனிப்பட்ட ஆவண சேமிப்பு, உரையாடல் வரலாறு மற்றும் தகுதி மதிப்பீட்டிற்கு உள்நுழைக.',
+        loginHeading: 'கணக்கில் உள்நுழையவும்',
+        registerHeading: 'புதிய கணக்கை உருவாக்கவும்',
+        emailLabel: 'மின்னஞ்சல் முகவரி',
+        passwordLabel: 'கடவுச்சொல்',
+        nameLabel: 'முழுப் பெயர்',
+        prefLangLabel: 'விருப்ப மொழி',
+        noAccount: 'புதிய கணக்கு உருவாக்கவா? பதிவு செய்க',
+        haveAccount: 'ஏற்கனவே கணக்கு உள்ளதா? உள்நுழைக',
+        demoAdminNote: 'முதலில் பதிவு செய்யும் கணக்கு நிர்வாகி (admin) உரிமையைப் பெறும்; அடுத்தடுத்தவை குடிமகன் (citizen) கணக்குகள்.',
+        chatPlaceholder: 'உங்கள் கேள்வியை தமிழ், ஆங்கிலம் அல்லது இந்தியில் தட்டச்சு செய்யுங்கள்...',
+        send: 'அனுப்பு',
+        allSchemes: 'அனைத்து திட்டங்களும்',
+        suggestedLabel: 'பரிந்துரைக்கப்படும் கேள்விகள்',
+        prompt1: 'புதுமைப் பெண் திட்டத்தின் உதவித்தொகை எவ்வளவு?',
+        prompt2: 'PM-KISAN தகுதி மற்றும் விலக்கு விதிகள் என்ன?',
+        prompt3: 'CMCHIS வருமான வரம்பு மற்றும் காப்பீடு எவ்வளவு?',
+        welcomeMsg: 'வணக்கம்! தமிழ்நாடு மற்றும் மத்திய அரசின் அதிகாரப்பூர்வ அரசாணைகளின் அடிப்படையில் மட்டுமே பதிலளிக்கிறேன். உங்கள் கேள்வியைக் கேளுங்கள்.',
+        newChat: 'புதிய உரையாடல்',
+        abstentionTitle: 'போதுமான ஆதாரம் இல்லை — பதில் தவிர்க்கப்பட்டது',
+        claimsTitle: 'கூற்று சரிபார்ப்பு',
+        citationsTitle: 'அதிகாரப்பூர்வ மேற்கோள்கள்',
+        myDocsTitle: 'என் ஆவணங்கள்',
+        myDocsSub: 'உங்கள் சான்றிதழ்களுக்கான பாதுகாப்பான தனிப்பட்ட சேமிப்பு.',
+        uploadTitle: 'கோப்பை இங்கே இழுத்து விடவும் அல்லது தேர்வு செய்யவும்',
+        uploadBtn: 'கோப்பை தேர்வு செய்க',
+        uploadHint: 'ஆதரிக்கப்படும் வடிவங்கள்: PDF, JPG, PNG · அதிகபட்சம் 5 MB',
+        uploadedList: 'பதிவேற்றப்பட்ட ஆவணங்கள்',
+        noDocs: 'இதுவரை ஆவணங்கள் எதுவும் பதிவேற்றப்படவில்லை.',
+        historyTitle: 'உரையாடல் வரலாறு',
+        historySub: 'உங்கள் சேமிக்கப்பட்ட உரையாடல்கள்.',
+        noHistory: 'சேமிக்கப்பட்ட உரையாடல்கள் இல்லை.',
+        profileTitle: 'சுயவிவரம் மற்றும் அமைப்புகள்',
+        profileSub: 'உங்கள் பெயர், மொழி மற்றும் கடவுச்சொல்லை நிர்வகிக்கவும்.',
+        saveChanges: 'மாற்றங்களை சேமி',
+        changePassword: 'கடவுச்சொல் மாற்றம்',
+        currentPw: 'தற்போதைய கடவுச்சொல்',
+        newPw: 'புதிய கடவுச்சொல் (குறைந்தது 8 எழுத்துகள்)',
+        updatePw: 'கடவுச்சொல்லை மாற்று',
+        memberSince: 'பதிவு தேதி',
+        roleLabel: 'கணக்கு வகை',
+        disclaimer: 'சட்டப்பூர்வ அறிவிப்பு: இது அரசாணைகளின் அடிப்படையிலான தானியங்கி பூர்வாங்க மதிப்பீடு மட்டுமே. இறுதி ஒப்புதல் துறை அதிகாரிகளுக்கு உட்பட்டது.',
+      },
+      hi: {
+        brandTitle: 'बहुभाषी AI जन-कल्याण सहायक',
+        brandShort: 'सरकारी योजना AI',
+        brandSub: 'आधिकारिक शासनादेशों पर आधारित विश्वसनीय मार्गदर्शन',
+        navHome: 'होम',
+        navChat: 'AI सहायक',
+        navSchemes: 'योजनाएँ',
+        navEligibility: 'पात्रता जाँच',
+        navMyDocs: 'मेरे दस्तावेज़',
+        navHistory: 'चैट इतिहास',
+        navDocs: 'आदेश संस्करण',
+        navContradictions: 'अंतर विश्लेषण',
+        navProfile: 'प्रोफ़ाइल',
+        navAdmin: 'प्रशासन',
+        signIn: 'लॉग इन',
+        register: 'पंजीकरण',
+        signOut: 'लॉग आउट',
+        heroTitle: 'सरकारी कल्याण योजनाओं के लिए प्रमाण-आधारित AI मार्गदर्शन',
+        heroSub: 'तमिल, अंग्रेज़ी या हिंदी में प्रश्न पूछें और आधिकारिक शासनादेशों से पृष्ठ-स्तरीय संदर्भ सहित सटीक उत्तर प्राप्त करें।',
+        heroCheck1: 'तमिल, अंग्रेज़ी और हिंदी भाषा समर्थन',
+        heroCheck2: 'पृष्ठ संख्या सहित दावा-स्तरीय सत्यापन',
+        heroCheck3: 'नियम-आधारित पारदर्शी पात्रता मूल्यांकन',
+        heroCtaPrimary: 'शुरू करें',
+        heroCtaSecondary: 'योजनाएँ देखें',
+        trust1: 'बहुभाषी',
+        trust2: 'प्रमाणित जानकारी',
+        trust3: 'AI सहायक',
+        trust4: 'नागरिक सर्वोपरि',
+        authWelcomeTitle: 'सरकारी जानकारी अब स्पष्ट और सत्यापित',
+        authWelcomeSub: 'निजी दस्तावेज़ संग्रहण, सहेजे गए चैट इतिहास और पात्रता मूल्यांकन के लिए साइन इन करें।',
+        loginHeading: 'अपने खाते में साइन इन करें',
+        registerHeading: 'नया खाता बनाएँ',
+        emailLabel: 'ईमेल पता',
+        passwordLabel: 'पासवर्ड',
+        nameLabel: 'पूरा नाम',
+        prefLangLabel: 'पसंदीदा भाषा',
+        noAccount: 'नए हैं? नया खाता बनाएँ',
+        haveAccount: 'पहले से खाता है? साइन इन करें',
+        demoAdminNote: 'स्थानीय डेमो में पहला पंजीकृत खाता admin और बाद के खाते citizen होंगे।',
+        chatPlaceholder: 'अपना प्रश्न तमिल, अंग्रेज़ी या हिंदी में लिखें...',
+        send: 'भेजें',
+        allSchemes: 'सभी सरकारी योजनाएँ',
+        suggestedLabel: 'सुझाए गए प्रश्न',
+        prompt1: 'PM-KISAN योजना की पात्रता और लाभ क्या हैं?',
+        prompt2: 'Pudhumai Penn योजना की मासिक सहायता कितनी है?',
+        prompt3: 'CMCHIS आय सीमा और कवरेज क्या है?',
+        welcomeMsg: 'नमस्ते! मैं आधिकारिक शासनादेशों के आधार पर उत्तर देता हूँ। नीचे अपना प्रश्न पूछें।',
+        newChat: 'नई चैट',
+        abstentionTitle: 'अपर्याप्त प्रमाण — उत्तर नहीं दिया गया',
+        claimsTitle: 'दावा सत्यापन',
+        citationsTitle: 'आधिकारिक संदर्भ',
+        myDocsTitle: 'मेरे दस्तावेज़',
+        myDocsSub: 'आपके प्रमाणपत्रों के लिए सुरक्षित निजी संग्रहण।',
+        uploadTitle: 'फ़ाइल यहाँ छोड़ें या चुनें',
+        uploadBtn: 'फ़ाइल चुनें',
+        uploadHint: 'स्वीकृत प्रारूप: PDF, JPG, PNG · अधिकतम 5 MB',
+        uploadedList: 'अपलोड किए गए दस्तावेज़',
+        noDocs: 'अभी कोई दस्तावेज़ अपलोड नहीं हुआ है।',
+        historyTitle: 'चैट इतिहास',
+        historySub: 'आपकी सहेजी गई बातचीत।',
+        noHistory: 'कोई सहेजी गई बातचीत नहीं है।',
+        profileTitle: 'प्रोफ़ाइल और सेटिंग्स',
+        profileSub: 'अपना नाम, भाषा और पासवर्ड प्रबंधित करें।',
+        saveChanges: 'सहेजें',
+        changePassword: 'पासवर्ड बदलें',
+        currentPw: 'वर्तमान पासवर्ड',
+        newPw: 'नया पासवर्ड (न्यूनतम 8 अक्षर)',
+        updatePw: 'पासवर्ड अपडेट करें',
+        memberSince: 'पंजीकरण तिथि',
+        roleLabel: 'खाता प्रकार',
+        disclaimer: 'वैधानिक सूचना: यह केवल आधिकारिक आदेशों पर आधारित प्रारंभिक मूल्यांकन है। अंतिम निर्णय सक्षम प्राधिकारी का होगा।',
+      },
+    };
+
+    const formatBytes = (b) => {
+      if (!b && b !== 0) return '';
+      if (b < 1024) return `${b} B`;
+      if (b < 1024 * 1024) return `${(b / 1024).toFixed(0)} KB`;
+      return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+    };
+
+    const formatDate = (iso) => {
+      if (!iso) return '—';
+      try {
+        return new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      } catch { return String(iso).slice(0, 10); }
+    };
+
+    const initialsOf = (name) => {
+      if (!name) return 'U';
+      return name.trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+    };
+
+    const renderFormattedMessage = (text) => {
+      if (!text) return null;
+      return text.split('\n').map((line, i) => {
+        const trimmed = line.trim();
+        if (!trimmed) return <div key={i} class="h-1.5" />;
+        const heading = trimmed.match(/^\*\*(.+?)\*\*$/);
+        if (heading) {
+          return (
+            <div key={i} class="font-bold text-navy-900 text-[13px] mt-2 first:mt-0">
+              {heading[1]}
+            </div>
+          );
+        }
+        if (trimmed.startsWith('- ') || trimmed.startsWith('• ')) {
+          return (
+            <div key={i} class="flex items-start gap-2 pl-1 text-[13.5px] leading-relaxed">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2 shrink-0"></span>
+              <span>{trimmed.slice(2)}</span>
+            </div>
+          );
+        }
+        return <p key={i} class="text-[13.5px] leading-relaxed">{trimmed}</p>;
+      });
+    };
+
+    const LanguagePills = ({ lang, setLang, dark = false }) => (
+      <div class={`inline-flex items-center p-0.5 rounded-lg border text-xs shrink-0 ${dark ? 'bg-navy-950/60 border-white/15' : 'bg-navy-50 border-slate-200'}`}>
+        {[
+          ['ta', 'தமிழ்'],
+          ['en', 'English'],
+          ['hi', 'हिंदी'],
+        ].map(([code, label]) => (
+          <button
+            key={code}
+            type="button"
+            onClick={() => setLang(code)}
+            class={`px-2.5 py-1 rounded-md font-medium transition whitespace-nowrap ${
+              lang === code
+                ? 'bg-gold-400 text-navy-950 shadow-sm font-semibold'
+                : dark
+                  ? 'text-slate-200 hover:text-white'
+                  : 'text-slate-600 hover:text-navy-900'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    );
+
+    function App() {
+      const [lang, setLang] = useState('ta');
+      const [view, setView] = useState('landing'); // landing | auth | chat | schemes | eligibility | my-documents | history | documents | contradictions | profile | admin
+      const [authMode, setAuthMode] = useState('login'); // login | register
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+      const [authToken, setAuthToken] = useState(() => localStorage.getItem('gov_auth_token') || localStorage.getItem('gov_admin_token') || '');
+      const [currentUser, setCurrentUser] = useState(null);
+      const [authChecked, setAuthChecked] = useState(false);
+
+      // Data
+      const [schemes, setSchemes] = useState([]);
+      const [documents, setDocuments] = useState([]);
+      const [contradictions, setContradictions] = useState([]);
+      const [conversations, setConversations] = useState([]);
+      const [myDocs, setMyDocs] = useState([]);
+      const [adminStats, setAdminStats] = useState(null);
+      const [evalMetrics, setEvalMetrics] = useState(null);
+
+      // Auth Form
+      const [authForm, setAuthForm] = useState({ full_name: '', email: '', password: '', preferred_language: 'ta' });
+      const [showPw, setShowPw] = useState(false);
+      const [authError, setAuthError] = useState('');
+      const [authBusy, setAuthBusy] = useState(false);
+
+      // Chat
+      const [messages, setMessages] = useState([]);
+      const [activeConversationId, setActiveConversationId] = useState(null);
+      const [inputQuery, setInputQuery] = useState('');
+      const [selectedSchemeFilter, setSelectedSchemeFilter] = useState('');
+      const [chatLoading, setChatLoading] = useState(false);
+      const chatEndRef = useRef(null);
+
+      // Eligibility
+      const [selectedEligibilityScheme, setSelectedEligibilityScheme] = useState('TN_PUDHUMAI_PENN');
+      const [profileForm, setProfileForm] = useState({
+        gender: 'Female',
+        school_type: 'Government School (Class 6-12)',
+        enrolled_in_higher_education: true,
+        annual_income: 100000,
+        community: 'SC',
+        owns_cultivable_land: true,
+        paid_income_tax_last_year: false,
+        is_regular_govt_employee: false,
+        has_tn_ration_card: true,
+        age: 35,
+        wetland_acres: 1.5,
+      });
+      const [eligibilityResult, setEligibilityResult] = useState(null);
+      const [eligLoading, setEligLoading] = useState(false);
+
+      // Private Documents
+      const [dragActive, setDragActive] = useState(false);
+      const [uploadMsg, setUploadMsg] = useState({ type: '', text: '' });
+      const [uploading, setUploading] = useState(false);
+      const fileInputRef = useRef(null);
+
+      // Profile Form
+      const [editName, setEditName] = useState('');
+      const [editLang, setEditLang] = useState('ta');
+      const [profileNotice, setProfileNotice] = useState({ type: '', text: '' });
+      const [pwForm, setPwForm] = useState({ current_password: '', new_password: '' });
+      const [pwNotice, setPwNotice] = useState({ type: '', text: '' });
+
+      // Admin login fallback
+      const [adminErr, setAdminErr] = useState('');
+      const [pendingView, setPendingView] = useState(null);
+
+      const t = I18N[lang] || I18N.en;
+
+      const navigate = (nextView, extraAuthMode) => {
+        if (!currentUser && nextView !== 'landing' && nextView !== 'auth') {
+          setPendingView(nextView);
+          setAuthMode(extraAuthMode || 'login');
+          setView('auth');
+          setMobileMenuOpen(false);
+          window.location.hash = 'auth';
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          return;
+        }
+        if (extraAuthMode) setAuthMode(extraAuthMode);
+        setView(nextView);
+        setMobileMenuOpen(false);
+        window.location.hash = nextView;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      };
+
+      useEffect(() => {
+        if (authChecked && !currentUser && view !== 'landing' && view !== 'auth') {
+          setPendingView(view);
+          setAuthMode('login');
+          setView('auth');
+          window.location.hash = 'auth';
+        }
+      }, [authChecked, currentUser, view]);
+
+      useEffect(() => {
+        const hash = (window.location.hash || '').replace('#', '');
+        const valid = ['landing', 'auth', 'chat', 'schemes', 'eligibility', 'my-documents', 'history', 'documents', 'contradictions', 'profile', 'admin'];
+        if (valid.includes(hash)) setView(hash);
+        const onHash = () => {
+          const h = (window.location.hash || '').replace('#', '');
+          if (valid.includes(h)) setView(h);
+        };
+        window.addEventListener('hashchange', onHash);
+        return () => window.removeEventListener('hashchange', onHash);
+      }, []);
+
+      useEffect(() => {
+        fetchPublicData();
+        if (authToken) {
+          hydrateSession(authToken);
+        } else {
+          setAuthChecked(true);
+        }
+      }, []);
+
+      useEffect(() => {
+        setMessages(prev => {
+          if (prev.length === 0) {
+            return [{ id: 'welcome', sender: 'assistant', content: t.welcomeMsg, language: lang, verified_claims: [], citations: [] }];
+          }
+          if (prev.length === 1 && String(prev[0].id).startsWith('welcome')) {
+            return [{ ...prev[0], content: t.welcomeMsg, language: lang }];
+          }
+          return prev;
+        });
+      }, [lang]);
+
+      useEffect(() => {
+        chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+      }, [messages, chatLoading]);
+
+      const authHeaders = (tokOverride) => {
+        const tok = tokOverride !== undefined ? tokOverride : authToken;
+        return tok ? { Authorization: `Bearer ${tok}` } : {};
+      };
+
+      const fetchPublicData = async () => {
+        try {
+          const [sRes, dRes, cRes] = await Promise.all([
+            fetch('/api/v1/schemes'),
+            fetch('/api/v1/documents'),
+            fetch('/api/v1/contradictions'),
+          ]);
+          if (sRes.ok) setSchemes(await sRes.json());
+          if (dRes.ok) setDocuments(await dRes.json());
+          if (cRes.ok) setContradictions(await cRes.json());
+        } catch (e) { console.error(e); }
+      };
+
+      const fetchPrivateData = async (tok, user) => {
+        try {
+          const [cvRes, docRes] = await Promise.all([
+            fetch('/api/v1/chat/conversations', { headers: { Authorization: `Bearer ${tok}` } }),
+            fetch('/api/v1/my-documents', { headers: { Authorization: `Bearer ${tok}` } }),
+          ]);
+          if (cvRes.ok) setConversations(await cvRes.json());
+          if (docRes.ok) setMyDocs(await docRes.json());
+          if (user?.role === 'admin') {
+            const [stRes, evRes] = await Promise.all([
+              fetch('/api/v1/admin/stats', { headers: { Authorization: `Bearer ${tok}` } }),
+              fetch('/api/v1/admin/evaluation', { headers: { Authorization: `Bearer ${tok}` } }),
+            ]);
+            if (stRes.ok) { setAdminStats(await stRes.json()); setAdminErr(''); }
+            if (evRes.ok) setEvalMetrics(await evRes.json());
+          } else {
+            setAdminStats(null);
+            setEvalMetrics(null);
+          }
+        } catch (e) { console.error(e); }
+      };
+
+      const hydrateSession = async (tok) => {
+        try {
+          const res = await fetch('/api/v1/auth/me', { headers: { Authorization: `Bearer ${tok}` } });
+          if (!res.ok) {
+            clearSession();
+            return;
+          }
+          const user = await res.json();
+          setCurrentUser(user);
+          setEditName(user.full_name);
+          setEditLang(user.preferred_language || 'ta');
+          if (['ta', 'en', 'hi'].includes(user.preferred_language)) setLang(user.preferred_language);
+          await fetchPrivateData(tok, user);
+        } catch (e) { console.error(e); }
+        finally { setAuthChecked(true); }
+      };
+
+      const clearSession = () => {
+        localStorage.removeItem('gov_auth_token');
+        localStorage.removeItem('gov_admin_token');
+        setAuthToken('');
+        setCurrentUser(null);
+        setConversations([]);
+        setMyDocs([]);
+        setActiveConversationId(null);
+        setAdminStats(null);
+        setEvalMetrics(null);
+        setMessages([{ id: 'welcome', sender: 'assistant', content: t.welcomeMsg, language: lang, verified_claims: [], citations: [] }]);
+        navigate('landing');
+      };
+
+      const handleAuthSubmit = async (e) => {
+        e.preventDefault();
+        setAuthError('');
+        setAuthBusy(true);
+        try {
+          const endpoint = authMode === 'register' ? '/api/v1/auth/register' : '/api/v1/auth/login';
+          const body = authMode === 'register'
+            ? { full_name: authForm.full_name.trim(), email: authForm.email.trim(), password: authForm.password, preferred_language: authForm.preferred_language }
+            : { email: authForm.email.trim(), password: authForm.password };
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const msg = typeof data.detail === 'string'
+              ? data.detail
+              : (Array.isArray(data.detail) && data.detail[0]?.msg) || 'Authentication failed.';
+            setAuthError(msg);
+            return;
+          }
+          localStorage.setItem('gov_auth_token', data.access_token);
+          if (data.user.role === 'admin') localStorage.setItem('gov_admin_token', data.access_token);
+          else localStorage.removeItem('gov_admin_token');
+          setAuthToken(data.access_token);
+          setCurrentUser(data.user);
+          setEditName(data.user.full_name);
+          setEditLang(data.user.preferred_language || 'ta');
+          if (['ta', 'en', 'hi'].includes(data.user.preferred_language)) setLang(data.user.preferred_language);
+          setAuthForm({ full_name: '', email: '', password: '', preferred_language: lang });
+          await fetchPrivateData(data.access_token, data.user);
+          const target = pendingView || 'chat';
+          setPendingView(null);
+          setView(target);
+          setMobileMenuOpen(false);
+          window.location.hash = target;
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        } catch {
+          setAuthError('Network error while connecting to server.');
+        } finally {
+          setAuthBusy(false);
+        }
+      };
+
+      const handleSendMessage = async (textOverride) => {
+        const query = (textOverride ?? inputQuery).trim();
+        if (!query || chatLoading) return;
+        setMessages(prev => [...prev, { id: 'u-' + Date.now(), sender: 'user', content: query, language: lang }]);
+        setInputQuery('');
+        setChatLoading(true);
+        try {
+          const res = await fetch('/api/v1/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...authHeaders() },
+            body: JSON.stringify({
+              query,
+              conversation_id: activeConversationId,
+              preferred_language: lang,
+              scheme_filter: selectedSchemeFilter || null,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setMessages(prev => [...prev, { id: 'err-' + Date.now(), sender: 'assistant', content: data.detail || 'Request failed.', language: lang, verified_claims: [], citations: [] }]);
+            return;
+          }
+          if (data.conversation_id) setActiveConversationId(data.conversation_id);
+          setMessages(prev => [...prev, {
+            id: data.message_id || 'a-' + Date.now(),
+            sender: 'assistant',
+            content: data.response_text,
+            language: data.response_language,
+            is_abstained: data.is_abstained,
+            abstention_reason: data.abstention_reason,
+            verified_claims: data.verified_claims || [],
+            citations: data.citations || [],
+          }]);
+          if (authToken) {
+            const cvRes = await fetch('/api/v1/chat/conversations', { headers: authHeaders() });
+            if (cvRes.ok) setConversations(await cvRes.json());
+          }
+        } catch {
+          setMessages(prev => [...prev, { id: 'net-' + Date.now(), sender: 'assistant', content: 'Network error communicating with the knowledge base.', language: 'en', verified_claims: [], citations: [] }]);
+        } finally {
+          setChatLoading(false);
+        }
+      };
+
+      const startNewChat = () => {
+        setActiveConversationId(null);
+        setMessages([{ id: 'welcome-' + Date.now(), sender: 'assistant', content: t.welcomeMsg, language: lang, verified_claims: [], citations: [] }]);
+        navigate('chat');
+      };
+
+      const openConversation = async (id) => {
+        try {
+          const res = await fetch(`/api/v1/chat/conversations/${id}`, { headers: authHeaders() });
+          if (!res.ok) return;
+          const data = await res.json();
+          setActiveConversationId(data.conversation_id);
+          setMessages((data.messages || []).map(m => ({
+            id: m.id,
+            sender: m.sender,
+            content: m.content,
+            language: m.language || lang,
+            is_abstained: m.is_abstained,
+            verified_claims: (m.claims || []).map(c => ({
+              claim_text: c.claim_text,
+              status: c.status,
+              confidence: c.confidence,
+              source_doc_number: c.source_doc_number,
+              source_page: c.source_page,
+            })),
+            citations: [],
+          })));
+          navigate('chat');
+        } catch (e) { console.error(e); }
+      };
+
+      const deleteConversation = async (id) => {
+        const res = await fetch(`/api/v1/chat/conversations/${id}`, { method: 'DELETE', headers: authHeaders() });
+        if (res.ok) {
+          setConversations(prev => prev.filter(c => c.id !== id));
+          if (activeConversationId === id) startNewChat();
+        }
+      };
+
+      const handleEvaluateEligibility = async () => {
+        setEligLoading(true);
+        try {
+          const res = await fetch('/api/v1/eligibility/evaluate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...authHeaders() },
+            body: JSON.stringify({
+              scheme_code: selectedEligibilityScheme,
+              user_profile: profileForm,
+              preferred_language: lang,
+            }),
+          });
+          if (res.ok) setEligibilityResult(await res.json());
+        } catch (e) { console.error(e); }
+        finally { setEligLoading(false); }
+      };
+
+      const uploadPrivateFile = async (file) => {
+        if (!file) return;
+        setUploadMsg({ type: '', text: '' });
+        if (file.size > 5 * 1024 * 1024) {
+          setUploadMsg({ type: 'error', text: 'File exceeds the 5 MB limit.' });
+          return;
+        }
+        setUploading(true);
+        try {
+          const fd = new FormData();
+          fd.append('file', file);
+          const res = await fetch('/api/v1/my-documents/upload', {
+            method: 'POST',
+            headers: authHeaders(),
+            body: fd,
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            setUploadMsg({ type: 'error', text: data.detail || 'Upload failed.' });
+            return;
+          }
+          setMyDocs(prev => [data, ...prev]);
+          setUploadMsg({ type: 'ok', text: `Uploaded ${data.original_filename}` });
+        } catch {
+          setUploadMsg({ type: 'error', text: 'Network error during upload.' });
+        } finally {
+          setUploading(false);
+          if (fileInputRef.current) fileInputRef.current.value = '';
+        }
+      };
+
+      const downloadPrivateFile = async (doc) => {
+        const res = await fetch(`/api/v1/my-documents/${doc.id}/download`, { headers: authHeaders() });
+        if (!res.ok) return;
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = doc.original_filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      const deletePrivateFile = async (docId) => {
+        const res = await fetch(`/api/v1/my-documents/${docId}`, { method: 'DELETE', headers: authHeaders() });
+        if (res.ok) setMyDocs(prev => prev.filter(d => d.id !== docId));
+      };
+
+      const saveProfile = async (e) => {
+        e.preventDefault();
+        setProfileNotice({ type: '', text: '' });
+        const res = await fetch('/api/v1/auth/me', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify({ full_name: editName.trim(), preferred_language: editLang }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setProfileNotice({ type: 'error', text: data.detail || 'Could not update profile.' });
+          return;
+        }
+        setCurrentUser(data);
+        setLang(data.preferred_language);
+        setProfileNotice({ type: 'ok', text: 'Profile saved.' });
+      };
+
+      const submitPasswordChange = async (e) => {
+        e.preventDefault();
+        setPwNotice({ type: '', text: '' });
+        const res = await fetch('/api/v1/auth/change-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify(pwForm),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setPwNotice({ type: 'error', text: data.detail || 'Password update failed.' });
+          return;
+        }
+        setPwForm({ current_password: '', new_password: '' });
+        setPwNotice({ type: 'ok', text: 'Password updated successfully.' });
+      };
+
+      /* -------------------- VIEW: LANDING -------------------- */
+      if (view === 'landing') {
+        return (
+          <div class="min-h-screen flex flex-col bg-white">
+            {/* Single-row Navy Top Header */}
+            <header class="bg-navy-900 text-white border-b border-white/10">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+                <button onClick={() => navigate('landing')} class="flex items-center gap-3 min-w-0 text-left">
+                  <BrandEmblem size="md" />
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm sm:text-base tracking-tight truncate">{t.brandTitle}</div>
+                    <div class="hidden lg:block text-[11px] text-slate-300">{t.brandSub}</div>
+                  </div>
+                </button>
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                  <div class="hidden sm:block"><LanguagePills lang={lang} setLang={setLang} dark /></div>
+                  {currentUser ? (
+                    <button onClick={() => navigate('chat')} class="px-4 py-2 rounded-lg bg-gold-400 hover:bg-gold-500 text-navy-950 font-semibold text-xs transition whitespace-nowrap">
+                      {t.navChat}
+                    </button>
+                  ) : (
+                    <>
+                      <button onClick={() => navigate('auth', 'login')} class="px-3.5 py-2 rounded-lg border border-white/30 hover:bg-white/10 text-white font-medium text-xs transition whitespace-nowrap">
+                        {t.signIn}
+                      </button>
+                      <button onClick={() => navigate('auth', 'register')} class="px-4 py-2 rounded-lg bg-gold-400 hover:bg-gold-500 text-navy-950 font-semibold text-xs transition whitespace-nowrap shadow-sm">
+                        {t.register}
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+              {/* Compact Secondary Navigation — only shown after login */}
+              {currentUser && (
+                <div class="bg-white border-b border-slate-200">
+                  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar h-11">
+                    <nav class="flex items-center gap-1 sm:gap-2 text-xs font-medium text-slate-600 shrink-0">
+                      {[
+                        ['landing', 'home', t.navHome],
+                        ['chat', 'chat', t.navChat],
+                        ['schemes', 'grid', t.navSchemes],
+                        ['eligibility', 'scale', t.navEligibility],
+                        ['documents', 'file', t.navDocs],
+                        ['contradictions', 'alert', t.navContradictions],
+                      ].map(([id, ic, lbl]) => (
+                        <button
+                          key={id}
+                          onClick={() => navigate(id)}
+                          class={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition whitespace-nowrap ${view === id ? 'bg-navy-50 text-navy-900 font-semibold' : 'hover:bg-slate-100 hover:text-navy-900'}`}
+                        >
+                          <Icon name={ic} className="w-3.5 h-3.5" />
+                          <span>{lbl}</span>
+                        </button>
+                      ))}
+                    </nav>
+                  </div>
+                </div>
+              )}
+              <div class="sm:hidden bg-navy-50/70 border-b border-slate-200/80 px-4 py-2 flex justify-center">
+                <LanguagePills lang={lang} setLang={setLang} />
+              </div>
+            </header>
+
+            {/* Spacious Hero Section */}
+            <section class="relative overflow-hidden bg-gradient-to-b from-navy-50/60 via-white to-white">
+              <div class="hidden lg:block absolute inset-y-0 right-0 w-[62%] pointer-events-none">
+                <img src="/static/hero-civic.jpg" alt="" class="w-full h-full object-cover object-right opacity-95" />
+                <div class="absolute inset-0 hero-fade"></div>
+              </div>
+
+              <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 lg:pt-20 lg:pb-24">
+                <div class="max-w-xl">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-50 border border-gold-400/40 text-gold-600 text-[11px] font-semibold tracking-wide mb-5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
+                    <span>Tamil Nadu &amp; Central Welfare Orders</span>
+                  </div>
+                  <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-navy-900 leading-[1.2] tracking-tight mb-5">
+                    {t.heroTitle}
+                  </h1>
+                  <p class="text-slate-600 text-base leading-relaxed mb-7">
+                    {t.heroSub}
+                  </p>
+                  <ul class="space-y-2.5 mb-8 text-sm text-navy-900 font-medium">
+                    {[t.heroCheck1, t.heroCheck2, t.heroCheck3].map((item, idx) => (
+                      <li key={idx} class="flex items-center gap-2.5">
+                        <span class="text-gold-500 shrink-0"><Icon name="check" className="w-4 h-4" /></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <button
+                      onClick={() => currentUser ? navigate('chat') : navigate('auth', 'register')}
+                      class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 font-semibold text-sm shadow-elevated transition"
+                    >
+                      <span>{t.heroCtaPrimary}</span>
+                      <Icon name="arrowRight" className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => navigate('schemes')}
+                      class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-navy-50 text-navy-900 border border-slate-300 font-semibold text-sm transition"
+                    >
+                      <span>{t.heroCtaSecondary}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Mobile Hero Image */}
+                <div class="mt-10 lg:hidden rounded-2xl overflow-hidden border border-slate-200 shadow-card">
+                  <img src="/static/hero-civic.jpg" alt="" class="w-full h-48 object-cover object-right" />
+                </div>
+
+                {/* 4 Clean Trust Pills */}
+                <div class="mt-12 lg:mt-16 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl">
+                  {[
+                    ['globe', t.trust1, 'TA · EN · HI'],
+                    ['shield', t.trust2, 'Page-level citations'],
+                    ['sparkle', t.trust3, 'Grounded RAG'],
+                    ['users', t.trust4, 'Transparent rules'],
+                  ].map(([ic, title, sub], i) => (
+                    <div key={i} class="bg-white/95 backdrop-blur rounded-xl border border-slate-200/90 shadow-card px-4 py-4 flex flex-col items-center text-center">
+                      <div class="w-9 h-9 rounded-full bg-navy-50 text-navy-800 flex items-center justify-center mb-2">
+                        <Icon name={ic} className="w-4 h-4" />
+                      </div>
+                      <div class="text-xs font-semibold text-navy-900">{title}</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">{sub}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+                {/* Pilot Categories Overview */}
+            <section class="bg-navy-50/50 border-t border-slate-200/80 py-14">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex items-end justify-between gap-4 mb-8">
+                  <div>
+                    <h2 class="text-xl font-bold text-navy-900">
+                      {lang === 'ta' ? 'முன்னோடி நலத்திட்ட பிரிவுகள்' : lang === 'hi' ? 'प्रमुख कल्याण श्रेणियाँ' : 'Pilot Welfare Categories'}
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">
+                      {lang === 'ta' ? 'மூன்று முக்கிய துறைகளில் கட்டமைக்கப்பட்ட விதிகள் மற்றும் அரசாணைகள்' : lang === 'hi' ? 'तीन प्रमुख क्षेत्रों में संरचित नियम और शासनादेश' : 'Structured rules and Government Orders across three priority sectors'}
+                    </p>
+                  </div>
+                  <button onClick={() => navigate('schemes')} class="text-xs font-semibold text-navy-800 hover:text-gold-600 inline-flex items-center gap-1 whitespace-nowrap">
+                    {lang === 'ta' ? 'அனைத்தையும் பார்க்க' : lang === 'hi' ? 'सभी देखें' : 'View all'} <Icon name="arrowRight" className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {(lang === 'ta' ? [
+                    ['கல்வி மற்றும் உதவித்தொகை', 'புதுமைப் பெண் திட்டம் மற்றும் SC/ST உயர்கல்வி உதவித்தொகை வழிகாட்டுதல்கள்.', '2 திட்டங்கள்'],
+                    ['விவசாயம் மற்றும் உழவர் நலம்', 'PM-KISAN மத்திய வழிகாட்டுதல்கள் மற்றும் உழவர் பாதுகாப்பு திட்டம்.', '2 திட்டங்கள்'],
+                    ['சுகாதாரம் மற்றும் காப்பீடு', 'CMCHIS செயலில் உள்ள அரசாணை (G.O. 412) மற்றும் ஆயுஷ்மான் பாரத் PM-JAY.', '2 திட்டங்கள்'],
+                  ] : lang === 'hi' ? [
+                    ['शिक्षा एवं छात्रवृत्ति', 'पुदुमै पेन योजना और पोस्ट-मैट्रिक SC/ST छात्रवृत्ति दिशानिर्देश।', '2 योजनाएँ'],
+                    ['कृषि एवं किसान कल्याण', 'PM-KISAN केंद्रीय दिशानिर्देश और उझवर पातुकाप्पु योजना।', '2 योजनाएँ'],
+                    ['स्वास्थ्य एवं कल्याण', 'CMCHIS सक्रिय आदेश (G.O. 412) और आयुष्मान भारत PM-JAY।', '2 योजनाएँ'],
+                  ] : [
+                    ['Education & Scholarships', 'Pudhumai Penn Thittam and Post-Matric SC/ST Scholarship guidelines.', '2 schemes'],
+                    ['Agriculture & Farmers', 'PM-KISAN Central Guidelines and CM Uzhavar Pathukappu Thittam.', '2 schemes'],
+                    ['Healthcare & Welfare', 'CMCHIS active amendment (G.O. 412) and Ayushman Bharat PM-JAY.', '2 schemes'],
+                  ]).map(([title, desc, badge], i) => (
+                    <div key={i} class="bg-white rounded-xl border border-slate-200 shadow-card p-6 hover:border-gold-400/70 transition">
+                      <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-gold-50 text-gold-600 border border-gold-400/30 mb-3">{badge}</span>
+                      <h3 class="text-sm font-bold text-navy-900 mb-1.5">{title}</h3>
+                      <p class="text-xs text-slate-600 leading-relaxed">{desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </div>
+        );
+      }
+
+      /* -------------------- VIEW: DEDICATED AUTH -------------------- */
+      if (view === 'auth') {
+        return (
+          <div class="min-h-screen bg-navy-50 flex flex-col">
+            <header class="bg-navy-900 text-white h-16 border-b border-white/10">
+              <div class="max-w-6xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
+                <button onClick={() => navigate('landing')} class="flex items-center gap-3">
+                  <BrandEmblem size="sm" />
+                  <span class="font-bold text-sm tracking-tight">{t.brandTitle}</span>
+                </button>
+                <button onClick={() => navigate('landing')} class="text-xs text-slate-200 hover:text-white underline">
+                  ← {t.navHome}
+                </button>
+              </div>
+            </header>
+
+            <main class="flex-1 flex items-center justify-center p-4 sm:p-8">
+              <div class="w-full max-w-4xl bg-white rounded-2xl shadow-elevated border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+                {/* Left Civic Panel */}
+                <div class="md:col-span-5 bg-navy-900 text-white relative overflow-hidden flex flex-col justify-between p-8 min-h-[220px]">
+                  <img src="/static/hero-civic.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-right opacity-20 mix-blend-luminosity" />
+                  <div class="relative z-10">
+                    <BrandEmblem size="lg" />
+                    <h2 class="text-xl font-bold leading-snug mt-6">{t.authWelcomeTitle}</h2>
+                    <p class="text-xs text-slate-300 leading-relaxed mt-3">{t.authWelcomeSub}</p>
+                  </div>
+                  <div class="relative z-10 pt-8 hidden md:block">
+                    <div class="h-0.5 w-12 bg-gold-400 mb-3"></div>
+                    <p class="text-[11px] text-slate-300">Argon2id-secured authentication · Owner-isolated private documents &amp; chat history</p>
+                  </div>
+                </div>
+
+                {/* Right Form Panel */}
+                <div class="md:col-span-7 p-7 sm:p-10">
+                  <div class="flex items-center justify-between gap-2 mb-6">
+                    <h1 class="text-xl font-bold text-navy-900">
+                      {authMode === 'register' ? t.registerHeading : t.loginHeading}
+                    </h1>
+                    <LanguagePills lang={lang} setLang={setLang} />
+                  </div>
+
+                  <form onSubmit={handleAuthSubmit} class="space-y-4">
+                    {authMode === 'register' && (
+                      <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">{t.nameLabel}</label>
+                        <div class="relative">
+                          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><Icon name="user" className="w-4 h-4" /></span>
+                          <input
+                            type="text"
+                            required
+                            value={authForm.full_name}
+                            onChange={(e) => setAuthForm({ ...authForm, full_name: e.target.value })}
+                            placeholder="e.g., Anitha Kumar"
+                            class="w-full pl-10 pr-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1.5">{t.emailLabel}</label>
+                      <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><Icon name="mail" className="w-4 h-4" /></span>
+                        <input
+                          type="email"
+                          required
+                          value={authForm.email}
+                          onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
+                          placeholder="you@example.com"
+                          class="w-full pl-10 pr-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1.5">{t.passwordLabel}</label>
+                      <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><Icon name="lock" className="w-4 h-4" /></span>
+                        <input
+                          type={showPw ? 'text' : 'password'}
+                          required
+                          minLength={authMode === 'register' ? 8 : 1}
+                          value={authForm.password}
+                          onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
+                          placeholder={authMode === 'register' ? 'Minimum 8 characters' : '••••••••'}
+                          class="w-full pl-10 pr-10 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPw(!showPw)}
+                          class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-800"
+                          aria-label="Toggle password visibility"
+                        >
+                          <Icon name={showPw ? 'eyeOff' : 'eye'} className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {authMode === 'register' && (
+                      <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">{t.prefLangLabel}</label>
+                        <select
+                          value={authForm.preferred_language}
+                          onChange={(e) => setAuthForm({ ...authForm, preferred_language: e.target.value })}
+                          class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-navy-800"
+                        >
+                          <option value="ta">தமிழ் (Tamil)</option>
+                          <option value="en">English</option>
+                          <option value="hi">हिंदी (Hindi)</option>
+                        </select>
+                        <p class="text-[11px] text-slate-500 mt-2">{t.demoAdminNote}</p>
+                      </div>
+                    )}
+
+                    {authError && (
+                      <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+                        {authError}
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={authBusy}
+                      class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 disabled:bg-slate-300 text-white font-semibold text-sm transition shadow-sm"
+                    >
+                      {authBusy ? 'Please wait...' : (authMode === 'register' ? t.register : t.signIn)}
+                    </button>
+                  </form>
+
+                  <div class="mt-6 pt-5 border-t border-slate-200 text-center">
+                    <button
+                      type="button"
+                      onClick={() => { setAuthMode(authMode === 'register' ? 'login' : 'register'); setAuthError(''); }}
+                      class="text-xs font-semibold text-navy-800 hover:text-gold-600 transition"
+                    >
+                      {authMode === 'register' ? t.haveAccount : t.noAccount}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+        );
+      }
+
+      /* -------------------- WORKSPACE SHELL (SIDEBAR + MAIN) -------------------- */
+      const navItems = [
+        { id: 'chat', icon: 'chat', label: t.navChat },
+        { id: 'schemes', icon: 'grid', label: t.navSchemes },
+        { id: 'eligibility', icon: 'scale', label: t.navEligibility },
+        { id: 'my-documents', icon: 'folder', label: t.navMyDocs },
+        { id: 'history', icon: 'history', label: t.navHistory },
+        { id: 'documents', icon: 'file', label: t.navDocs },
+        { id: 'contradictions', icon: 'alert', label: t.navContradictions },
+        { id: 'profile', icon: 'user', label: t.navProfile },
+      ];
+      if (currentUser?.role === 'admin') {
+        navItems.push({ id: 'admin', icon: 'chart', label: t.navAdmin });
+      }
+
+      const currentNavTitle = (navItems.find(n => n.id === view) || { label: t.navAdmin }).label;
+
+      const SidebarContent = ({ onClose }) => (
+        <div class="flex flex-col h-full bg-navy-900 text-white">
+          <div class="h-16 px-4 flex items-center justify-between gap-2 border-b border-white/10 shrink-0">
+            <button onClick={() => navigate('landing')} class="flex items-center gap-2.5 min-w-0 text-left">
+              <BrandEmblem size="sm" />
+              <div class="min-w-0">
+                <div class="text-sm font-bold leading-tight truncate">{t.brandShort}</div>
+                <div class="text-[10px] text-slate-300 truncate">{t.trust1}</div>
+              </div>
+            </button>
+            {onClose && (
+              <button onClick={onClose} class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 shrink-0" aria-label="Close navigation">
+                <Icon name="close" className="w-5 h-5" />
+              </button>
+            )}
+          </div>
+
+          <nav class="flex-1 overflow-y-auto custom-scroll px-3 py-4 space-y-1">
+            {navItems.map(item => {
+              const active = view === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => navigate(item.id)}
+                  class={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition text-left ${
+                    active
+                      ? 'bg-navy-800 text-white font-semibold shadow-sm ring-1 ring-gold-400/40'
+                      : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                  }`}
+                >
+                  <span class={active ? 'text-gold-400' : 'text-slate-400'}>
+                    <Icon name={item.icon} className="w-4 h-4" />
+                  </span>
+                  <span class="truncate">{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          <div class="p-3 border-t border-white/10 shrink-0">
+            {currentUser ? (
+              <button
+                onClick={clearSession}
+                class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-slate-300 hover:bg-white/10 hover:text-white transition"
+              >
+                <Icon name="logout" className="w-4 h-4 text-slate-400" />
+                <span>{t.signOut}</span>
+              </button>
+            ) : (
+              <button
+                onClick={() => navigate('auth', 'login')}
+                class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-gold-400 hover:bg-gold-500 text-navy-950 transition"
+              >
+                <span>{t.signIn} / {t.register}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      );
+
+      const requireAuthCard = (title) => (
+        <div class="max-w-md mx-auto mt-12 bg-white rounded-2xl border border-slate-200 shadow-card p-8 text-center">
+          <div class="w-12 h-12 rounded-full bg-navy-50 text-navy-900 flex items-center justify-center mx-auto mb-4">
+            <Icon name="lock" className="w-5 h-5" />
+          </div>
+          <h2 class="text-lg font-bold text-navy-900 mb-2">{title}</h2>
+          <p class="text-xs text-slate-600 mb-6">Sign in or create an account to access your private workspace.</p>
+          <div class="flex items-center justify-center gap-3">
+            <button onClick={() => navigate('auth', 'login')} class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition">{t.signIn}</button>
+            <button onClick={() => navigate('auth', 'register')} class="px-5 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-semibold transition">{t.register}</button>
+          </div>
+        </div>
+      );
+
+      return (
+        <div class="min-h-screen flex bg-[#F5F7FA]">
+          {/* Desktop Compact Sidebar */}
+          <aside class="hidden lg:block w-60 shrink-0 sticky top-0 h-screen">
+            <SidebarContent />
+          </aside>
+
+          {/* Mobile Drawer */}
+          {mobileMenuOpen && (
+            <div class="lg:hidden fixed inset-0 z-50 flex">
+              <div class="fixed inset-0 bg-navy-950/60" onClick={() => setMobileMenuOpen(false)}></div>
+              <div class="relative w-64 max-w-[82vw] h-full shadow-2xl">
+                <SidebarContent onClose={() => setMobileMenuOpen(false)} />
+              </div>
+            </div>
+          )}
+
+          {/* Main Area */}
+          <div class="flex-1 flex flex-col min-w-0">
+            {/* Slim Top Bar */}
+            <header class="sticky top-0 z-30 h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <button
+                  onClick={() => setMobileMenuOpen(true)}
+                  class="lg:hidden p-2 rounded-lg text-navy-900 hover:bg-navy-50"
+                  aria-label="Open menu"
+                >
+                  <Icon name="menu" className="w-5 h-5" />
+                </button>
+                <h1 class="text-base sm:text-lg font-bold text-navy-900 truncate">{currentNavTitle}</h1>
+              </div>
+
+              <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <div class="hidden sm:block"><LanguagePills lang={lang} setLang={setLang} /></div>
+                {currentUser ? (
+                  <button
+                    onClick={() => navigate('profile')}
+                    class="flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-navy-50 hover:bg-navy-100 border border-slate-200 transition"
+                  >
+                    <span class="w-7 h-7 rounded-full bg-navy-900 text-gold-400 text-xs font-bold flex items-center justify-center">
+                      {initialsOf(currentUser.full_name)}
+                    </span>
+                    <span class="hidden md:inline text-xs font-semibold text-navy-900 max-w-[120px] truncate">{currentUser.full_name}</span>
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => navigate('auth', 'login')}
+                    class="px-3.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition"
+                  >
+                    {t.signIn}
+                  </button>
+                )}
+              </div>
+            </header>
+
+            {/* View Content */}
+            <main class={`flex-1 ${view === 'chat' ? 'flex flex-col overflow-hidden' : 'p-4 sm:p-6 lg:p-8'}`}>
+
+              {/* -------- VIEW: AI ASSISTANT (CENTRAL) -------- */}
+              {view === 'chat' && (
+                <div class="flex-1 flex flex-col max-w-4xl w-full mx-auto px-3 sm:px-6 pt-4 pb-4 h-[calc(100vh-4rem)]">
+                  {/* Focused Scheme + New Chat bar */}
+                  <div class="flex items-center justify-between gap-3 mb-3 shrink-0">
+                    <select
+                      value={selectedSchemeFilter}
+                      onChange={(e) => setSelectedSchemeFilter(e.target.value)}
+                      class="flex-1 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-navy-900 shadow-card focus:outline-none focus:ring-2 focus:ring-navy-800"
+                    >
+                      <option value="">{t.allSchemes}</option>
+                      {schemes.map(s => (
+                        <option key={s.code} value={s.code}>{lang === 'ta' ? s.title_ta : s.title_en}</option>
+                      ))}
+                    </select>
+                    <button
+                      onClick={startNewChat}
+                      class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-navy-800 text-navy-900 text-xs font-semibold shadow-card shrink-0"
+                    >
+                      <Icon name="plus" className="w-3.5 h-3.5" />
+                      <span class="hidden sm:inline">{t.newChat}</span>
+                    </button>
+                  </div>
+
+                  {/* Conversation Feed */}
+                  <div class="flex-1 overflow-y-auto custom-scroll space-y-5 pr-1 pb-4">
+                    {messages.map((m, idx) => (
+                      <div key={m.id || idx} class={`flex items-start gap-3 ${m.sender === 'user' ? 'flex-row-reverse' : ''}`}>
+                        {m.sender === 'assistant' ? (
+                          <BrandEmblem size="sm" />
+                        ) : (
+                          <div class="w-8 h-8 rounded-full bg-navy-900 text-gold-400 text-xs font-bold flex items-center justify-center shrink-0">
+                            {currentUser ? initialsOf(currentUser.full_name) : 'U'}
+                          </div>
+                        )}
+
+                        {m.is_abstained ? (
+                          <div class="max-w-2xl bg-gold-50 border border-gold-400/60 rounded-2xl rounded-tl-sm px-5 py-4 shadow-card">
+                            <div class="flex items-center gap-2 text-xs font-bold text-navy-900 mb-1.5">
+                              <span class="text-gold-600"><Icon name="shield" className="w-4 h-4" /></span>
+                              <span>{t.abstentionTitle}</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">{m.content}</p>
+                            {m.abstention_reason && (
+                              <p class="mt-2 text-[11px] text-slate-600 bg-white/80 rounded-lg px-3 py-1.5 border border-gold-400/30 font-mono">
+                                {m.abstention_reason}
+                              </p>
+                            )}
+                          </div>
+                        ) : (
+                          <div class={`max-w-2xl rounded-2xl px-5 py-3.5 text-sm leading-relaxed shadow-card ${
+                            m.sender === 'user'
+                              ? 'bg-navy-900 text-white rounded-tr-sm'
+                              : 'bg-white text-slate-800 border border-slate-200 rounded-tl-sm'
+                          }`}>
+                            <div class={m.sender === 'user' ? 'whitespace-pre-line text-sm' : 'space-y-1'}>
+                              {m.sender === 'user' ? m.content : renderFormattedMessage(m.content)}
+                            </div>
+
+                            {/* Collapsible Technical Verification Details (kept hidden by default per citizen-facing rule #9) */}
+                            {m.verified_claims && m.verified_claims.length > 0 && (
+                              <details class="mt-4 pt-3 border-t border-slate-100 group">
+                                <summary class="cursor-pointer select-none text-[11px] font-medium text-slate-500 hover:text-navy-900 flex items-center gap-1.5 list-none">
+                                  <Icon name="shield" className="w-3.5 h-3.5 text-navy-700" />
+                                  <span>{t.claimsTitle} ({m.verified_claims.length})</span>
+                                  <span class="text-[10px] text-slate-400 ml-1 group-open:hidden">Show details</span>
+                                  <span class="text-[10px] text-slate-400 ml-1 hidden group-open:inline">Hide details</span>
+                                </summary>
+                                <div class="space-y-1.5 mt-2.5">
+                                  {m.verified_claims.map((cl, ci) => {
+                                    const st = cl.status === 'supported'
+                                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                      : cl.status === 'partially_supported'
+                                        ? 'bg-gold-50 text-gold-600 border-gold-400/50'
+                                        : cl.status === 'contradicted'
+                                          ? 'bg-rose-50 text-rose-800 border-rose-200'
+                                          : 'bg-slate-100 text-slate-700 border-slate-200';
+                                    return (
+                                      <div key={ci} class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50/80 border border-slate-200/80 rounded-lg px-3 py-2 text-xs">
+                                        <div class="min-w-0">
+                                          <span class="text-slate-800">{cl.claim_text}</span>
+                                          {cl.source_doc_number && (
+                                            <span class="block text-[11px] text-slate-500 mt-0.5">{cl.source_doc_number} · Page {cl.source_page}</span>
+                                          )}
+                                        </div>
+                                        <span class={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${st}`}>
+                                          {cl.status.replace(/_/g, ' ')}
+                                        </span>
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              </details>
+                            )}
+
+                            {/* Citations + Amendment Note */}
+                            {m.citations && m.citations.length > 0 && (
+                              <div class="mt-3 pt-3 border-t border-slate-100">
+                                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">{t.citationsTitle}</div>
+                                <div class="flex flex-wrap gap-1.5">
+                                  {m.citations.map((c, ci) => (
+                                    <span key={ci} class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-navy-50 text-navy-900 border border-navy-100 text-[11px] font-medium">
+                                      <Icon name="file" className="w-3 h-3 text-navy-700" />
+                                      <span>{c.doc_number} · p.{c.page_number}</span>
+                                    </span>
+                                  ))}
+                                </div>
+                                {m.citations.filter(c => c.amendment_note).map((c, ni) => (
+                                  <div key={ni} class="mt-2 px-3 py-1.5 rounded-lg bg-gold-50 border border-gold-400/40 text-[11px] text-navy-900">
+                                    {c.amendment_note}
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+
+                    {chatLoading && (
+                      <div class="flex items-center gap-3 text-xs text-slate-500 pl-1">
+                        <BrandEmblem size="sm" />
+                        <div class="bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-card flex items-center gap-2">
+                          <span class="w-1.5 h-1.5 rounded-full bg-navy-900 animate-bounce"></span>
+                          <span class="w-1.5 h-1.5 rounded-full bg-gold-500 animate-bounce" style={{ animationDelay: '120ms' }}></span>
+                          <span class="w-1.5 h-1.5 rounded-full bg-navy-900 animate-bounce" style={{ animationDelay: '240ms' }}></span>
+                          <span class="ml-1">Verifying against official orders...</span>
+                        </div>
+                      </div>
+                    )}
+                    <div ref={chatEndRef} />
+                  </div>
+
+                  {/* Suggested Prompts */}
+                  <div class="shrink-0 mb-3">
+                    <div class="text-[11px] font-medium text-slate-500 mb-1.5">{t.suggestedLabel}</div>
+                    <div class="flex flex-wrap gap-2">
+                      {[t.prompt1, t.prompt2, t.prompt3].map((p, i) => (
+                        <button
+                          key={i}
+                          onClick={() => handleSendMessage(p)}
+                          class="px-3.5 py-1.5 rounded-full bg-white hover:bg-navy-50 text-navy-900 border border-slate-200 text-xs font-medium shadow-card transition"
+                        >
+                          {p}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Rounded Composer */}
+                  <div class="shrink-0 bg-white border border-slate-200 rounded-2xl shadow-elevated px-3 py-2 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => navigate(currentUser ? 'my-documents' : 'auth')}
+                      title={t.navMyDocs}
+                      class="p-2 rounded-xl text-slate-500 hover:text-navy-900 hover:bg-navy-50 transition"
+                    >
+                      <Icon name="clip" className="w-4 h-4" />
+                    </button>
+                    <input
+                      type="text"
+                      value={inputQuery}
+                      onChange={(e) => setInputQuery(e.target.value)}
+                      onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
+                      placeholder={t.chatPlaceholder}
+                      class="flex-1 bg-transparent text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none py-1.5"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleSendMessage()}
+                      disabled={chatLoading || !inputQuery.trim()}
+                      class="w-10 h-10 rounded-xl bg-navy-900 hover:bg-navy-800 disabled:bg-slate-200 text-white disabled:text-slate-400 flex items-center justify-center transition shrink-0"
+                      aria-label={t.send}
+                    >
+                      <Icon name="send" className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <div class="text-right text-[10px] text-slate-400 mt-1.5">Supports: தமிழ் · English · हिंदी</div>
+                </div>
+              )}
+
+              {/* -------- VIEW: MY DOCUMENTS (PRIVATE) -------- */}
+              {view === 'my-documents' && (!currentUser ? requireAuthCard(t.myDocsTitle) : (
+                <div class="max-w-3xl mx-auto space-y-6">
+                  <div>
+                    <h2 class="text-xl font-bold text-navy-900">{t.myDocsTitle}</h2>
+                    <p class="text-xs text-slate-500 mt-1">{t.myDocsSub}</p>
+                  </div>
+
+                  {/* Upload Drop Zone */}
+                  <div
+                    onDragOver={(e) => { e.preventDefault(); setDragActive(true); }}
+                    onDragLeave={() => setDragActive(false)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      setDragActive(false);
+                      uploadPrivateFile(e.dataTransfer.files?.[0]);
+                    }}
+                    class={`bg-white rounded-2xl border-2 border-dashed p-10 text-center transition shadow-card ${
+                      dragActive ? 'border-gold-500 bg-gold-50/40' : 'border-slate-300 hover:border-navy-700'
+                    }`}
+                  >
+                    <div class="w-14 h-14 rounded-full bg-navy-50 text-navy-800 flex items-center justify-center mx-auto mb-4">
+                      <Icon name="upload" className="w-6 h-6" />
+                    </div>
+                    <p class="text-sm font-semibold text-navy-900 mb-3">{t.uploadTitle}</p>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept=".pdf,.png,.jpg,.jpeg"
+                      class="hidden"
+                      onChange={(e) => uploadPrivateFile(e.target.files?.[0])}
+                    />
+                    <button
+                      type="button"
+                      disabled={uploading}
+                      onClick={() => fileInputRef.current?.click()}
+                      class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 disabled:bg-slate-300 text-white text-xs font-semibold transition shadow-sm"
+                    >
+                      {uploading ? 'Uploading...' : t.uploadBtn}
+                    </button>
+                    <p class="text-[11px] text-slate-500 mt-3">{t.uploadHint}</p>
+                    {uploadMsg.text && (
+                      <div class={`mt-4 inline-block px-4 py-2 rounded-lg text-xs font-medium ${
+                        uploadMsg.type === 'error' ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      }`}>
+                        {uploadMsg.text}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* List */}
+                  <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+                    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                      <h3 class="text-sm font-bold text-navy-900">{t.uploadedList}</h3>
+                      <span class="text-xs text-slate-500">{myDocs.length} file(s)</span>
+                    </div>
+                    {myDocs.length === 0 ? (
+                      <div class="p-8 text-center text-xs text-slate-500">{t.noDocs}</div>
+                    ) : (
+                      <ul class="divide-y divide-slate-100">
+                        {myDocs.map(doc => (
+                          <li key={doc.id} class="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+                            <div class="flex items-center gap-3 min-w-0">
+                              <div class="w-10 h-10 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center shrink-0">
+                                <Icon name="file" className="w-5 h-5" />
+                              </div>
+                              <div class="min-w-0">
+                                <div class="text-sm font-semibold text-navy-900 truncate">{doc.original_filename}</div>
+                                <div class="text-[11px] text-slate-500">{formatBytes(doc.file_size_bytes)} · {formatDate(doc.created_at)}</div>
+                              </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                              <button onClick={() => downloadPrivateFile(doc)} class="p-2 rounded-lg text-navy-800 hover:bg-navy-50 transition" title="Download">
+                                <Icon name="download" className="w-4 h-4" />
+                              </button>
+                              <button onClick={() => deletePrivateFile(doc.id)} class="p-2 rounded-lg text-rose-600 hover:bg-rose-50 transition" title="Delete">
+                                <Icon name="trash" className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+              ))}
+
+              {/* -------- VIEW: CHAT HISTORY -------- */}
+              {view === 'history' && (!currentUser ? requireAuthCard(t.historyTitle) : (
+                <div class="max-w-3xl mx-auto space-y-5">
+                  <div class="flex items-center justify-between gap-3">
+                    <div>
+                      <h2 class="text-xl font-bold text-navy-900">{t.historyTitle}</h2>
+                      <p class="text-xs text-slate-500 mt-1">{t.historySub}</p>
+                    </div>
+                    <button onClick={startNewChat} class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+                      <Icon name="plus" className="w-3.5 h-3.5" /> {t.newChat}
+                    </button>
+                  </div>
+                  <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+                    {conversations.length === 0 ? (
+                      <div class="p-10 text-center text-xs text-slate-500">{t.noHistory}</div>
+                    ) : (
+                      <ul class="divide-y divide-slate-100">
+                        {conversations.map(c => (
+                          <li key={c.id} class="px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+                            <button onClick={() => openConversation(c.id)} class="flex items-center gap-3 min-w-0 text-left flex-1">
+                              <div class="w-9 h-9 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center shrink-0">
+                                <Icon name="chat" className="w-4 h-4" />
+                              </div>
+                              <div class="min-w-0">
+                                <div class="text-sm font-semibold text-navy-900 truncate">{c.title}</div>
+                                <div class="text-[11px] text-slate-500 uppercase">{c.language || 'en'} · {formatDate(c.created_at)}</div>
+                              </div>
+                            </button>
+                            <button onClick={() => deleteConversation(c.id)} class="p-2 rounded-lg text-rose-600 hover:bg-rose-50 transition" title="Delete">
+                              <Icon name="trash" className="w-4 h-4" />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+              ))}
+
+              {/* -------- VIEW: PROFILE & SETTINGS -------- */}
+              {view === 'profile' && (!currentUser ? requireAuthCard(t.profileTitle) : (
+                <div class="max-w-3xl mx-auto space-y-6">
+                  <div>
+                    <h2 class="text-xl font-bold text-navy-900">{t.profileTitle}</h2>
+                    <p class="text-xs text-slate-500 mt-1">{t.profileSub}</p>
+                  </div>
+
+                  {/* Identity Card */}
+                  <div class="bg-white rounded-2xl border border-slate-200 shadow-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                      <div class="w-16 h-16 rounded-full bg-navy-900 text-gold-400 text-xl font-bold flex items-center justify-center ring-4 ring-gold-100 shrink-0">
+                        {initialsOf(currentUser.full_name)}
+                      </div>
+                      <div>
+                        <div class="text-lg font-bold text-navy-900">{currentUser.full_name}</div>
+                        <div class="text-xs text-slate-500">{currentUser.email}</div>
+                        <div class="flex items-center gap-2 mt-2">
+                          <span class={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${currentUser.role === 'admin' ? 'bg-gold-100 text-gold-600 border border-gold-400/40' : 'bg-navy-50 text-navy-800 border border-navy-100'}`}>
+                            {currentUser.role}
+                          </span>
+                          <span class="text-[11px] text-slate-500">{t.memberSince}: {formatDate(currentUser.created_at)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Edit Profile */}
+                  <form onSubmit={saveProfile} class="bg-white rounded-2xl border border-slate-200 shadow-card p-6 space-y-4">
+                    <h3 class="text-sm font-bold text-navy-900">Account Details</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">{t.nameLabel}</label>
+                        <input type="text" required value={editName} onChange={(e) => setEditName(e.target.value)} class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">{t.prefLangLabel}</label>
+                        <select value={editLang} onChange={(e) => setEditLang(e.target.value)} class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+                          <option value="ta">தமிழ் (Tamil)</option>
+                          <option value="en">English</option>
+                          <option value="hi">हिंदी (Hindi)</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                      <span class={`text-xs font-medium ${profileNotice.type === 'error' ? 'text-rose-600' : 'text-emerald-700'}`}>{profileNotice.text}</span>
+                      <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition">{t.saveChanges}</button>
+                    </div>
+                  </form>
+
+                  {/* Change Password */}
+                  <form onSubmit={submitPasswordChange} class="bg-white rounded-2xl border border-slate-200 shadow-card p-6 space-y-4">
+                    <h3 class="text-sm font-bold text-navy-900">{t.changePassword}</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">{t.currentPw}</label>
+                        <input type="password" required value={pwForm.current_password} onChange={(e) => setPwForm({ ...pwForm, current_password: e.target.value })} class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">{t.newPw}</label>
+                        <input type="password" required minLength={8} value={pwForm.new_password} onChange={(e) => setPwForm({ ...pwForm, new_password: e.target.value })} class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                      <span class={`text-xs font-medium ${pwNotice.type === 'error' ? 'text-rose-600' : 'text-emerald-700'}`}>{pwNotice.text}</span>
+                      <button type="submit" class="px-5 py-2 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-semibold transition">{t.updatePw}</button>
+                    </div>
+                  </form>
+                </div>
+              ))}
+
+              {/* -------- VIEW: SCHEMES DIRECTORY -------- */}
+              {view === 'schemes' && (
+                <div class="max-w-6xl mx-auto space-y-6">
+                  <div>
+                    <h2 class="text-xl font-bold text-navy-900">{t.navSchemes}</h2>
+                    <p class="text-xs text-slate-500 mt-1">Tamil Nadu &amp; Central Government welfare schemes in the knowledge base</p>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {schemes.map(s => (
+                      <div key={s.id} class="bg-white rounded-2xl border border-slate-200 shadow-card p-6 flex flex-col justify-between hover:border-gold-400/70 transition">
+                        <div>
+                          <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-navy-50 text-navy-800">{s.jurisdiction}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-gold-50 text-gold-600 border border-gold-400/30">{s.category}</span>
+                          </div>
+                          <h3 class="text-sm font-bold text-navy-900 mb-1">{lang === 'ta' ? s.title_ta : s.title_en}</h3>
+                          <p class="text-[11px] text-slate-500 mb-3">{s.department}</p>
+                          <p class="text-xs text-slate-600 leading-relaxed mb-4 line-clamp-3">{lang === 'ta' ? s.description_ta : s.description_en}</p>
+                          <div class="bg-navy-50/70 rounded-xl p-3 text-xs text-navy-900 border border-navy-100 mb-4">
+                            <span class="font-semibold block text-[11px] text-navy-700 mb-0.5">Key Benefit</span>
+                            {lang === 'ta' ? s.benefit_summary_ta : s.benefit_summary_en}
+                          </div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                          <a href={s.official_portal_url} target="_blank" rel="noreferrer" class="text-navy-700 hover:text-gold-600 font-medium inline-flex items-center gap-1">
+                            Portal <Icon name="external" className="w-3 h-3" />
+                          </a>
+                          <button
+                            onClick={() => { setSelectedEligibilityScheme(s.code); setEligibilityResult(null); navigate('eligibility'); }}
+                            class="px-3.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-semibold transition"
+                          >
+                            {t.navEligibility} →
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* -------- VIEW: ELIGIBILITY CHECKER -------- */}
+              {view === 'eligibility' && (
+                <div class="max-w-4xl mx-auto space-y-6">
+                  <div>
+                    <h2 class="text-xl font-bold text-navy-900">{t.navEligibility}</h2>
+                    <p class="text-xs text-slate-500 mt-1">Deterministic 3-valued condition evaluation linked to official clauses</p>
+                  </div>
+
+                  <div class="bg-white rounded-2xl border border-slate-200 shadow-card p-6 space-y-5">
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1.5">Target Scheme</label>
+                      <select
+                        value={selectedEligibilityScheme}
+                        onChange={(e) => { setSelectedEligibilityScheme(e.target.value); setEligibilityResult(null); }}
+                        class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800"
+                      >
+                        {schemes.map(s => (
+                          <option key={s.code} value={s.code}>{lang === 'ta' ? s.title_ta : s.title_en} ({s.code})</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                      <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Gender</label>
+                        <select value={profileForm.gender} onChange={(e) => setProfileForm({ ...profileForm, gender: e.target.value })} class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white">
+                          <option value="Female">Female</option>
+                          <option value="Male">Male</option>
+                          <option value="Transgender">Transgender</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Schooling Background (Class 6–12)</label>
+                        <select value={profileForm.school_type} onChange={(e) => setProfileForm({ ...profileForm, school_type: e.target.value })} class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white">
+                          <option value="Government School (Class 6-12)">Government School (Class 6–12)</option>
+                          <option value="Government-Aided School (Tamil Medium Class 6-12)">Government-Aided (Tamil Medium)</option>
+                          <option value="Government-Aided School (English Medium)">Government-Aided (English Medium)</option>
+                          <option value="Private Unaided School">Private Unaided School</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Annual Family Income (₹)</label>
+                        <input type="number" value={profileForm.annual_income} onChange={(e) => setProfileForm({ ...profileForm, annual_income: Number(e.target.value) })} class="w-full border border-slate-300 rounded-xl px-3 py-2" />
+                      </div>
+                      <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Community</label>
+                        <select value={profileForm.community} onChange={(e) => setProfileForm({ ...profileForm, community: e.target.value })} class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white">
+                          <option value="SC">SC</option><option value="ST">ST</option><option value="MBC">MBC</option><option value="BC">BC</option><option value="General">General</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Age (years)</label>
+                        <input type="number" value={profileForm.age} onChange={(e) => setProfileForm({ ...profileForm, age: Number(e.target.value) })} class="w-full border border-slate-300 rounded-xl px-3 py-2" />
+                      </div>
+                      <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Wetland Acres (for Uzhavar Pathukappu)</label>
+                        <input type="number" step="0.1" value={profileForm.wetland_acres} onChange={(e) => setProfileForm({ ...profileForm, wetland_acres: Number(e.target.value) })} class="w-full border border-slate-300 rounded-xl px-3 py-2" />
+                      </div>
+                      <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Owns Cultivable Land?</label>
+                        <select value={String(profileForm.owns_cultivable_land)} onChange={(e) => setProfileForm({ ...profileForm, owns_cultivable_land: e.target.value === 'true' })} class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white">
+                          <option value="true">Yes</option><option value="false">No</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Paid Income Tax Last Year?</label>
+                        <select value={String(profileForm.paid_income_tax_last_year)} onChange={(e) => setProfileForm({ ...profileForm, paid_income_tax_last_year: e.target.value === 'true' })} class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white">
+                          <option value="false">No</option><option value="true">Yes</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Regular Govt Employee?</label>
+                        <select value={String(profileForm.is_regular_govt_employee)} onChange={(e) => setProfileForm({ ...profileForm, is_regular_govt_employee: e.target.value === 'true' })} class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white">
+                          <option value="false">No</option><option value="true">Yes</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block font-semibold text-slate-700 mb-1">TN Smart Family Ration Card?</label>
+                        <select value={String(profileForm.has_tn_ration_card)} onChange={(e) => setProfileForm({ ...profileForm, has_tn_ration_card: e.target.value === 'true' })} class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white">
+                          <option value="true">Yes</option><option value="false">No</option>
+                        </select>
+                      </div>
+                      <div class="md:col-span-2">
+                        <label class="block font-semibold text-slate-700 mb-1">Enrolled in Higher Education Degree / Diploma?</label>
+                        <select value={String(profileForm.enrolled_in_higher_education)} onChange={(e) => setProfileForm({ ...profileForm, enrolled_in_higher_education: e.target.value === 'true' })} class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white">
+                          <option value="true">Yes</option><option value="false">No</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={handleEvaluateEligibility}
+                      disabled={eligLoading}
+                      class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 disabled:bg-slate-300 text-white text-sm font-semibold transition"
+                    >
+                      {eligLoading ? 'Evaluating...' : 'Evaluate Eligibility'}
+                    </button>
+                  </div>
+
+                  {eligibilityResult && (
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-card p-6 space-y-4">
+                      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <div>
+                          <div class="text-[11px] font-semibold uppercase text-slate-500">Preliminary Verdict</div>
+                          <h3 class="text-base font-bold text-navy-900">{eligibilityResult.scheme_title}</h3>
+                        </div>
+                        <span class={`px-4 py-1.5 rounded-full text-xs font-bold uppercase border ${
+                          eligibilityResult.verdict === 'ELIGIBLE'
+                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                            : eligibilityResult.verdict === 'INELIGIBLE'
+                              ? 'bg-rose-50 text-rose-800 border-rose-200'
+                              : 'bg-gold-50 text-gold-600 border-gold-400/50'
+                        }`}>
+                          {eligibilityResult.verdict}
+                        </span>
+                      </div>
+                      <p class="text-sm text-slate-700 bg-navy-50/60 p-3.5 rounded-xl border border-navy-100">{eligibilityResult.summary_explanation}</p>
+                      <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+                        {eligibilityResult.conditions.map((cond, i) => (
+                          <div key={i} class="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs bg-white">
+                            <div>
+                              <div class="font-bold text-navy-900">{cond.rule_name}</div>
+                              <div class="text-slate-600 mt-0.5">{cond.explanation}</div>
+                              {cond.source_doc_no && (
+                                <div class="text-[11px] text-slate-400 mt-0.5">{cond.source_doc_no} · p.{cond.source_page} · {cond.clause_ref || 'Official Clause'}</div>
+                              )}
+                            </div>
+                            <span class={`self-start sm:self-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${
+                              cond.status === 'SATISFIED' ? 'bg-emerald-50 text-emerald-800' : cond.status === 'UNSATISFIED' ? 'bg-rose-50 text-rose-800' : 'bg-slate-100 text-slate-700'
+                            }`}>
+                              {cond.status}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                      <p class="text-[11px] text-slate-500 bg-gold-50/60 border border-gold-400/30 rounded-xl p-3">{eligibilityResult.disclaimer}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* -------- VIEW: OFFICIAL G.O. VERSIONS -------- */}
+              {view === 'documents' && (
+                <div class="max-w-6xl mx-auto space-y-6">
+                  <div>
+                    <h2 class="text-xl font-bold text-navy-900">{t.navDocs}</h2>
+                    <p class="text-xs text-slate-500 mt-1">Official knowledge base orders with publication dates, effective dates, and version status</p>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {documents.map(doc => {
+                      const active = doc.status.toLowerCase().includes('active');
+                      return (
+                        <div key={doc.id} class="bg-white rounded-2xl border border-slate-200 shadow-card p-5 flex flex-col justify-between">
+                          <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                              <span class="px-2 py-0.5 rounded bg-navy-50 text-navy-800 text-[10px] font-semibold">v{doc.version}</span>
+                              <span class={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border ${active ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-gold-50 text-gold-600 border-gold-400/40'}`}>
+                                {doc.status}
+                              </span>
+                            </div>
+                            <h3 class="text-sm font-bold text-navy-900">{doc.title}</h3>
+                            <div class="text-xs font-semibold text-navy-700 mt-1">{doc.document_number}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5 mb-4">{doc.authority_issuer}</div>
+                            <div class="grid grid-cols-2 gap-2 text-[11px] bg-navy-50/50 rounded-xl p-3 border border-slate-100 mb-4">
+                              <div><span class="text-slate-400 block">Published</span><b class="text-navy-900">{doc.publication_date}</b></div>
+                              <div><span class="text-slate-400 block">Effective</span><b class="text-navy-900">{doc.effective_date}</b></div>
+                              <div><span class="text-slate-400 block">Pages</span><b class="text-navy-900">{doc.total_pages}</b></div>
+                              <div><span class="text-slate-400 block">Checksum</span><b class="text-emerald-700">SHA-256</b></div>
+                            </div>
+                          </div>
+                          <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs">
+                            <a href={doc.source_url} target="_blank" rel="noreferrer" class="text-navy-700 hover:text-gold-600 font-medium inline-flex items-center gap-1">
+                              Source <Icon name="external" className="w-3 h-3" />
+                            </a>
+                            <a href={`/api/v1/documents/${doc.id}/pdf`} target="_blank" class="px-3.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-semibold inline-flex items-center gap-1.5">
+                              <Icon name="file" className="w-3.5 h-3.5" /> View PDF
+                            </a>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* -------- VIEW: CONTRADICTIONS -------- */}
+              {view === 'contradictions' && (
+                <div class="max-w-5xl mx-auto space-y-6">
+                  <div>
+                    <h2 class="text-xl font-bold text-navy-900">{t.navContradictions}</h2>
+                    <p class="text-xs text-slate-500 mt-1">Conflicting clauses across orders resolved by effective date and supersession</p>
+                  </div>
+                  <div class="space-y-4">
+                    {contradictions.map((c, i) => (
+                      <div key={i} class="bg-white rounded-2xl border border-slate-200 shadow-card p-6 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                          <div>
+                            <div class="text-[11px] font-semibold uppercase text-slate-400">Policy Conflict</div>
+                            <h3 class="text-sm font-bold text-navy-900">{c.topic} — {c.scheme_title}</h3>
+                          </div>
+                          <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-navy-50 text-navy-800 border border-navy-100">
+                            {c.resolution_status.replace(/_/g, ' ')}
+                          </span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
+                            <div class="flex items-center justify-between font-bold text-emerald-900 mb-1.5">
+                              <span>Active: {c.primary_doc_number}</span>
+                              <span>p.{c.primary_page}</span>
+                            </div>
+                            <p class="text-emerald-950 font-mono leading-relaxed">"{c.primary_passage}"</p>
+                          </div>
+                          <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200">
+                            <div class="flex items-center justify-between font-bold text-rose-900 mb-1.5">
+                              <span>Superseded: {c.conflicting_doc_number}</span>
+                              <span>p.{c.conflicting_page}</span>
+                            </div>
+                            <p class="text-rose-950 font-mono leading-relaxed">"{c.conflicting_passage}"</p>
+                          </div>
+                        </div>
+                        <p class="text-xs text-slate-700 bg-navy-50/60 rounded-xl p-3 border border-navy-100">{c.resolution_explanation}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* -------- VIEW: ADMIN GOVERNANCE -------- */}
+              {view === 'admin' && (currentUser?.role !== 'admin' || !adminStats ? requireAuthCard('Admin Governance') : (
+                <div class="max-w-6xl mx-auto space-y-6">
+                  <div>
+                    <h2 class="text-xl font-bold text-navy-900">Admin Knowledge Governance</h2>
+                    <p class="text-xs text-slate-500 mt-1">Live corpus statistics and measured benchmark metrics</p>
+                  </div>
+                  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    {[
+                      ['Pilot Schemes', adminStats.knowledge_base.total_schemes],
+                      ['Government G.O.s', adminStats.knowledge_base.total_documents],
+                      ['Indexed Chunks', adminStats.knowledge_base.total_indexed_chunks],
+                      ['Structured Rules', adminStats.knowledge_base.total_structured_rules],
+                    ].map(([lbl, val], i) => (
+                      <div key={i} class="bg-white rounded-2xl border border-slate-200 shadow-card p-5">
+                        <div class="text-xs text-slate-500 font-medium">{lbl}</div>
+                        <div class="text-2xl font-bold text-navy-900 mt-1">{val}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="bg-white rounded-2xl border border-slate-200 shadow-card p-6">
+                    <h3 class="text-sm font-bold text-navy-900 mb-4">Claim Verification Log</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                      <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                        <div class="text-[11px] font-bold text-emerald-800 uppercase">Supported</div>
+                        <div class="text-2xl font-bold text-emerald-900 mt-1">{adminStats.system_activity.claims_breakdown.supported}</div>
+                      </div>
+                      <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                        <div class="text-[11px] font-bold text-rose-800 uppercase">Contradicted</div>
+                        <div class="text-2xl font-bold text-rose-900 mt-1">{adminStats.system_activity.claims_breakdown.contradicted}</div>
+                      </div>
+                      <div class="p-4 rounded-xl bg-slate-100 border border-slate-200">
+                        <div class="text-[11px] font-bold text-slate-700 uppercase">Unsupported</div>
+                        <div class="text-2xl font-bold text-navy-900 mt-1">{adminStats.system_activity.claims_breakdown.unsupported}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-white rounded-2xl border border-slate-200 shadow-card p-6 overflow-x-auto">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <h3 class="text-sm font-bold text-navy-900">Measured Benchmark Matrix</h3>
+                      <span class="text-[11px] text-slate-500 font-mono">evaluation/results/phase1_metrics.json</span>
+                    </div>
+                    {!evalMetrics || !evalMetrics.available ? (
+                      <div class="text-xs text-slate-500 p-4 bg-slate-50 rounded-xl border border-slate-200">N/A (run <code>python -u evaluation/run_benchmark.py</code>).</div>
+                    ) : (() => {
+                      const fmtPct = (v) => v == null ? 'N/A' : `${(v * 100).toFixed(1)}%`;
+                      const fmtCi = (c) => !c || c.mean == null ? 'N/A' : `${(c.mean * 100).toFixed(1)}% [${(c.ci_low * 100).toFixed(1)}–${(c.ci_high * 100).toFixed(1)}%]`;
+                      const d = evalMetrics.retrieval.dense_only.all;
+                      const f = evalMetrics.retrieval.full_pipeline.all;
+                      const el = evalMetrics.eligibility;
+                      const rows = [
+                        ['Doc Precision@1 (n=65)', fmtCi(d.precision_at_1), fmtCi(f.precision_at_1)],
+                        ['Doc Precision@3 (n=65)', fmtCi(d.precision_at_3), fmtCi(f.precision_at_3)],
+                        ['Strict Page Citation@1', fmtCi(d.page_citation_at_1), fmtCi(f.page_citation_at_1)],
+                        ['Avoid Superseded@1', fmtPct(d.version_traps.avoided_superseded_at_1_rate), fmtPct(f.version_traps.avoided_superseded_at_1_rate)],
+                        ['Eligibility Accuracy', 'N/A', `${fmtPct(el.accuracy)} (${el.correct}/${el.total})`],
+                      ];
+                      return (
+                        <table class="w-full text-xs text-left border-collapse">
+                          <thead>
+                            <tr class="bg-navy-50 text-navy-900">
+                              <th class="p-3 border border-slate-200">Metric</th>
+                              <th class="p-3 border border-slate-200">Dense-Only RAG</th>
+                              <th class="p-3 border border-slate-200 font-bold">Full Pipeline</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {rows.map((r, i) => (
+                              <tr key={i} class="hover:bg-slate-50">
+                                <td class="p-3 border border-slate-200 font-medium text-navy-900">{r[0]}</td>
+                                <td class="p-3 border border-slate-200 text-slate-600">{r[1]}</td>
+                                <td class="p-3 border border-slate-200 font-semibold text-navy-900">{r[2]}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      );
+                    })()}
+                  </div>
+                </div>
+              ))}
+
+            </main>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

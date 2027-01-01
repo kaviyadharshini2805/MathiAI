@@ -1,0 +1,104 @@
+{
+  "timestamp_utc": "2027-01-01T12:58:57.236337+00:00",
+  "rule": "higher DEV MRR, tie-break DEV Strict Page@1; if DEV MRR 95% CIs overlap -> NO glossary",
+  "dev_mrr_cis_overlap": true,
+  "decision": "e5_small_no_glossary",
+  "recommended_use_cross_lingual_glossary": false,
+  "reason": "DEV MRR 95% CIs overlap (no_glossary: 0.933 [0.876-0.986] vs with_glossary: 0.950 [0.894-1.000]); per pre-registered rule, choose NO glossary.",
+  "dev_comparison": {
+    "e5_small_no_glossary": {
+      "mrr": {
+        "mean": 0.9326,
+        "ci_low": 0.8759,
+        "ci_high": 0.9858,
+        "n": 47
+      },
+      "page_at_1": {
+        "mean": 0.7234,
+        "ci_low": 0.5957,
+        "ci_high": 0.8511,
+        "n": 47
+      },
+      "p1": {
+        "mean": 0.8936,
+        "ci_low": 0.7872,
+        "ci_high": 0.9787,
+        "n": 47
+      },
+      "p3": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 47
+      }
+    },
+    "e5_small_with_glossary": {
+      "mrr": {
+        "mean": 0.9504,
+        "ci_low": 0.8936,
+        "ci_high": 1.0,
+        "n": 47
+      },
+      "page_at_1": {
+        "mean": 0.7021,
+        "ci_low": 0.5745,
+        "ci_high": 0.8298,
+        "n": 47
+      },
+      "p1": {
+        "mean": 0.9362,
+        "ci_low": 0.8511,
+        "ci_high": 1.0,
+        "n": 47
+      },
+      "p3": {
+        "mean": 0.9787,
+        "ci_low": 0.9362,
+        "ci_high": 1.0,
+        "n": 47
+      }
+    }
+  },
+  "test_confirmation_chosen": {
+    "config": "e5_small_no_glossary",
+    "mrr": {
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 16
+    },
+    "page_at_1": {
+      "mean": 0.8125,
+      "ci_low": 0.625,
+      "ci_high": 1.0,
+      "n": 16
+    },
+    "p1": {
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 16
+    },
+    "p3": {
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 16
+    }
+  },
+  "test_reference_other": {
+    "config": "e5_small_with_glossary",
+    "mrr": {
+      "mean": 0.9583,
+      "ci_low": 0.875,
+      "ci_high": 1.0,
+      "n": 16
+    },
+    "page_at_1": {
+      "mean": 0.75,
+      "ci_low": 0.5625,
+      "ci_high": 0.9375,
+      "n": 16
+    }
+  }
+}

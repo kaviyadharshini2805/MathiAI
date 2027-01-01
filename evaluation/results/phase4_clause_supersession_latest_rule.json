@@ -1,0 +1,679 @@
+{
+  "timestamp_utc": "2027-01-01T13:35:30.202437+00:00",
+  "rule": "Fixed deterministic down-ranking on top-20 candidates (zero tuned constants): if flagged chunk and its superseding chunk are both in top-20, place flagged chunk after superseding one; otherwise keep order.",
+  "future_work": "Clause-boundary chunking (splitting G.O. 12 p2 so Clauses 3.1/3.3 are separated from 3.2/3.4) is NOT implemented and is noted as future work.",
+  "models": {
+    "minilm_full": {
+      "model_tag": "minilm_full",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "use_glossary": true,
+      "n_in_domain": 65,
+      "case_study_ranks_not_stats": {
+        "Q2_TA": {
+          "before": {
+            "rank_go34_p1": 2,
+            "rank_go12_p2": 1,
+            "top3": [
+              {
+                "rank": 1,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 2,
+                "score": 0.7013,
+                "amendment_note": null
+              },
+              {
+                "rank": 2,
+                "doc": "G.O. (Ms) No. 34",
+                "page": 1,
+                "score": 0.6695,
+                "amendment_note": null
+              },
+              {
+                "rank": 3,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 1,
+                "score": 0.6257,
+                "amendment_note": null
+              }
+            ]
+          },
+          "after": {
+            "rank_go34_p1": 1,
+            "rank_go12_p2": 2,
+            "top3": [
+              {
+                "rank": 1,
+                "doc": "G.O. (Ms) No. 34",
+                "page": 1,
+                "score": 0.6695,
+                "amendment_note": null
+              },
+              {
+                "rank": 2,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 2,
+                "score": 0.7013,
+                "amendment_note": "Clause 3.2 of G.O. 12 was amended by G.O. 34 (Clause 3.2(A) extends eligibility to Tamil-medium Government-Aided schools)."
+              },
+              {
+                "rank": 3,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 1,
+                "score": 0.6257,
+                "amendment_note": null
+              }
+            ]
+          }
+        },
+        "Q26_TA": {
+          "before": {
+            "rank_go34_p1": 3,
+            "rank_go12_p2": 8,
+            "top3": [
+              {
+                "rank": 1,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 1,
+                "score": 0.7008,
+                "amendment_note": null
+              },
+              {
+                "rank": 2,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 1,
+                "score": 0.6038,
+                "amendment_note": null
+              },
+              {
+                "rank": 3,
+                "doc": "G.O. (Ms) No. 34",
+                "page": 1,
+                "score": 0.5968,
+                "amendment_note": null
+              }
+            ]
+          },
+          "after": {
+            "rank_go34_p1": 3,
+            "rank_go12_p2": 8,
+            "top3": [
+              {
+                "rank": 1,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 1,
+                "score": 0.7008,
+                "amendment_note": null
+              },
+              {
+                "rank": 2,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 1,
+                "score": 0.6038,
+                "amendment_note": null
+              },
+              {
+                "rank": 3,
+                "doc": "G.O. (Ms) No. 34",
+                "page": 1,
+                "score": 0.5968,
+                "amendment_note": null
+              }
+            ]
+          }
+        }
+      },
+      "private_unaided_non_regression": {
+        "query": "Are students from private unaided schools eligible for Pudhumai Penn scheme?",
+        "rank_go12_clause_3_4_before": 3,
+        "rank_go12_clause_3_4_after": 11,
+        "retrieved_in_top5_after": false,
+        "retrieved_in_top20_after": true,
+        "amendment_note_attached": true,
+        "top5_after": [
+          {
+            "rank": 1,
+            "doc": "G.O. (Ms) No. 12",
+            "page": 1,
+            "score": 0.6257,
+            "contains_private_unaided": false,
+            "amendment_note": null
+          },
+          {
+            "rank": 2,
+            "doc": "G.O. (Ms) No. 34",
+            "page": 1,
+            "score": 0.559,
+            "contains_private_unaided": false,
+            "amendment_note": null
+          },
+          {
+            "rank": 3,
+            "doc": "G.O. (Ms) No. 12",
+            "page": 1,
+            "score": 0.5115,
+            "contains_private_unaided": false,
+            "amendment_note": null
+          },
+          {
+            "rank": 4,
+            "doc": "G.O. (Ms) No. 12",
+            "page": 2,
+            "score": 0.4935,
+            "contains_private_unaided": false,
+            "amendment_note": null
+          },
+          {
+            "rank": 5,
+            "doc": "G.O. (Ms) No. 34",
+            "page": 1,
+            "score": 0.4764,
+            "contains_private_unaided": false,
+            "amendment_note": null
+          }
+        ]
+      },
+      "benchmark_before": {
+        "all": {
+          "n": 65,
+          "p1": {
+            "mean": 0.8,
+            "ci_low": 0.6923,
+            "ci_high": 0.8923,
+            "n": 65
+          },
+          "p3": {
+            "mean": 0.8923,
+            "ci_low": 0.8154,
+            "ci_high": 0.9538,
+            "n": 65
+          },
+          "mrr": {
+            "mean": 0.8505,
+            "ci_low": 0.7628,
+            "ci_high": 0.919,
+            "n": 65
+          },
+          "page_at_1": {
+            "mean": 0.6923,
+            "ci_low": 0.5692,
+            "ci_high": 0.8,
+            "n": 65
+          }
+        },
+        "dev": {
+          "n": 49,
+          "p1": {
+            "mean": 0.7755,
+            "ci_low": 0.6531,
+            "ci_high": 0.898,
+            "n": 49
+          },
+          "p3": {
+            "mean": 0.898,
+            "ci_low": 0.7959,
+            "ci_high": 0.9796,
+            "n": 49
+          },
+          "mrr": {
+            "mean": 0.8374,
+            "ci_low": 0.7513,
+            "ci_high": 0.9235,
+            "n": 49
+          },
+          "page_at_1": {
+            "mean": 0.6735,
+            "ci_low": 0.551,
+            "ci_high": 0.7959,
+            "n": 49
+          }
+        },
+        "test": {
+          "n": 16,
+          "p1": {
+            "mean": 0.875,
+            "ci_low": 0.6875,
+            "ci_high": 1.0,
+            "n": 16
+          },
+          "p3": {
+            "mean": 0.875,
+            "ci_low": 0.6875,
+            "ci_high": 1.0,
+            "n": 16
+          },
+          "mrr": {
+            "mean": 0.8906,
+            "ci_low": 0.7188,
+            "ci_high": 1.0,
+            "n": 16
+          },
+          "page_at_1": {
+            "mean": 0.75,
+            "ci_low": 0.5,
+            "ci_high": 0.9375,
+            "n": 16
+          }
+        }
+      },
+      "benchmark_after": {
+        "all": {
+          "n": 65,
+          "p1": {
+            "mean": 0.8154,
+            "ci_low": 0.7077,
+            "ci_high": 0.8927,
+            "n": 65
+          },
+          "p3": {
+            "mean": 0.9077,
+            "ci_low": 0.8308,
+            "ci_high": 0.9692,
+            "n": 65
+          },
+          "mrr": {
+            "mean": 0.8595,
+            "ci_low": 0.7736,
+            "ci_high": 0.9269,
+            "n": 65
+          },
+          "page_at_1": {
+            "mean": 0.7077,
+            "ci_low": 0.5846,
+            "ci_high": 0.8154,
+            "n": 65
+          }
+        },
+        "dev": {
+          "n": 49,
+          "p1": {
+            "mean": 0.7959,
+            "ci_low": 0.6939,
+            "ci_high": 0.898,
+            "n": 49
+          },
+          "p3": {
+            "mean": 0.9184,
+            "ci_low": 0.8367,
+            "ci_high": 0.9796,
+            "n": 49
+          },
+          "mrr": {
+            "mean": 0.8493,
+            "ci_low": 0.7677,
+            "ci_high": 0.9327,
+            "n": 49
+          },
+          "page_at_1": {
+            "mean": 0.6939,
+            "ci_low": 0.5714,
+            "ci_high": 0.8163,
+            "n": 49
+          }
+        },
+        "test": {
+          "n": 16,
+          "p1": {
+            "mean": 0.875,
+            "ci_low": 0.6875,
+            "ci_high": 1.0,
+            "n": 16
+          },
+          "p3": {
+            "mean": 0.875,
+            "ci_low": 0.6875,
+            "ci_high": 1.0,
+            "n": 16
+          },
+          "mrr": {
+            "mean": 0.8906,
+            "ci_low": 0.7188,
+            "ci_high": 1.0,
+            "n": 16
+          },
+          "page_at_1": {
+            "mean": 0.75,
+            "ci_low": 0.5,
+            "ci_high": 0.9375,
+            "n": 16
+          }
+        }
+      }
+    },
+    "e5_small_no_glossary": {
+      "model_tag": "e5_small_no_glossary",
+      "embedding_model": "intfloat/multilingual-e5-small",
+      "use_glossary": false,
+      "n_in_domain": 65,
+      "case_study_ranks_not_stats": {
+        "Q2_TA": {
+          "before": {
+            "rank_go34_p1": 2,
+            "rank_go12_p2": 1,
+            "top3": [
+              {
+                "rank": 1,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 2,
+                "score": 0.8435,
+                "amendment_note": null
+              },
+              {
+                "rank": 2,
+                "doc": "G.O. (Ms) No. 34",
+                "page": 1,
+                "score": 0.84,
+                "amendment_note": null
+              },
+              {
+                "rank": 3,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 2,
+                "score": 0.8295,
+                "amendment_note": null
+              }
+            ]
+          },
+          "after": {
+            "rank_go34_p1": 1,
+            "rank_go12_p2": 2,
+            "top3": [
+              {
+                "rank": 1,
+                "doc": "G.O. (Ms) No. 34",
+                "page": 1,
+                "score": 0.84,
+                "amendment_note": null
+              },
+              {
+                "rank": 2,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 2,
+                "score": 0.8295,
+                "amendment_note": "Clause 3.2 of G.O. 12 was amended by G.O. 34 (Clause 3.2(A) extends eligibility to Tamil-medium Government-Aided schools)."
+              },
+              {
+                "rank": 3,
+                "doc": "G.O. (Ms) No. 34",
+                "page": 1,
+                "score": 0.8271,
+                "amendment_note": null
+              }
+            ]
+          }
+        },
+        "Q26_TA": {
+          "before": {
+            "rank_go34_p1": 1,
+            "rank_go12_p2": 2,
+            "top3": [
+              {
+                "rank": 1,
+                "doc": "G.O. (Ms) No. 34",
+                "page": 1,
+                "score": 0.8375,
+                "amendment_note": null
+              },
+              {
+                "rank": 2,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 2,
+                "score": 0.837,
+                "amendment_note": null
+              },
+              {
+                "rank": 3,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 2,
+                "score": 0.8274,
+                "amendment_note": null
+              }
+            ]
+          },
+          "after": {
+            "rank_go34_p1": 1,
+            "rank_go12_p2": 2,
+            "top3": [
+              {
+                "rank": 1,
+                "doc": "G.O. (Ms) No. 34",
+                "page": 1,
+                "score": 0.8375,
+                "amendment_note": null
+              },
+              {
+                "rank": 2,
+                "doc": "G.O. (Ms) No. 12",
+                "page": 2,
+                "score": 0.8274,
+                "amendment_note": "Clause 3.2 of G.O. 12 was amended by G.O. 34 (Clause 3.2(A) extends eligibility to Tamil-medium Government-Aided schools)."
+              },
+              {
+                "rank": 3,
+                "doc": "G.O. (Ms) No. 34",
+                "page": 1,
+                "score": 0.8261,
+                "amendment_note": null
+              }
+            ]
+          }
+        }
+      },
+      "private_unaided_non_regression": {
+        "query": "Are students from private unaided schools eligible for Pudhumai Penn scheme?",
+        "rank_go12_clause_3_4_before": 4,
+        "rank_go12_clause_3_4_after": 8,
+        "retrieved_in_top5_after": false,
+        "retrieved_in_top20_after": true,
+        "amendment_note_attached": true,
+        "top5_after": [
+          {
+            "rank": 1,
+            "doc": "G.O. (Ms) No. 12",
+            "page": 1,
+            "score": 0.8829,
+            "contains_private_unaided": false,
+            "amendment_note": null
+          },
+          {
+            "rank": 2,
+            "doc": "G.O. (Ms) No. 34",
+            "page": 1,
+            "score": 0.8625,
+            "contains_private_unaided": false,
+            "amendment_note": null
+          },
+          {
+            "rank": 3,
+            "doc": "G.O. (Ms) No. 12",
+            "page": 1,
+            "score": 0.8536,
+            "contains_private_unaided": false,
+            "amendment_note": null
+          },
+          {
+            "rank": 4,
+            "doc": "G.O. (Ms) No. 12",
+            "page": 2,
+            "score": 0.8325,
+            "contains_private_unaided": false,
+            "amendment_note": null
+          },
+          {
+            "rank": 5,
+            "doc": "G.O. (Ms) No. 34",
+            "page": 1,
+            "score": 0.8172,
+            "contains_private_unaided": false,
+            "amendment_note": null
+          }
+        ]
+      },
+      "benchmark_before": {
+        "all": {
+          "n": 65,
+          "p1": {
+            "mean": 0.9077,
+            "ci_low": 0.8308,
+            "ci_high": 0.9692,
+            "n": 65
+          },
+          "p3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 65
+          },
+          "mrr": {
+            "mean": 0.9436,
+            "ci_low": 0.8949,
+            "ci_high": 0.9821,
+            "n": 65
+          },
+          "page_at_1": {
+            "mean": 0.7385,
+            "ci_low": 0.6308,
+            "ci_high": 0.8308,
+            "n": 65
+          }
+        },
+        "dev": {
+          "n": 49,
+          "p1": {
+            "mean": 0.8776,
+            "ci_low": 0.7954,
+            "ci_high": 0.9592,
+            "n": 49
+          },
+          "p3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 49
+          },
+          "mrr": {
+            "mean": 0.9252,
+            "ci_low": 0.8673,
+            "ci_high": 0.9762,
+            "n": 49
+          },
+          "page_at_1": {
+            "mean": 0.7143,
+            "ci_low": 0.5918,
+            "ci_high": 0.8367,
+            "n": 49
+          }
+        },
+        "test": {
+          "n": 16,
+          "p1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 16
+          },
+          "p3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 16
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 16
+          },
+          "page_at_1": {
+            "mean": 0.8125,
+            "ci_low": 0.625,
+            "ci_high": 1.0,
+            "n": 16
+          }
+        }
+      },
+      "benchmark_after": {
+        "all": {
+          "n": 65,
+          "p1": {
+            "mean": 0.9231,
+            "ci_low": 0.8462,
+            "ci_high": 0.9846,
+            "n": 65
+          },
+          "p3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 65
+          },
+          "mrr": {
+            "mean": 0.9513,
+            "ci_low": 0.9,
+            "ci_high": 0.9897,
+            "n": 65
+          },
+          "page_at_1": {
+            "mean": 0.7385,
+            "ci_low": 0.6308,
+            "ci_high": 0.8462,
+            "n": 65
+          }
+        },
+        "dev": {
+          "n": 49,
+          "p1": {
+            "mean": 0.898,
+            "ci_low": 0.8163,
+            "ci_high": 0.9796,
+            "n": 49
+          },
+          "p3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 49
+          },
+          "mrr": {
+            "mean": 0.9354,
+            "ci_low": 0.8809,
+            "ci_high": 0.9864,
+            "n": 49
+          },
+          "page_at_1": {
+            "mean": 0.7143,
+            "ci_low": 0.5714,
+            "ci_high": 0.8367,
+            "n": 49
+          }
+        },
+        "test": {
+          "n": 16,
+          "p1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 16
+          },
+          "p3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 16
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 16
+          },
+          "page_at_1": {
+            "mean": 0.8125,
+            "ci_low": 0.625,
+            "ci_high": 1.0,
+            "n": 16
+          }
+        }
+      }
+    }
+  }
+}

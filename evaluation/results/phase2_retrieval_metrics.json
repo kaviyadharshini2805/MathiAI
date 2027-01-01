@@ -1,0 +1,1476 @@
+{
+  "metadata": {
+    "timestamp_utc": "2027-01-01T12:48:16.710153+00:00",
+    "n_in_domain_compared": 63,
+    "n_dev_compared": 47,
+    "n_test_compared": 16,
+    "excluded_ids": [
+      "Q26_TA",
+      "Q2_TA"
+    ],
+    "skipped_models": {
+      "BAAI/bge-m3": "Skipped (~2.27 GB FP32; host has 8.4 GB RAM total / 1.7 GB available, CPU-only)"
+    },
+    "peak_rss_mb_cumulative": {
+      "minilm": 591.8,
+      "e5_small": 1059.8
+    },
+    "warmup_queries": 5,
+    "bootstrap_resamples": 1000,
+    "chroma_e5_dir": "chroma_data_e5_small",
+    "live_chroma_untouched": true
+  },
+  "configs": {
+    "minilm_no_glossary": {
+      "model": "minilm",
+      "use_glossary": false,
+      "all": {
+        "n_in_domain": 63,
+        "precision_at_1": {
+          "mean": 0.619,
+          "ci_low": 0.5079,
+          "ci_high": 0.746,
+          "n": 63
+        },
+        "precision_at_3": {
+          "mean": 0.7619,
+          "ci_low": 0.6508,
+          "ci_high": 0.8571,
+          "n": 63
+        },
+        "mrr": {
+          "mean": 0.6746,
+          "ci_low": 0.5608,
+          "ci_high": 0.7778,
+          "n": 63
+        },
+        "page_citation_at_1": {
+          "mean": 0.5397,
+          "ci_low": 0.4286,
+          "ci_high": 0.6667,
+          "n": 63
+        },
+        "latency": {
+          "mean_ms": 19.89,
+          "median_ms": 19.76,
+          "p95_ms": 22.92,
+          "n": 63
+        },
+        "version_traps": {
+          "n": 10,
+          "superseded_at_1_rate": 0.0
+        }
+      },
+      "dev": {
+        "n_in_domain": 47,
+        "precision_at_1": {
+          "mean": 0.6383,
+          "ci_low": 0.5106,
+          "ci_high": 0.766,
+          "n": 47
+        },
+        "precision_at_3": {
+          "mean": 0.7872,
+          "ci_low": 0.6596,
+          "ci_high": 0.8941,
+          "n": 47
+        },
+        "mrr": {
+          "mean": 0.695,
+          "ci_low": 0.5779,
+          "ci_high": 0.8085,
+          "n": 47
+        },
+        "page_citation_at_1": {
+          "mean": 0.5532,
+          "ci_low": 0.4255,
+          "ci_high": 0.7021,
+          "n": 47
+        },
+        "latency": {
+          "mean_ms": 19.72,
+          "median_ms": 19.6,
+          "p95_ms": 22.42,
+          "n": 47
+        },
+        "version_traps": {
+          "n": 8,
+          "superseded_at_1_rate": 0.0
+        }
+      },
+      "test": {
+        "n_in_domain": 16,
+        "precision_at_1": {
+          "mean": 0.5625,
+          "ci_low": 0.3125,
+          "ci_high": 0.8125,
+          "n": 16
+        },
+        "precision_at_3": {
+          "mean": 0.6875,
+          "ci_low": 0.4375,
+          "ci_high": 0.875,
+          "n": 16
+        },
+        "mrr": {
+          "mean": 0.6146,
+          "ci_low": 0.3854,
+          "ci_high": 0.8333,
+          "n": 16
+        },
+        "page_citation_at_1": {
+          "mean": 0.5,
+          "ci_low": 0.25,
+          "ci_high": 0.6891,
+          "n": 16
+        },
+        "latency": {
+          "mean_ms": 20.37,
+          "median_ms": 20.02,
+          "p95_ms": 24.82,
+          "n": 16
+        },
+        "version_traps": {
+          "n": 2,
+          "superseded_at_1_rate": 0.0
+        }
+      },
+      "by_language": {
+        "en": {
+          "n_in_domain": 26,
+          "precision_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "page_citation_at_1": {
+            "mean": 0.9231,
+            "ci_low": 0.8077,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "latency": {
+            "mean_ms": 18.64,
+            "median_ms": 19.15,
+            "p95_ms": 20.64,
+            "n": 26
+          },
+          "version_traps": {
+            "n": 8,
+            "superseded_at_1_rate": 0.0
+          }
+        },
+        "ta_pure": {
+          "n_in_domain": 20,
+          "precision_at_1": {
+            "mean": 0.2,
+            "ci_low": 0.05,
+            "ci_high": 0.4,
+            "n": 20
+          },
+          "precision_at_3": {
+            "mean": 0.45,
+            "ci_low": 0.25,
+            "ci_high": 0.65,
+            "n": 20
+          },
+          "mrr": {
+            "mean": 0.2833,
+            "ci_low": 0.1167,
+            "ci_high": 0.45,
+            "n": 20
+          },
+          "page_citation_at_1": {
+            "mean": 0.1,
+            "ci_low": 0.0,
+            "ci_high": 0.25,
+            "n": 20
+          },
+          "latency": {
+            "mean_ms": 20.9,
+            "median_ms": 21.23,
+            "p95_ms": 22.94,
+            "n": 20
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null
+          }
+        },
+        "ta_codemix": {
+          "n_in_domain": 10,
+          "precision_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "mrr": {
+            "mean": 0.8833,
+            "ci_low": 0.7167,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "page_citation_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "latency": {
+            "mean_ms": 18.93,
+            "median_ms": 19.34,
+            "p95_ms": 20.58,
+            "n": 10
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null
+          }
+        },
+        "ta_all": {
+          "n_in_domain": 32,
+          "precision_at_1": {
+            "mean": 0.375,
+            "ci_low": 0.2188,
+            "ci_high": 0.5625,
+            "n": 32
+          },
+          "precision_at_3": {
+            "mean": 0.625,
+            "ci_low": 0.4688,
+            "ci_high": 0.7812,
+            "n": 32
+          },
+          "mrr": {
+            "mean": 0.4687,
+            "ci_low": 0.3177,
+            "ci_high": 0.6199,
+            "n": 32
+          },
+          "page_citation_at_1": {
+            "mean": 0.3125,
+            "ci_low": 0.1562,
+            "ci_high": 0.5,
+            "n": 32
+          },
+          "latency": {
+            "mean_ms": 20.38,
+            "median_ms": 20.73,
+            "p95_ms": 22.78,
+            "n": 32
+          },
+          "version_traps": {
+            "n": 2,
+            "superseded_at_1_rate": 0.0
+          }
+        },
+        "hi": {
+          "n_in_domain": 5,
+          "precision_at_1": {
+            "mean": 0.2,
+            "ci_low": 0.0,
+            "ci_high": 0.6,
+            "n": 5
+          },
+          "precision_at_3": {
+            "mean": 0.4,
+            "ci_low": 0.0,
+            "ci_high": 0.8,
+            "n": 5
+          },
+          "mrr": {
+            "mean": 0.3,
+            "ci_low": 0.0,
+            "ci_high": 0.7,
+            "n": 5
+          },
+          "page_citation_at_1": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n": 5
+          },
+          "latency": {
+            "mean_ms": 23.25,
+            "median_ms": 22.93,
+            "p95_ms": 25.91,
+            "n": 5
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null
+          }
+        }
+      },
+      "version_trap_unfiltered_superseded_at_1": 0.4
+    },
+    "minilm_with_glossary": {
+      "model": "minilm",
+      "use_glossary": true,
+      "all": {
+        "n_in_domain": 63,
+        "precision_at_1": {
+          "mean": 0.8254,
+          "ci_low": 0.7302,
+          "ci_high": 0.9206,
+          "n": 63
+        },
+        "precision_at_3": {
+          "mean": 0.8889,
+          "ci_low": 0.7937,
+          "ci_high": 0.9683,
+          "n": 63
+        },
+        "mrr": {
+          "mean": 0.8492,
+          "ci_low": 0.7592,
+          "ci_high": 0.9286,
+          "n": 63
+        },
+        "page_citation_at_1": {
+          "mean": 0.7143,
+          "ci_low": 0.6032,
+          "ci_high": 0.8254,
+          "n": 63
+        },
+        "latency": {
+          "mean_ms": 21.0,
+          "median_ms": 21.08,
+          "p95_ms": 24.43,
+          "n": 63
+        },
+        "version_traps": {
+          "n": 10,
+          "superseded_at_1_rate": 0.0
+        }
+      },
+      "dev": {
+        "n_in_domain": 47,
+        "precision_at_1": {
+          "mean": 0.8085,
+          "ci_low": 0.6809,
+          "ci_high": 0.9149,
+          "n": 47
+        },
+        "precision_at_3": {
+          "mean": 0.8936,
+          "ci_low": 0.7872,
+          "ci_high": 0.9787,
+          "n": 47
+        },
+        "mrr": {
+          "mean": 0.8404,
+          "ci_low": 0.7411,
+          "ci_high": 0.9291,
+          "n": 47
+        },
+        "page_citation_at_1": {
+          "mean": 0.7021,
+          "ci_low": 0.5532,
+          "ci_high": 0.8298,
+          "n": 47
+        },
+        "latency": {
+          "mean_ms": 20.94,
+          "median_ms": 21.03,
+          "p95_ms": 24.68,
+          "n": 47
+        },
+        "version_traps": {
+          "n": 8,
+          "superseded_at_1_rate": 0.0
+        }
+      },
+      "test": {
+        "n_in_domain": 16,
+        "precision_at_1": {
+          "mean": 0.875,
+          "ci_low": 0.6875,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "precision_at_3": {
+          "mean": 0.875,
+          "ci_low": 0.6875,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "mrr": {
+          "mean": 0.875,
+          "ci_low": 0.6875,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "page_citation_at_1": {
+          "mean": 0.75,
+          "ci_low": 0.5,
+          "ci_high": 0.9375,
+          "n": 16
+        },
+        "latency": {
+          "mean_ms": 21.17,
+          "median_ms": 21.67,
+          "p95_ms": 23.63,
+          "n": 16
+        },
+        "version_traps": {
+          "n": 2,
+          "superseded_at_1_rate": 0.0
+        }
+      },
+      "by_language": {
+        "en": {
+          "n_in_domain": 26,
+          "precision_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "page_citation_at_1": {
+            "mean": 0.9231,
+            "ci_low": 0.8077,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "latency": {
+            "mean_ms": 19.9,
+            "median_ms": 20.25,
+            "p95_ms": 22.62,
+            "n": 26
+          },
+          "version_traps": {
+            "n": 8,
+            "superseded_at_1_rate": 0.0
+          }
+        },
+        "ta_pure": {
+          "n_in_domain": 20,
+          "precision_at_1": {
+            "mean": 0.6,
+            "ci_low": 0.4,
+            "ci_high": 0.8,
+            "n": 20
+          },
+          "precision_at_3": {
+            "mean": 0.7,
+            "ci_low": 0.5,
+            "ci_high": 0.9,
+            "n": 20
+          },
+          "mrr": {
+            "mean": 0.6333,
+            "ci_low": 0.4333,
+            "ci_high": 0.8333,
+            "n": 20
+          },
+          "page_citation_at_1": {
+            "mean": 0.4,
+            "ci_low": 0.2,
+            "ci_high": 0.6,
+            "n": 20
+          },
+          "latency": {
+            "mean_ms": 22.67,
+            "median_ms": 22.49,
+            "p95_ms": 25.06,
+            "n": 20
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null
+          }
+        },
+        "ta_codemix": {
+          "n_in_domain": 10,
+          "precision_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "mrr": {
+            "mean": 0.8833,
+            "ci_low": 0.7167,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "page_citation_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "latency": {
+            "mean_ms": 20.26,
+            "median_ms": 20.09,
+            "p95_ms": 21.67,
+            "n": 10
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null
+          }
+        },
+        "ta_all": {
+          "n_in_domain": 32,
+          "precision_at_1": {
+            "mean": 0.6562,
+            "ci_low": 0.5,
+            "ci_high": 0.8125,
+            "n": 32
+          },
+          "precision_at_3": {
+            "mean": 0.7812,
+            "ci_low": 0.625,
+            "ci_high": 0.9062,
+            "n": 32
+          },
+          "mrr": {
+            "mean": 0.7031,
+            "ci_low": 0.5469,
+            "ci_high": 0.8385,
+            "n": 32
+          },
+          "page_citation_at_1": {
+            "mean": 0.5312,
+            "ci_low": 0.375,
+            "ci_high": 0.7188,
+            "n": 32
+          },
+          "latency": {
+            "mean_ms": 21.68,
+            "median_ms": 21.69,
+            "p95_ms": 24.72,
+            "n": 32
+          },
+          "version_traps": {
+            "n": 2,
+            "superseded_at_1_rate": 0.0
+          }
+        },
+        "hi": {
+          "n_in_domain": 5,
+          "precision_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "page_citation_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.4,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "latency": {
+            "mean_ms": 22.35,
+            "median_ms": 22.38,
+            "p95_ms": 24.88,
+            "n": 5
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null
+          }
+        }
+      },
+      "version_trap_unfiltered_superseded_at_1": 0.5
+    },
+    "e5_small_no_glossary": {
+      "model": "e5_small",
+      "use_glossary": false,
+      "all": {
+        "n_in_domain": 63,
+        "precision_at_1": {
+          "mean": 0.9206,
+          "ci_low": 0.8571,
+          "ci_high": 0.9841,
+          "n": 63
+        },
+        "precision_at_3": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 63
+        },
+        "mrr": {
+          "mean": 0.9497,
+          "ci_low": 0.9021,
+          "ci_high": 0.9894,
+          "n": 63
+        },
+        "page_citation_at_1": {
+          "mean": 0.746,
+          "ci_low": 0.6349,
+          "ci_high": 0.8571,
+          "n": 63
+        },
+        "latency": {
+          "mean_ms": 30.51,
+          "median_ms": 30.03,
+          "p95_ms": 34.09,
+          "n": 63
+        },
+        "version_traps": {
+          "n": 10,
+          "superseded_at_1_rate": 0.0
+        }
+      },
+      "dev": {
+        "n_in_domain": 47,
+        "precision_at_1": {
+          "mean": 0.8936,
+          "ci_low": 0.7872,
+          "ci_high": 0.9787,
+          "n": 47
+        },
+        "precision_at_3": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 47
+        },
+        "mrr": {
+          "mean": 0.9326,
+          "ci_low": 0.8759,
+          "ci_high": 0.9858,
+          "n": 47
+        },
+        "page_citation_at_1": {
+          "mean": 0.7234,
+          "ci_low": 0.5957,
+          "ci_high": 0.8511,
+          "n": 47
+        },
+        "latency": {
+          "mean_ms": 30.36,
+          "median_ms": 29.84,
+          "p95_ms": 33.97,
+          "n": 47
+        },
+        "version_traps": {
+          "n": 8,
+          "superseded_at_1_rate": 0.0
+        }
+      },
+      "test": {
+        "n_in_domain": 16,
+        "precision_at_1": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "precision_at_3": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "mrr": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "page_citation_at_1": {
+          "mean": 0.8125,
+          "ci_low": 0.625,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "latency": {
+          "mean_ms": 30.93,
+          "median_ms": 30.45,
+          "p95_ms": 35.22,
+          "n": 16
+        },
+        "version_traps": {
+          "n": 2,
+          "superseded_at_1_rate": 0.0
+        }
+      },
+      "by_language": {
+        "en": {
+          "n_in_domain": 26,
+          "precision_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "page_citation_at_1": {
+            "mean": 0.7692,
+            "ci_low": 0.6154,
+            "ci_high": 0.9231,
+            "n": 26
+          },
+          "latency": {
+            "mean_ms": 31.5,
+            "median_ms": 31.27,
+            "p95_ms": 35.67,
+            "n": 26
+          },
+          "version_traps": {
+            "n": 8,
+            "superseded_at_1_rate": 0.0
+          }
+        },
+        "ta_pure": {
+          "n_in_domain": 20,
+          "precision_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.6,
+            "ci_high": 0.95,
+            "n": 20
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 20
+          },
+          "mrr": {
+            "mean": 0.8667,
+            "ci_low": 0.7333,
+            "ci_high": 0.9667,
+            "n": 20
+          },
+          "page_citation_at_1": {
+            "mean": 0.65,
+            "ci_low": 0.45,
+            "ci_high": 0.85,
+            "n": 20
+          },
+          "latency": {
+            "mean_ms": 30.52,
+            "median_ms": 30.2,
+            "p95_ms": 33.05,
+            "n": 20
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null
+          }
+        },
+        "ta_codemix": {
+          "n_in_domain": 10,
+          "precision_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "page_citation_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "latency": {
+            "mean_ms": 28.69,
+            "median_ms": 28.31,
+            "p95_ms": 30.64,
+            "n": 10
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null
+          }
+        },
+        "ta_all": {
+          "n_in_domain": 32,
+          "precision_at_1": {
+            "mean": 0.875,
+            "ci_low": 0.75,
+            "ci_high": 0.9688,
+            "n": 32
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 32
+          },
+          "mrr": {
+            "mean": 0.9167,
+            "ci_low": 0.8333,
+            "ci_high": 0.9792,
+            "n": 32
+          },
+          "page_citation_at_1": {
+            "mean": 0.7188,
+            "ci_low": 0.5625,
+            "ci_high": 0.875,
+            "n": 32
+          },
+          "latency": {
+            "mean_ms": 29.95,
+            "median_ms": 29.61,
+            "p95_ms": 32.73,
+            "n": 32
+          },
+          "version_traps": {
+            "n": 2,
+            "superseded_at_1_rate": 0.0
+          }
+        },
+        "hi": {
+          "n_in_domain": 5,
+          "precision_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.4,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "mrr": {
+            "mean": 0.9,
+            "ci_low": 0.7,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "page_citation_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.4,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "latency": {
+            "mean_ms": 28.93,
+            "median_ms": 29.08,
+            "p95_ms": 30.26,
+            "n": 5
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null
+          }
+        }
+      },
+      "version_trap_unfiltered_superseded_at_1": 0.6
+    },
+    "e5_small_with_glossary": {
+      "model": "e5_small",
+      "use_glossary": true,
+      "all": {
+        "n_in_domain": 63,
+        "precision_at_1": {
+          "mean": 0.9365,
+          "ci_low": 0.873,
+          "ci_high": 0.9841,
+          "n": 63
+        },
+        "precision_at_3": {
+          "mean": 0.9841,
+          "ci_low": 0.9524,
+          "ci_high": 1.0,
+          "n": 63
+        },
+        "mrr": {
+          "mean": 0.9524,
+          "ci_low": 0.8942,
+          "ci_high": 0.9894,
+          "n": 63
+        },
+        "page_citation_at_1": {
+          "mean": 0.7143,
+          "ci_low": 0.6032,
+          "ci_high": 0.8254,
+          "n": 63
+        },
+        "latency": {
+          "mean_ms": 31.71,
+          "median_ms": 31.76,
+          "p95_ms": 35.52,
+          "n": 63
+        },
+        "version_traps": {
+          "n": 10,
+          "superseded_at_1_rate": 0.0
+        }
+      },
+      "dev": {
+        "n_in_domain": 47,
+        "precision_at_1": {
+          "mean": 0.9362,
+          "ci_low": 0.8511,
+          "ci_high": 1.0,
+          "n": 47
+        },
+        "precision_at_3": {
+          "mean": 0.9787,
+          "ci_low": 0.9362,
+          "ci_high": 1.0,
+          "n": 47
+        },
+        "mrr": {
+          "mean": 0.9504,
+          "ci_low": 0.8936,
+          "ci_high": 1.0,
+          "n": 47
+        },
+        "page_citation_at_1": {
+          "mean": 0.7021,
+          "ci_low": 0.5745,
+          "ci_high": 0.8298,
+          "n": 47
+        },
+        "latency": {
+          "mean_ms": 31.61,
+          "median_ms": 31.74,
+          "p95_ms": 34.91,
+          "n": 47
+        },
+        "version_traps": {
+          "n": 8,
+          "superseded_at_1_rate": 0.0
+        }
+      },
+      "test": {
+        "n_in_domain": 16,
+        "precision_at_1": {
+          "mean": 0.9375,
+          "ci_low": 0.8125,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "precision_at_3": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "mrr": {
+          "mean": 0.9583,
+          "ci_low": 0.875,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        "page_citation_at_1": {
+          "mean": 0.75,
+          "ci_low": 0.5625,
+          "ci_high": 0.9375,
+          "n": 16
+        },
+        "latency": {
+          "mean_ms": 31.99,
+          "median_ms": 31.98,
+          "p95_ms": 36.96,
+          "n": 16
+        },
+        "version_traps": {
+          "n": 2,
+          "superseded_at_1_rate": 0.0
+        }
+      },
+      "by_language": {
+        "en": {
+          "n_in_domain": 26,
+          "precision_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 26
+          },
+          "page_citation_at_1": {
+            "mean": 0.7692,
+            "ci_low": 0.6154,
+            "ci_high": 0.9231,
+            "n": 26
+          },
+          "latency": {
+            "mean_ms": 30.71,
+            "median_ms": 30.5,
+            "p95_ms": 33.01,
+            "n": 26
+          },
+          "version_traps": {
+            "n": 8,
+            "superseded_at_1_rate": 0.0
+          }
+        },
+        "ta_pure": {
+          "n_in_domain": 20,
+          "precision_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.6,
+            "ci_high": 0.95,
+            "n": 20
+          },
+          "precision_at_3": {
+            "mean": 0.95,
+            "ci_low": 0.85,
+            "ci_high": 1.0,
+            "n": 20
+          },
+          "mrr": {
+            "mean": 0.85,
+            "ci_low": 0.7167,
+            "ci_high": 0.9667,
+            "n": 20
+          },
+          "page_citation_at_1": {
+            "mean": 0.55,
+            "ci_low": 0.35,
+            "ci_high": 0.75,
+            "n": 20
+          },
+          "latency": {
+            "mean_ms": 34.34,
+            "median_ms": 33.86,
+            "p95_ms": 40.38,
+            "n": 20
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null
+          }
+        },
+        "ta_codemix": {
+          "n_in_domain": 10,
+          "precision_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "page_citation_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "n": 10
+          },
+          "latency": {
+            "mean_ms": 29.34,
+            "median_ms": 29.45,
+            "p95_ms": 31.3,
+            "n": 10
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null
+          }
+        },
+        "ta_all": {
+          "n_in_domain": 32,
+          "precision_at_1": {
+            "mean": 0.875,
+            "ci_low": 0.75,
+            "ci_high": 0.9688,
+            "n": 32
+          },
+          "precision_at_3": {
+            "mean": 0.9688,
+            "ci_low": 0.9062,
+            "ci_high": 1.0,
+            "n": 32
+          },
+          "mrr": {
+            "mean": 0.9062,
+            "ci_low": 0.8125,
+            "ci_high": 0.9792,
+            "n": 32
+          },
+          "page_citation_at_1": {
+            "mean": 0.6562,
+            "ci_low": 0.5,
+            "ci_high": 0.8133,
+            "n": 32
+          },
+          "latency": {
+            "mean_ms": 32.52,
+            "median_ms": 32.48,
+            "p95_ms": 37.95,
+            "n": 32
+          },
+          "version_traps": {
+            "n": 2,
+            "superseded_at_1_rate": 0.0
+          }
+        },
+        "hi": {
+          "n_in_domain": 5,
+          "precision_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "precision_at_3": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "page_citation_at_1": {
+            "mean": 0.8,
+            "ci_low": 0.4,
+            "ci_high": 1.0,
+            "n": 5
+          },
+          "latency": {
+            "mean_ms": 31.68,
+            "median_ms": 31.62,
+            "p95_ms": 32.99,
+            "n": 5
+          },
+          "version_traps": {
+            "n": 0,
+            "superseded_at_1_rate": null
+          }
+        }
+      },
+      "version_trap_unfiltered_superseded_at_1": 0.6
+    }
+  },
+  "dev_winner": {
+    "config": "e5_small_with_glossary",
+    "selection_criterion": "highest DEV MRR (tie-break: DEV P@1), excluding Q2_TA and Q26_TA",
+    "dev_mrr": {
+      "mean": 0.9504,
+      "ci_low": 0.8936,
+      "ci_high": 1.0,
+      "n": 47
+    },
+    "dev_p1": {
+      "mean": 0.9362,
+      "ci_low": 0.8511,
+      "ci_high": 1.0,
+      "n": 47
+    },
+    "test_confirmation_mrr": {
+      "mean": 0.9583,
+      "ci_low": 0.875,
+      "ci_high": 1.0,
+      "n": 16
+    },
+    "test_confirmation_p1": {
+      "mean": 0.9375,
+      "ci_low": 0.8125,
+      "ci_high": 1.0,
+      "n": 16
+    },
+    "test_confirmation_p3": {
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 16
+    }
+  },
+  "excluded_clause_level_supersession_phase4": [
+    {
+      "model": "minilm",
+      "id": "Q2_TA",
+      "query": "புதுமைப் பெண் திட்டத்தில் அரசு உதவிபெறும் பள்ளி மாணவிகள் தகுதியுடையவர்களா?",
+      "expected": "G.O. (Ms) No. 34#p1",
+      "top3": "G.O. (Ms) No. 12#p2 (0.7013)|G.O. (Ms) No. 34#p1 (0.6695)|G.O. (Ms) No. 12#p1 (0.6257)",
+      "issue": "superseded_in_part (G.O. 12 vs G.O. 34) — deferred to Phase 4 clause-level supersession"
+    },
+    {
+      "model": "minilm",
+      "id": "Q26_TA",
+      "query": "அரசு உதவிபெறும் பள்ளிகளில் ஆங்கில வழி பயின்ற மாணவிகளுக்கு புதுமைப் பெண் உதவித்தொகை கிடைக்குமா?",
+      "expected": "G.O. (Ms) No. 34#p1",
+      "top3": "G.O. (Ms) No. 12#p1 (0.7008)|G.O. (Ms) No. 12#p1 (0.6038)|G.O. (Ms) No. 34#p1 (0.5968)",
+      "issue": "superseded_in_part (G.O. 12 vs G.O. 34) — deferred to Phase 4 clause-level supersession"
+    },
+    {
+      "model": "e5_small",
+      "id": "Q2_TA",
+      "query": "புதுமைப் பெண் திட்டத்தில் அரசு உதவிபெறும் பள்ளி மாணவிகள் தகுதியுடையவர்களா?",
+      "expected": "G.O. (Ms) No. 34#p1",
+      "top3": "G.O. (Ms) No. 12#p2 (0.8657)|G.O. (Ms) No. 12#p1 (0.8653)|G.O. (Ms) No. 34#p1 (0.8611)",
+      "issue": "superseded_in_part (G.O. 12 vs G.O. 34) — deferred to Phase 4 clause-level supersession"
+    },
+    {
+      "model": "e5_small",
+      "id": "Q26_TA",
+      "query": "அரசு உதவிபெறும் பள்ளிகளில் ஆங்கில வழி பயின்ற மாணவிகளுக்கு புதுமைப் பெண் உதவித்தொகை கிடைக்குமா?",
+      "expected": "G.O. (Ms) No. 34#p1",
+      "top3": "G.O. (Ms) No. 12#p1 (0.8697)|G.O. (Ms) No. 34#p1 (0.8634)|G.O. (Ms) No. 34#p1 (0.8589)",
+      "issue": "superseded_in_part (G.O. 12 vs G.O. 34) — deferred to Phase 4 clause-level supersession"
+    }
+  ],
+  "tamil_pure_error_analysis_count": 12,
+  "tamil_pure_error_analysis": [
+    {
+      "id": "Q24_TA",
+      "split": "dev",
+      "query": "புதுமைப் பெண் திட்டத்திற்கு விண்ணப்பிக்க எந்த இணையதளத்தைப் பயன்படுத்த வேண்டும்?",
+      "expected": "G.O. (Ms) No. 12#p2",
+      "minilm_top1": "G.O. (Ms) No. 12#p1 (0.4996)",
+      "minilm_rank": 1,
+      "minilm_matched_glossary_terms": "புதுமைப் பெண்",
+      "minilm_failure_reason": "wrong_page",
+      "e5_no_glossary_rank": 1,
+      "e5_no_glossary_top1": "G.O. (Ms) No. 12#p2 (0.8064)",
+      "e5_with_glossary_rank": 1,
+      "e5_with_glossary_top1": "G.O. (Ms) No. 12#p1 (0.8539)"
+    },
+    {
+      "id": "Q25_TA",
+      "split": "test",
+      "query": "புதுமைப் பெண் திட்டத்திற்குத் தேவையான ஆவணங்கள் என்னென்ன?",
+      "expected": "G.O. (Ms) No. 12#p2",
+      "minilm_top1": "G.O. (Ms) No. 12#p1 (0.5084)",
+      "minilm_rank": 1,
+      "minilm_matched_glossary_terms": "புதுமைப் பெண்",
+      "minilm_failure_reason": "wrong_page",
+      "e5_no_glossary_rank": 1,
+      "e5_no_glossary_top1": "G.O. (Ms) No. 12#p1 (0.805)",
+      "e5_with_glossary_rank": 1,
+      "e5_with_glossary_top1": "G.O. (Ms) No. 12#p1 (0.855)"
+    },
+    {
+      "id": "Q29_TA",
+      "split": "test",
+      "query": "விடுதியில் தங்கிப் படிக்கும் குரூப் 1 மாணவர்களுக்கு ஆண்டு பராமரிப்பு உதவித்தொகை எவ்வளவு?",
+      "expected": "Guidelines No. 11014/01/2020-SCD-V#p2",
+      "minilm_top1": "G.O. (Ms) No. 412#p2 (0.5761)",
+      "minilm_rank": 0,
+      "minilm_matched_glossary_terms": "உதவித்தொகை",
+      "minilm_failure_reason": "glossary_incomplete_or_wrong_doc",
+      "e5_no_glossary_rank": 1,
+      "e5_no_glossary_top1": "Guidelines No. 11014/01/2020-SCD-V#p2 (0.8369)",
+      "e5_with_glossary_rank": 3,
+      "e5_with_glossary_top1": "G.O. (Ms) No. 12#p1 (0.8423)"
+    },
+    {
+      "id": "Q30_TA",
+      "split": "dev",
+      "query": "ஒரே குடும்பத்தில் எத்தனை குழந்தைகள் போஸ்ட் மெட்ரிக் உதவித்தொகை பெற முடியும்?",
+      "expected": "Guidelines No. 11014/01/2020-SCD-V#p1",
+      "minilm_top1": "G.O. (Ms) No. 12#p1 (0.5705)",
+      "minilm_rank": 3,
+      "minilm_matched_glossary_terms": "உதவித்தொகை",
+      "minilm_failure_reason": "ranking_collision_partial_glossary",
+      "e5_no_glossary_rank": 3,
+      "e5_no_glossary_top1": "NHA-PMJAY-Framework-2018#p1 (0.8186)",
+      "e5_with_glossary_rank": 0,
+      "e5_with_glossary_top1": "NHA-PMJAY-Framework-2018#p1 (0.8261)"
+    },
+    {
+      "id": "Q31_TA",
+      "split": "dev",
+      "query": "விவசாயிகளுக்கு ஆண்டுக்கு ரூ.6,000 வழங்கும் மத்திய அரசு திட்டம் எது மற்றும் எத்தனை தவணைகளில் கிடைக்கும்?",
+      "expected": "F.No. 1-1/2019-Credit-II#p1",
+      "minilm_top1": "G.O. (Ms) No. 265#p1 (0.4576)",
+      "minilm_rank": 0,
+      "minilm_matched_glossary_terms": "விவசாயி",
+      "minilm_failure_reason": "glossary_incomplete_or_wrong_doc",
+      "e5_no_glossary_rank": 1,
+      "e5_no_glossary_top1": "F.No. 1-1/2019-Credit-II#p1 (0.8671)",
+      "e5_with_glossary_rank": 1,
+      "e5_with_glossary_top1": "F.No. 1-1/2019-Credit-II#p1 (0.8577)"
+    },
+    {
+      "id": "Q32_TA",
+      "split": "dev",
+      "query": "வருமான வரி செலுத்திய விவசாயிகள் பிஎம் கிசான் திட்டத்திற்கு தகுதியா?",
+      "expected": "F.No. 1-1/2019-Credit-II#p2",
+      "minilm_top1": "G.O. (Ms) No. 265#p1 (0.6334)",
+      "minilm_rank": 0,
+      "minilm_matched_glossary_terms": "விவசாயி|விவசாயிகள்|தகுதி",
+      "minilm_failure_reason": "glossary_incomplete_or_wrong_doc",
+      "e5_no_glossary_rank": 3,
+      "e5_no_glossary_top1": "G.O. (Ms) No. 265#p1 (0.838)",
+      "e5_with_glossary_rank": 1,
+      "e5_with_glossary_top1": "F.No. 1-1/2019-Credit-II#p2 (0.8449)"
+    },
+    {
+      "id": "Q33_TA",
+      "split": "dev",
+      "query": "மருத்துவர்கள் மற்றும் பொறியாளர்கள் விவசாய நிலம் வைத்திருந்தால் உதவித்தொகை பெறலாமா?",
+      "expected": "F.No. 1-1/2019-Credit-II#p2",
+      "minilm_top1": "G.O. (Ms) No. 265#p1 (0.5)",
+      "minilm_rank": 3,
+      "minilm_matched_glossary_terms": "உதவித்தொகை|நிலம்",
+      "minilm_failure_reason": "ranking_collision_partial_glossary",
+      "e5_no_glossary_rank": 3,
+      "e5_no_glossary_top1": "G.O. (Ms) No. 265#p1 (0.8227)",
+      "e5_with_glossary_rank": 3,
+      "e5_with_glossary_top1": "G.O. (Ms) No. 265#p1 (0.8472)"
+    },
+    {
+      "id": "Q34_TA",
+      "split": "test",
+      "query": "உழவர் பாதுகாப்புத் திட்டத்தின் விபத்து மரண நிவாரணம் மற்றும் இயற்கை மரண உதவி எவ்வளவு?",
+      "expected": "G.O. (Ms) No. 265#p2",
+      "minilm_top1": "G.O. (Ms) No. 265#p1 (0.6725)",
+      "minilm_rank": 1,
+      "minilm_matched_glossary_terms": "உழவர் பாதுகாப்பு",
+      "minilm_failure_reason": "wrong_page",
+      "e5_no_glossary_rank": 1,
+      "e5_no_glossary_top1": "G.O. (Ms) No. 265#p2 (0.8484)",
+      "e5_with_glossary_rank": 1,
+      "e5_with_glossary_top1": "G.O. (Ms) No. 265#p1 (0.8751)"
+    },
+    {
+      "id": "Q37_TA",
+      "split": "dev",
+      "query": "உழவர் பாதுகாப்புத் திட்டத்தில் திருமண உதவித்தொகை மற்றும் முதியோர் ஓய்வூதியம் எவ்வளவு?",
+      "expected": "G.O. (Ms) No. 265#p2",
+      "minilm_top1": "G.O. (Ms) No. 265#p1 (0.5979)",
+      "minilm_rank": 1,
+      "minilm_matched_glossary_terms": "உதவித்தொகை|உழவர் பாதுகாப்பு|ஓய்வூதியம்",
+      "minilm_failure_reason": "wrong_page",
+      "e5_no_glossary_rank": 1,
+      "e5_no_glossary_top1": "G.O. (Ms) No. 265#p2 (0.8616)",
+      "e5_with_glossary_rank": 1,
+      "e5_with_glossary_top1": "G.O. (Ms) No. 265#p1 (0.893)"
+    },
+    {
+      "id": "Q39_TA",
+      "split": "dev",
+      "query": "தமிழ்நாடு மருத்துவக் காப்பீட்டுத் திட்டத்தில் ஆண்டுக்கு எவ்வளவு காப்பீட்டுத் தொகை வழங்கப்படுகிறது?",
+      "expected": "G.O. (Ms) No. 412#p1",
+      "minilm_top1": "G.O. (Ms) No. 12#p1 (0.3628)",
+      "minilm_rank": 0,
+      "minilm_matched_glossary_terms": "(none)",
+      "minilm_failure_reason": "glossary_gap_no_term_matched",
+      "e5_no_glossary_rank": 1,
+      "e5_no_glossary_top1": "G.O. (Ms) No. 412#p2 (0.8421)",
+      "e5_with_glossary_rank": 1,
+      "e5_with_glossary_top1": "G.O. (Ms) No. 412#p2 (0.8421)"
+    },
+    {
+      "id": "Q41_TA",
+      "split": "test",
+      "query": "ஆயுஷ்மான் பாரத் மருத்துவக் காப்பீட்டுத் திட்டத்தில் ஏற்கனவே உள்ள நோய்களுக்கு சிகிச்சை கிடைக்குமா?",
+      "expected": "NHA-PMJAY-Framework-2018#p1",
+      "minilm_top1": "G.O. (Ms) No. 12#p1 (0.366)",
+      "minilm_rank": 0,
+      "minilm_matched_glossary_terms": "(none)",
+      "minilm_failure_reason": "glossary_gap_no_term_matched",
+      "e5_no_glossary_rank": 1,
+      "e5_no_glossary_top1": "NHA-PMJAY-Framework-2018#p1 (0.8229)",
+      "e5_with_glossary_rank": 1,
+      "e5_with_glossary_top1": "NHA-PMJAY-Framework-2018#p1 (0.8229)"
+    },
+    {
+      "id": "Q42_TA",
+      "split": "dev",
+      "query": "ஆயுஷ்மான் பாரத் திட்டத்தில் குடும்ப உறுப்பினர் எண்ணிக்கை அல்லது வயது வரம்பு உள்ளதா?",
+      "expected": "NHA-PMJAY-Framework-2018#p1",
+      "minilm_top1": "G.O. (Ms) No. 12#p1 (0.3865)",
+      "minilm_rank": 0,
+      "minilm_matched_glossary_terms": "(none)",
+      "minilm_failure_reason": "glossary_gap_no_term_matched",
+      "e5_no_glossary_rank": 3,
+      "e5_no_glossary_top1": "G.O. (Ms) No. 265#p2 (0.8136)",
+      "e5_with_glossary_rank": 3,
+      "e5_with_glossary_top1": "G.O. (Ms) No. 265#p2 (0.8136)"
+    }
+  ]
+}

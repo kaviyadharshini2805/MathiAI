@@ -1,0 +1,190 @@
+{
+  "note": "Expected verdicts derived strictly from source PDF clauses, never from engine output. Only ELIGIBLE, POTENTIALLY_ELIGIBLE, INELIGIBLE are used.",
+  "cases": [
+    {
+      "case_id": "EC_01",
+      "description": "Pudhumai Penn: Government-Aided Tamil Medium girl enrolled in UG (G.O. 34 amendment)",
+      "scheme_code": "TN_PUDHUMAI_PENN",
+      "profile": {
+        "gender": "Female",
+        "school_type": "Government-Aided School (Tamil Medium Class 6-12)",
+        "enrolled_in_higher_education": true
+      },
+      "expected_verdict": "ELIGIBLE",
+      "expected_clauses": ["Clause 3.1", "Clause 3.2(A)", "Section 2 (Benefit Duration)"],
+      "clause_basis": "G.O. 12 Clause 3.1 (female), G.O. 34 Clause 3.2(A) (Govt-Aided Tamil Medium 6-12), G.O. 12 Section 2 (enrolled)."
+    },
+    {
+      "case_id": "EC_02",
+      "description": "Pudhumai Penn: Government-Aided English Medium girl (excluded by G.O. 34 Clause 3.2B)",
+      "scheme_code": "TN_PUDHUMAI_PENN",
+      "profile": {
+        "gender": "Female",
+        "school_type": "Government-Aided School (English Medium)",
+        "enrolled_in_higher_education": true
+      },
+      "expected_verdict": "INELIGIBLE",
+      "expected_clauses": ["Clause 3.1", "Clause 3.2(A)", "Section 2 (Benefit Duration)"],
+      "clause_basis": "G.O. 34 Clause 3.2(B) keeps English-medium Government-Aided students ineligible."
+    },
+    {
+      "case_id": "EC_03",
+      "description": "Pudhumai Penn: Missing enrolled_in_higher_education field",
+      "scheme_code": "TN_PUDHUMAI_PENN",
+      "profile": {
+        "gender": "Female",
+        "school_type": "Government School (Class 6-12)"
+      },
+      "expected_verdict": "POTENTIALLY_ELIGIBLE",
+      "expected_clauses": ["Clause 3.1", "Clause 3.2(A)", "Section 2 (Benefit Duration)"],
+      "clause_basis": "Gender & schooling satisfied, enrollment unknown -> POTENTIALLY_ELIGIBLE."
+    },
+    {
+      "case_id": "EC_04",
+      "description": "Pudhumai Penn: Multiple failed mandatory rules (Male + Private Unaided + not enrolled)",
+      "scheme_code": "TN_PUDHUMAI_PENN",
+      "profile": {
+        "gender": "Male",
+        "school_type": "Private Unaided School",
+        "enrolled_in_higher_education": false
+      },
+      "expected_verdict": "INELIGIBLE",
+      "expected_clauses": ["Clause 3.1", "Clause 3.2(A)", "Section 2 (Benefit Duration)"],
+      "clause_basis": "All three mandatory clauses fail."
+    },
+    {
+      "case_id": "EC_05",
+      "description": "Post-Matric SC/ST: Income EXACTLY at Rs. 2,50,000 ceiling (ST student)",
+      "scheme_code": "POST_MATRIC_SC_ST",
+      "profile": {
+        "community": "ST",
+        "annual_income": 250000
+      },
+      "expected_verdict": "ELIGIBLE",
+      "expected_clauses": ["Clause 2.1", "Clause 2.2"],
+      "clause_basis": "Clause 2.2: 'must not exceed Rs. 2,50,000' => Rs. 2,50,000 inclusive."
+    },
+    {
+      "case_id": "EC_06",
+      "description": "Post-Matric SC/ST: Income Rs. 1 ABOVE ceiling (250001)",
+      "scheme_code": "POST_MATRIC_SC_ST",
+      "profile": {
+        "community": "SC",
+        "annual_income": 250001
+      },
+      "expected_verdict": "INELIGIBLE",
+      "expected_clauses": ["Clause 2.1", "Clause 2.2"],
+      "clause_basis": "Clause 2.2: Rs. 2,50,001 exceeds Rs. 2,50,000 limit."
+    },
+    {
+      "case_id": "EC_07",
+      "description": "Post-Matric SC/ST: Multiple failed rules (General community + income 400000)",
+      "scheme_code": "POST_MATRIC_SC_ST",
+      "profile": {
+        "community": "General",
+        "annual_income": 400000
+      },
+      "expected_verdict": "INELIGIBLE",
+      "expected_clauses": ["Clause 2.1", "Clause 2.2"],
+      "clause_basis": "Both community (SC/ST only) and income ceiling (<=250000) violated."
+    },
+    {
+      "case_id": "EC_08",
+      "description": "PM-KISAN: Eligible small farmer (owns land, no tax, not regular govt employee)",
+      "scheme_code": "PM_KISAN",
+      "profile": {
+        "owns_cultivable_land": true,
+        "paid_income_tax_last_year": false,
+        "is_regular_govt_employee": false
+      },
+      "expected_verdict": "ELIGIBLE",
+      "expected_clauses": ["Clause 3.1", "Clause 4(c)", "Clause 4(d)"],
+      "clause_basis": "Satisfies land ownership and avoids Clauses 4(c) and 4(d) exclusions."
+    },
+    {
+      "case_id": "EC_09",
+      "description": "PM-KISAN: Missing income tax status (other rules satisfied)",
+      "scheme_code": "PM_KISAN",
+      "profile": {
+        "owns_cultivable_land": true,
+        "is_regular_govt_employee": false
+      },
+      "expected_verdict": "POTENTIALLY_ELIGIBLE",
+      "expected_clauses": ["Clause 3.1", "Clause 4(c)", "Clause 4(d)"],
+      "clause_basis": "Clause 4(d) unknown while Clauses 3.1 & 4(c) satisfied."
+    },
+    {
+      "case_id": "EC_10",
+      "description": "PM-KISAN: Multiple exclusions triggered (no land + govt employee + paid tax)",
+      "scheme_code": "PM_KISAN",
+      "profile": {
+        "owns_cultivable_land": false,
+        "paid_income_tax_last_year": true,
+        "is_regular_govt_employee": true
+      },
+      "expected_verdict": "INELIGIBLE",
+      "expected_clauses": ["Clause 3.1", "Clause 4(c)", "Clause 4(d)"],
+      "clause_basis": "Violates Clauses 3.1, 4(c), and 4(d)."
+    },
+    {
+      "case_id": "EC_11",
+      "description": "Uzhavar Pathukappu: Age EXACTLY 18 and wetland EXACTLY 2.50 acres",
+      "scheme_code": "TN_UZHAVAR_PATHUKAPPU",
+      "profile": {
+        "age": 18,
+        "wetland_acres": 2.5
+      },
+      "expected_verdict": "ELIGIBLE",
+      "expected_clauses": ["Clause 2.1", "Clause 2.2"],
+      "clause_basis": "Clause 2.1: 18 <= age <= 65; Clause 2.2: wetland <= 2.50 acres (both inclusive)."
+    },
+    {
+      "case_id": "EC_12",
+      "description": "Uzhavar Pathukappu: Age EXACTLY 65 and wetland 2.51 acres (exceeds Clause 2.2 limit)",
+      "scheme_code": "TN_UZHAVAR_PATHUKAPPU",
+      "profile": {
+        "age": 65,
+        "wetland_acres": 2.51
+      },
+      "expected_verdict": "INELIGIBLE",
+      "expected_clauses": ["Clause 2.1", "Clause 2.2"],
+      "clause_basis": "Source PDF Clause 2.2 says 'must hold or lease not more than 2.50 acres of wetland' (2.51 > 2.50)."
+    },
+    {
+      "case_id": "EC_13",
+      "description": "Uzhavar Pathukappu: Age 17 (one year below lower bound)",
+      "scheme_code": "TN_UZHAVAR_PATHUKAPPU",
+      "profile": {
+        "age": 17,
+        "wetland_acres": 1.0
+      },
+      "expected_verdict": "INELIGIBLE",
+      "expected_clauses": ["Clause 2.1", "Clause 2.2"],
+      "clause_basis": "Clause 2.1 requires applicant to be between 18 and 65 years old."
+    },
+    {
+      "case_id": "EC_14",
+      "description": "CMCHIS: Income EXACTLY at Rs. 1,20,000 enhanced ceiling with valid TN ration card",
+      "scheme_code": "TN_CMCHIS",
+      "profile": {
+        "annual_income": 120000,
+        "has_tn_ration_card": true
+      },
+      "expected_verdict": "ELIGIBLE",
+      "expected_clauses": ["Clause 3.1", "Clause 3.2"],
+      "clause_basis": "G.O. 412 Clause 3.1 ('up to Rs. 1,20,000 per annum') + Clause 3.2 (TN Smart Family Card)."
+    },
+    {
+      "case_id": "EC_15",
+      "description": "CMCHIS: Income Rs. 1 above enhanced ceiling (120001) + valid TN ration card",
+      "scheme_code": "TN_CMCHIS",
+      "profile": {
+        "annual_income": 120001,
+        "has_tn_ration_card": true
+      },
+      "expected_verdict": "INELIGIBLE",
+      "expected_clauses": ["Clause 3.1", "Clause 3.2"],
+      "clause_basis": "G.O. 412 Clause 3.1 ceiling is Rs. 1,20,000; Rs. 1,20,001 exceeds it."
+    }
+  ]
+}

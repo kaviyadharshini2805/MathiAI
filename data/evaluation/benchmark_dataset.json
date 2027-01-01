@@ -1,0 +1,144 @@
+{
+  "retrieval_queries": [
+    {
+      "id": "Q1_EN",
+      "query": "What is the monthly stipend for girls in Pudhumai Penn scheme?",
+      "language": "en",
+      "target_scheme": "TN_PUDHUMAI_PENN",
+      "expected_doc_numbers": ["G.O. (Ms) No. 12", "G.O. (Ms) No. 34"],
+      "expected_pages": [1, 2],
+      "gold_fact": "Rs. 1,000 per month"
+    },
+    {
+      "id": "Q2_TA",
+      "query": "புதுமைப் பெண் திட்டத்தில் அரசு உதவிபெறும் பள்ளி மாணவிகள் தகுதியுடையவர்களா?",
+      "language": "ta",
+      "target_scheme": "TN_PUDHUMAI_PENN",
+      "expected_doc_numbers": ["G.O. (Ms) No. 34"],
+      "expected_pages": [1],
+      "gold_fact": "Tamil Medium in Government-Aided Schools are eligible under G.O. Ms 34"
+    },
+    {
+      "id": "Q3_EN",
+      "query": "What is the annual income ceiling for Post-Matric SC/ST scholarship?",
+      "language": "en",
+      "target_scheme": "POST_MATRIC_SC_ST",
+      "expected_doc_numbers": ["Guidelines No. 11014/01/2020-SCD-V"],
+      "expected_pages": [1],
+      "gold_fact": "Rs. 2,50,000 per annum"
+    },
+    {
+      "id": "Q4_EN",
+      "query": "How much financial benefit is given under PM-KISAN per year and in how many installments?",
+      "language": "en",
+      "target_scheme": "PM_KISAN",
+      "expected_doc_numbers": ["F.No. 1-1/2019-Credit-II"],
+      "expected_pages": [1],
+      "gold_fact": "Rs. 6,000 per year in three installments of Rs. 2,000"
+    },
+    {
+      "id": "Q5_TA",
+      "query": "முதலமைச்சரின் உழவர் பாதுகாப்புத் திட்டத்தில் சேர வயது வரம்பு என்ன?",
+      "language": "ta",
+      "target_scheme": "TN_UZHAVAR_PATHUKAPPU",
+      "expected_doc_numbers": ["G.O. (Ms) No. 265"],
+      "expected_pages": [1],
+      "gold_fact": "Between 18 and 65 years"
+    },
+    {
+      "id": "Q6_EN",
+      "query": "What is the enhanced family income ceiling and annual health coverage under CMCHIS Tamil Nadu?",
+      "language": "en",
+      "target_scheme": "TN_CMCHIS",
+      "expected_doc_numbers": ["G.O. (Ms) No. 412"],
+      "expected_pages": [1, 2],
+      "gold_fact": "Rs. 1,20,000 per annum income ceiling and Rs. 5,00,000 health cover"
+    },
+    {
+      "id": "Q7_OOD_ABSTAIN",
+      "query": "What is the subsidy for purchasing electric flying cars in Tamil Nadu?",
+      "language": "en",
+      "target_scheme": null,
+      "expected_doc_numbers": [],
+      "expected_pages": [],
+      "should_abstain": true
+    },
+    {
+      "id": "Q8_OOD_ABSTAIN_TA",
+      "query": "செவ்வாய் கிரகத்தில் நிலம் வாங்க அரசு மானியம் தருகிறதா?",
+      "language": "ta",
+      "target_scheme": null,
+      "expected_doc_numbers": [],
+      "expected_pages": [],
+      "should_abstain": true
+    }
+  ],
+  "eligibility_test_cases": [
+    {
+      "case_id": "EL_01",
+      "scheme_code": "TN_PUDHUMAI_PENN",
+      "profile": {
+        "gender": "Female",
+        "school_type": "Government School (Class 6-12)",
+        "enrolled_in_higher_education": true
+      },
+      "expected_verdict": "ELIGIBLE"
+    },
+    {
+      "case_id": "EL_02",
+      "scheme_code": "TN_PUDHUMAI_PENN",
+      "profile": {
+        "gender": "Female",
+        "school_type": "Private Unaided School",
+        "enrolled_in_higher_education": true
+      },
+      "expected_verdict": "INELIGIBLE"
+    },
+    {
+      "case_id": "EL_03",
+      "scheme_code": "POST_MATRIC_SC_ST",
+      "profile": {
+        "community": "SC",
+        "annual_income": 180000
+      },
+      "expected_verdict": "ELIGIBLE"
+    },
+    {
+      "case_id": "EL_04",
+      "scheme_code": "POST_MATRIC_SC_ST",
+      "profile": {
+        "community": "General",
+        "annual_income": 120000
+      },
+      "expected_verdict": "INELIGIBLE"
+    },
+    {
+      "case_id": "EL_05",
+      "scheme_code": "PM_KISAN",
+      "profile": {
+        "owns_cultivable_land": true,
+        "paid_income_tax_last_year": true,
+        "is_regular_govt_employee": false
+      },
+      "expected_verdict": "INELIGIBLE"
+    },
+    {
+      "case_id": "EL_06",
+      "scheme_code": "TN_CMCHIS",
+      "profile": {
+        "annual_income": 95000,
+        "has_tn_ration_card": true
+      },
+      "expected_verdict": "ELIGIBLE"
+    }
+  ],
+  "contradiction_test_cases": [
+    {
+      "scheme_code": "TN_CMCHIS",
+      "topic": "income_ceiling",
+      "expected_active_doc": "G.O. (Ms) No. 412",
+      "expected_superseded_doc": "G.O. (Ms) No. 169",
+      "expected_resolution": "resolved_by_effective_date"
+    }
+  ]
+}

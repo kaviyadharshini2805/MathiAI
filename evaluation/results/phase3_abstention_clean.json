@@ -1,0 +1,500 @@
+{
+  "metadata": {
+    "timestamp_utc": "2027-01-01T12:58:53.130072+00:00",
+    "protocol": "5-fold stratified CV strictly inside DEV (n=79); single evaluation on held-out TEST (n=26)",
+    "source_scores_csv": "evaluation/results/phase2_abstention_scores.csv",
+    "n_dev_total": 79,
+    "n_dev_in_scope": 49,
+    "n_dev_ood": 30,
+    "n_test_total": 26,
+    "n_test_in_scope": 16,
+    "n_test_ood": 10
+  },
+  "dev_selected_thresholds": {
+    "cosine_fold_thresholds": [
+      0.8325,
+      0.8354,
+      0.8346,
+      0.8367,
+      0.8355
+    ],
+    "cosine_mean_threshold": 0.8349,
+    "reranker_fold_thresholds": [
+      -2.2548,
+      -1.6688,
+      -1.6722,
+      -1.678,
+      -1.5875
+    ],
+    "reranker_mean_threshold": -1.7723,
+    "combined_fold_thresholds": [
+      {
+        "cos": 0.7993,
+        "reranker": -2.1775
+      },
+      {
+        "cos": 0.8211,
+        "reranker": -1.6895
+      },
+      {
+        "cos": 0.836,
+        "reranker": -3.9867
+      },
+      {
+        "cos": 0.8389,
+        "reranker": -3.9972
+      },
+      {
+        "cos": 0.823,
+        "reranker": -2.2711
+      }
+    ],
+    "combined_mean_thresholds": {
+      "cos": 0.8237,
+      "reranker": -2.8244
+    }
+  },
+  "final_dev_cv_results": {
+    "cosine_only": {
+      "n_total": 79,
+      "n_in_scope": 49,
+      "n_ood": 30,
+      "tp": 27,
+      "fp": 4,
+      "fn": 3,
+      "tn": 45,
+      "precision": {
+        "value": 0.871,
+        "ci_low": 0.7407,
+        "ci_high": 0.9706
+      },
+      "recall": {
+        "value": 0.9,
+        "ci_low": 0.7826,
+        "ci_high": 1.0
+      },
+      "f1": {
+        "value": 0.8852,
+        "ci_low": 0.7878,
+        "ci_high": 0.9566
+      },
+      "false_abstention_rate": {
+        "value": 0.0816,
+        "ci_low": 0.0192,
+        "ci_high": 0.1778
+      }
+    },
+    "keyword_only": {
+      "n_total": 79,
+      "n_in_scope": 49,
+      "n_ood": 30,
+      "tp": 1,
+      "fp": 0,
+      "fn": 29,
+      "tn": 49,
+      "precision": {
+        "value": 1.0,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "recall": {
+        "value": 0.0333,
+        "ci_low": 0.0,
+        "ci_high": 0.1154
+      },
+      "f1": {
+        "value": 0.0645,
+        "ci_low": 0.0,
+        "ci_high": 0.2069
+      },
+      "false_abstention_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "reranker_only": {
+      "n_total": 79,
+      "n_in_scope": 49,
+      "n_ood": 30,
+      "tp": 27,
+      "fp": 6,
+      "fn": 3,
+      "tn": 43,
+      "precision": {
+        "value": 0.8182,
+        "ci_low": 0.6896,
+        "ci_high": 0.9429
+      },
+      "recall": {
+        "value": 0.9,
+        "ci_low": 0.7778,
+        "ci_high": 1.0
+      },
+      "f1": {
+        "value": 0.8571,
+        "ci_low": 0.7619,
+        "ci_high": 0.9375
+      },
+      "false_abstention_rate": {
+        "value": 0.1224,
+        "ci_low": 0.0384,
+        "ci_high": 0.2174
+      }
+    },
+    "combined_cosine_reranker": {
+      "n_total": 79,
+      "n_in_scope": 49,
+      "n_ood": 30,
+      "tp": 27,
+      "fp": 6,
+      "fn": 3,
+      "tn": 43,
+      "precision": {
+        "value": 0.8182,
+        "ci_low": 0.6786,
+        "ci_high": 0.9355
+      },
+      "recall": {
+        "value": 0.9,
+        "ci_low": 0.7778,
+        "ci_high": 1.0
+      },
+      "f1": {
+        "value": 0.8571,
+        "ci_low": 0.7547,
+        "ci_high": 0.9375
+      },
+      "false_abstention_rate": {
+        "value": 0.1224,
+        "ci_low": 0.04,
+        "ci_high": 0.2223
+      }
+    },
+    "combined_with_keyword_gate": {
+      "n_total": 79,
+      "n_in_scope": 49,
+      "n_ood": 30,
+      "tp": 27,
+      "fp": 6,
+      "fn": 3,
+      "tn": 43,
+      "precision": {
+        "value": 0.8182,
+        "ci_low": 0.6786,
+        "ci_high": 0.9355
+      },
+      "recall": {
+        "value": 0.9,
+        "ci_low": 0.7778,
+        "ci_high": 1.0
+      },
+      "f1": {
+        "value": 0.8571,
+        "ci_low": 0.7547,
+        "ci_high": 0.9375
+      },
+      "false_abstention_rate": {
+        "value": 0.1224,
+        "ci_low": 0.04,
+        "ci_high": 0.2223
+      }
+    }
+  },
+  "final_held_out_test_results": {
+    "cosine_only": {
+      "n_total": 26,
+      "n_in_scope": 16,
+      "n_ood": 10,
+      "tp": 7,
+      "fp": 1,
+      "fn": 3,
+      "tn": 15,
+      "precision": {
+        "value": 0.875,
+        "ci_low": 0.5714,
+        "ci_high": 1.0
+      },
+      "recall": {
+        "value": 0.7,
+        "ci_low": 0.375,
+        "ci_high": 1.0
+      },
+      "f1": {
+        "value": 0.7778,
+        "ci_low": 0.5,
+        "ci_high": 0.9524
+      },
+      "false_abstention_rate": {
+        "value": 0.0625,
+        "ci_low": 0.0,
+        "ci_high": 0.2143
+      }
+    },
+    "keyword_only": {
+      "n_total": 26,
+      "n_in_scope": 16,
+      "n_ood": 10,
+      "tp": 1,
+      "fp": 0,
+      "fn": 9,
+      "tn": 16,
+      "precision": {
+        "value": 1.0,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "recall": {
+        "value": 0.1,
+        "ci_low": 0.0,
+        "ci_high": 0.3333
+      },
+      "f1": {
+        "value": 0.1818,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      },
+      "false_abstention_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "reranker_only": {
+      "n_total": 26,
+      "n_in_scope": 16,
+      "n_ood": 10,
+      "tp": 7,
+      "fp": 1,
+      "fn": 3,
+      "tn": 15,
+      "precision": {
+        "value": 0.875,
+        "ci_low": 0.5714,
+        "ci_high": 1.0
+      },
+      "recall": {
+        "value": 0.7,
+        "ci_low": 0.375,
+        "ci_high": 1.0
+      },
+      "f1": {
+        "value": 0.7778,
+        "ci_low": 0.5,
+        "ci_high": 0.9565
+      },
+      "false_abstention_rate": {
+        "value": 0.0625,
+        "ci_low": 0.0,
+        "ci_high": 0.2105
+      }
+    },
+    "combined_cosine_reranker": {
+      "n_total": 26,
+      "n_in_scope": 16,
+      "n_ood": 10,
+      "tp": 7,
+      "fp": 1,
+      "fn": 3,
+      "tn": 15,
+      "precision": {
+        "value": 0.875,
+        "ci_low": 0.5714,
+        "ci_high": 1.0
+      },
+      "recall": {
+        "value": 0.7,
+        "ci_low": 0.375,
+        "ci_high": 1.0
+      },
+      "f1": {
+        "value": 0.7778,
+        "ci_low": 0.5,
+        "ci_high": 0.9524
+      },
+      "false_abstention_rate": {
+        "value": 0.0625,
+        "ci_low": 0.0,
+        "ci_high": 0.2143
+      }
+    },
+    "combined_with_keyword_gate": {
+      "n_total": 26,
+      "n_in_scope": 16,
+      "n_ood": 10,
+      "tp": 7,
+      "fp": 1,
+      "fn": 3,
+      "tn": 15,
+      "precision": {
+        "value": 0.875,
+        "ci_low": 0.5714,
+        "ci_high": 1.0
+      },
+      "recall": {
+        "value": 0.7,
+        "ci_low": 0.375,
+        "ci_high": 1.0
+      },
+      "f1": {
+        "value": 0.7778,
+        "ci_low": 0.5,
+        "ci_high": 0.9524
+      },
+      "false_abstention_rate": {
+        "value": 0.0625,
+        "ci_low": 0.0,
+        "ci_high": 0.2143
+      }
+    }
+  },
+  "reranker_recommendation": "DROP reranker — does not clearly improve F1 over cosine_only on DEV CV or held-out TEST, and adds ~60 MB peak RSS + cross-encoder latency.",
+  "reference_phase2_cv_over_all_queries_TEST_NOT_HELD_OUT": {
+    "cosine_only": {
+      "n_total": 105,
+      "n_in_scope": 65,
+      "n_ood": 40,
+      "tp": 34,
+      "fp": 5,
+      "fn": 6,
+      "tn": 60,
+      "precision": {
+        "value": 0.8718,
+        "ci_low": 0.7586,
+        "ci_high": 0.9722
+      },
+      "recall": {
+        "value": 0.85,
+        "ci_low": 0.7316,
+        "ci_high": 0.9512
+      },
+      "f1": {
+        "value": 0.8608,
+        "ci_low": 0.7692,
+        "ci_high": 0.9348
+      },
+      "false_abstention_rate": {
+        "value": 0.0769,
+        "ci_low": 0.0167,
+        "ci_high": 0.1471
+      }
+    },
+    "keyword_only": {
+      "n_total": 105,
+      "n_in_scope": 65,
+      "n_ood": 40,
+      "tp": 2,
+      "fp": 0,
+      "fn": 38,
+      "tn": 65,
+      "precision": {
+        "value": 1.0,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "recall": {
+        "value": 0.05,
+        "ci_low": 0.0,
+        "ci_high": 0.1282
+      },
+      "f1": {
+        "value": 0.0952,
+        "ci_low": 0.0,
+        "ci_high": 0.2273
+      },
+      "false_abstention_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "reranker_only": {
+      "n_total": 105,
+      "n_in_scope": 65,
+      "n_ood": 40,
+      "tp": 34,
+      "fp": 8,
+      "fn": 6,
+      "tn": 57,
+      "precision": {
+        "value": 0.8095,
+        "ci_low": 0.6774,
+        "ci_high": 0.9286
+      },
+      "recall": {
+        "value": 0.85,
+        "ci_low": 0.7332,
+        "ci_high": 0.9512
+      },
+      "f1": {
+        "value": 0.8293,
+        "ci_low": 0.7353,
+        "ci_high": 0.9167
+      },
+      "false_abstention_rate": {
+        "value": 0.1231,
+        "ci_low": 0.0461,
+        "ci_high": 0.203
+      }
+    },
+    "combined_cosine_reranker": {
+      "n_total": 105,
+      "n_in_scope": 65,
+      "n_ood": 40,
+      "tp": 32,
+      "fp": 5,
+      "fn": 8,
+      "tn": 60,
+      "precision": {
+        "value": 0.8649,
+        "ci_low": 0.75,
+        "ci_high": 0.9697
+      },
+      "recall": {
+        "value": 0.8,
+        "ci_low": 0.6737,
+        "ci_high": 0.9167
+      },
+      "f1": {
+        "value": 0.8312,
+        "ci_low": 0.7333,
+        "ci_high": 0.9153
+      },
+      "false_abstention_rate": {
+        "value": 0.0769,
+        "ci_low": 0.0167,
+        "ci_high": 0.1406
+      }
+    },
+    "combined_with_keyword_gate": {
+      "n_total": 105,
+      "n_in_scope": 65,
+      "n_ood": 40,
+      "tp": 32,
+      "fp": 5,
+      "fn": 8,
+      "tn": 60,
+      "precision": {
+        "value": 0.8649,
+        "ci_low": 0.75,
+        "ci_high": 0.9697
+      },
+      "recall": {
+        "value": 0.8,
+        "ci_low": 0.6737,
+        "ci_high": 0.9167
+      },
+      "f1": {
+        "value": 0.8312,
+        "ci_low": 0.7333,
+        "ci_high": 0.9153
+      },
+      "false_abstention_rate": {
+        "value": 0.0769,
+        "ci_low": 0.0167,
+        "ci_high": 0.1406
+      }
+    }
+  },
+  "pr_curve_png": "evaluation/results/phase3_abstention_clean_pr.png"
+}
