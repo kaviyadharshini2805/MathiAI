@@ -1,5 +1,8 @@
+import logging
 import os
 from typing import List, Dict, Any, Optional
+
+logger = logging.getLogger(__name__)
 
 # NumPy 2.0 compatibility patch for ChromaDB 0.4.x
 import numpy as np
@@ -104,6 +107,14 @@ class ChromaVectorService:
             metadatas=metadatas
         )
 
+    def health_check(self) -> Dict[str, Any]:
+        try:
+            count = self.collection.count()
+            return {"ready": count > 0, "chunk_count": int(count), "collection": self.collection.name}
+        except Exception as exc:
+            logger.warning("ChromaDB health check failed: %s", exc)
+            return {"ready": False, "chunk_count": 0, "error": "vector_store_unavailable"}
+
     def search(
         self,
         query: str,
@@ -112,6 +123,16 @@ class ChromaVectorService:
         prefer_active: bool = True,
         apply_clause_supersession: bool = True,
     ) -> List[VectorSearchResult]:
+        if not query or not query.strip():
+            return []
+        try:
+            if self.collection.count() == 0:
+                logger.warning("Vector collection '%s' is empty; returning no results.", self.collection.name)
+                return []
+        except Exception as exc:
+            logger.error("Failed checking vector collection state: %s", exc)
+            return []
+
         query_embedding = self.embedder.embed_query(query)
         fetch_k = max(top_k, 20) if (prefer_active and apply_clause_supersession) else top_k
         
@@ -137,10 +158,9 @@ class ChromaVectorService:
                 where=chroma_where
             )
         except Exception as e:
-            results = self.collection.query(
-                query_embeddings=[query_embedding],
-                n_results=fetch_k
-            )
+            # Never silently drop prefer_active / superseded filter on failure
+            logger.error("ChromaDB query failed (prefer_active=%s): %s", prefer_active, e)
+            return []
 
         search_results: List[VectorSearchResult] = []
         if not results or not results["ids"] or not results["ids"][0]:

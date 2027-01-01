@@ -48,6 +48,15 @@ class Settings(BaseSettings):
     # Embeddings & Models
     EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
     DEVICE: str = os.getenv("DEVICE", "cpu")
+    HF_HOME: Optional[str] = None
+    HF_HUB_OFFLINE: bool = True
+    HF_MAX_RETRIES: int = 3
+
+    # RAG Safety Bounds
+    MAX_QUERY_LENGTH: int = 2000
+    MAX_CONTEXT_CHARS_PER_PASSAGE: int = 1200
+    MAX_TOTAL_CONTEXT_CHARS: int = 6000
+    LOG_LEVEL: str = "INFO"
     
     # LLM Settings
     LLM_PROVIDER: str = os.getenv("LLM_PROVIDER", "gemini")  # "gemini", "openai", "mock"

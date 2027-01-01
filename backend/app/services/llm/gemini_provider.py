@@ -26,5 +26,5 @@ class GeminiProvider(BaseLLMProvider):
         if not self.is_active:
             raise RuntimeError("Gemini model is not configured properly.")
         prompt = build_citizen_prompt(query, retrieved_passages, response_lang=response_lang)
-        response = self.model.generate_content(prompt)
+        response = self.model.generate_content(prompt, request_options={"timeout": 20})
         return response.text.strip()

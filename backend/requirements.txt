@@ -1,15 +1,13 @@
-# Pinned runtime & test dependencies for the Government Schemes Assistant backend
-# Generated from pip freeze (filtered to app/test packages only)
+# Pinned runtime & test dependencies for the MathiAI backend
+# Unused pins (bcrypt, passlib, openai) removed; argon2-cffi handles password hashing.
+# Note: google-generativeai works today but emits a deprecation notice recommending google-genai.
 argon2-cffi==25.1.0
-bcrypt==4.0.1
 chromadb==0.4.22
 fastapi==0.139.0
 google-generativeai==0.8.6
 httpx==0.28.1
 matplotlib==3.11.0
 numpy==2.4.6
-openai==2.44.0
-passlib==1.7.4
 pydantic-settings==2.14.2
 pydantic==2.13.4
 pypdf==7.1.0

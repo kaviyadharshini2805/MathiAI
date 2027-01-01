@@ -1,24 +1,41 @@
+from contextlib import asynccontextmanager
+import logging
 import os
-from fastapi import FastAPI
+
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from sqlalchemy import text
+
 from app.config import settings
+from app.core.logging_config import configure_logging
 from app.core.rate_limit import RateLimitMiddleware
-from app.db.session import Base, engine
+from app.db.session import Base, SessionLocal, engine
 import app.models  # noqa: F401 — ensure all ORM tables are registered
 from app.api.v1 import (
+    admin,
     auth,
-    schemes,
     chat,
-    eligibility,
     contradictions,
     documents,
+    eligibility,
+    schemes,
     user_documents,
-    admin
 )
 
-Base.metadata.create_all(bind=engine)
+configure_logging(settings.LOG_LEVEL)
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info("Starting %s v%s", settings.PROJECT_NAME, settings.VERSION)
+    Base.metadata.create_all(bind=engine)
+    yield
+    logger.info("Graceful shutdown complete for %s", settings.PROJECT_NAME)
+    engine.dispose()
+
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -30,8 +47,16 @@ app = FastAPI(
     ),
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     docs_url=f"{settings.API_V1_STR}/docs",
-    redoc_url=f"{settings.API_V1_STR}/redoc"
+    redoc_url=f"{settings.API_V1_STR}/redoc",
+    lifespan=lifespan,
 )
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+    return JSONResponse(status_code=500, content={"detail": "Internal server error."})
+
 
 # CORS Middleware — restricted to explicitly configured origins
 app.add_middleware(
@@ -69,6 +94,27 @@ if os.path.exists(static_dir):
     def serve_frontend():
         return FileResponse(os.path.join(static_dir, "index.html"))
 
+
 @app.get("/health")
 def health_check():
-    return {"status": "healthy"}
+    """Readiness check validating database connectivity, embedder, and vector store."""
+    db_ok = False
+    try:
+        with SessionLocal() as db:
+            db.execute(text("SELECT 1"))
+            db_ok = True
+    except Exception as exc:
+        logger.warning("Database health check failed: %s", exc)
+
+    vs_status = chat.chat_service.vector_service.health_check()
+    emb_ready = bool(getattr(chat.chat_service.vector_service.embedder, "ready", False))
+    all_ok = db_ok and emb_ready and vs_status.get("ready", False)
+    payload = {
+        "status": "healthy" if all_ok else "degraded",
+        "checks": {
+            "database": "ok" if db_ok else "unavailable",
+            "embedding_model": "ok" if emb_ready else "unavailable",
+            "vector_store": vs_status,
+        },
+    }
+    return JSONResponse(status_code=200 if all_ok else 503, content=payload)

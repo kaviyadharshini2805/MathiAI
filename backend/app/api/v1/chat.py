@@ -16,20 +16,22 @@ def send_message(
     db: Session = Depends(get_db),
     current_user: Optional[User] = Depends(get_current_user)
 ):
-    result = chat_service.process_query(
-        db=db,
-        query=payload.query,
-        conversation_id=payload.conversation_id,
-        preferred_language=payload.preferred_language,
-        scheme_filter=payload.scheme_filter
-    )
-
-    # If authenticated, associate user_id with conversation
-    if current_user and result.conversation_id:
-        convo = db.query(Conversation).filter(Conversation.id == result.conversation_id).first()
-        if convo and not convo.user_id:
-            convo.user_id = current_user.id
-            db.commit()
+    try:
+        result = chat_service.process_query(
+            db=db,
+            query=payload.query,
+            conversation_id=payload.conversation_id,
+            preferred_language=payload.preferred_language,
+            scheme_filter=payload.scheme_filter,
+            user_id=current_user.id if current_user else None,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except PermissionError as exc:
+        code = 401 if not current_user else 403
+        raise HTTPException(status_code=code, detail=str(exc))
 
     return ChatResponse(
         conversation_id=result.conversation_id,

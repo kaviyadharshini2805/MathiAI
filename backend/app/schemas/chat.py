@@ -1,11 +1,26 @@
-from typing import List, Optional, Dict, Any
-from pydantic import BaseModel
+from typing import List, Literal, Optional
+from pydantic import BaseModel, Field, field_validator
 
 class ChatRequest(BaseModel):
-    query: str
-    conversation_id: Optional[str] = None
-    preferred_language: Optional[str] = None  # "ta", "en", "hi"
-    scheme_filter: Optional[str] = None       # e.g., "TN_PUDHUMAI_PENN"
+    query: str = Field(..., min_length=1, max_length=2000)
+    conversation_id: Optional[str] = Field(None, max_length=64)
+    preferred_language: Optional[Literal["ta", "en", "hi"]] = None
+    scheme_filter: Optional[str] = Field(None, max_length=64, pattern=r"^[A-Z0-9_]+$")
+
+    @field_validator("query")
+    @classmethod
+    def _strip_non_empty(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Query must not be empty or whitespace only.")
+        return cleaned
+
+    @field_validator("scheme_filter", mode="before")
+    @classmethod
+    def _empty_filter_to_none(cls, v):
+        if isinstance(v, str) and not v.strip():
+            return None
+        return v
 
 class ClaimResponse(BaseModel):
     claim_text: str

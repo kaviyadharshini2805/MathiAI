@@ -64,9 +64,20 @@ def get_document_details(document_id: str, db: Session = Depends(get_db)):
         "chunks_count": len(doc.chunks)
     }
 
+from pathlib import Path
+
+DOCUMENTS_ROOT = (Path(__file__).resolve().parents[4] / "data" / "documents").resolve()
+
 @router.get("/{document_id}/pdf")
 def get_pdf_file(document_id: str, db: Session = Depends(get_db)):
     doc = db.query(GovernmentDocument).filter(GovernmentDocument.id == document_id).first()
-    if not doc or not doc.file_path or not os.path.exists(doc.file_path):
+    if not doc or not doc.file_path:
         raise HTTPException(status_code=404, detail="PDF file not found on server")
-    return FileResponse(doc.file_path, media_type="application/pdf", filename=os.path.basename(doc.file_path))
+    target = Path(doc.file_path).resolve()
+    try:
+        target.relative_to(DOCUMENTS_ROOT)
+    except ValueError:
+        raise HTTPException(status_code=403, detail="Invalid document path")
+    if not target.exists():
+        raise HTTPException(status_code=404, detail="PDF file not found on server")
+    return FileResponse(str(target), media_type="application/pdf", filename=target.name)
