@@ -1,7 +1,7 @@
 import uuid
-from datetime import datetime
 from sqlalchemy import Column, DateTime, Integer, String, Text
 from app.db.session import Base
+from app.models.utils import utcnow
 
 
 class ClauseSupersession(Base):
@@ -23,4 +23,4 @@ class ClauseSupersession(Base):
     new_clause_ref = Column(String(128), nullable=False)
     relation_type = Column(String(64), nullable=False, default="amended_in_part")
     citation_note = Column(Text, nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utcnow)

@@ -1,7 +1,7 @@
 import uuid
-from datetime import datetime
 from sqlalchemy import Column, DateTime, ForeignKey, Integer, String
 from app.db.session import Base
+from app.models.utils import utcnow
 
 
 class UserDocument(Base):
@@ -15,4 +15,4 @@ class UserDocument(Base):
     content_type = Column(String(128), nullable=False)
     file_size_bytes = Column(Integer, nullable=False)
     sha256_hash = Column(String(64), nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utcnow)

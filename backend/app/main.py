@@ -31,7 +31,9 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Starting %s v%s", settings.PROJECT_NAME, settings.VERSION)
-    Base.metadata.create_all(bind=engine)
+    if settings.AUTO_CREATE_TABLES:
+        logger.warning("AUTO_CREATE_TABLES=True: running Base.metadata.create_all() (use Alembic in production).")
+        Base.metadata.create_all(bind=engine)
     yield
     logger.info("Graceful shutdown complete for %s", settings.PROJECT_NAME)
     engine.dispose()
@@ -58,6 +60,23 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
     return JSONResponse(status_code=500, content={"detail": "Internal server error."})
 
 
+@app.middleware("http")
+async def security_headers_middleware(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; "
+        "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com; "
+        "img-src 'self' data:; "
+        "connect-src 'self';"
+    )
+    return response
+
+
 # CORS Middleware — restricted to explicitly configured origins
 app.add_middleware(
     CORSMiddleware,
@@ -67,12 +86,13 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 
-# Rate Limiting Middleware (in-memory, single-process)
+# Rate Limiting Middleware (Redis if REDIS_URL set, else single-process in-memory)
 app.add_middleware(
     RateLimitMiddleware,
     api_prefix=settings.API_V1_STR,
     auth_limit_per_min=settings.RATE_LIMIT_AUTH_PER_MIN,
     chat_limit_per_min=settings.RATE_LIMIT_CHAT_PER_MIN,
+    redis_url=settings.REDIS_URL,
 )
 
 # API Routers

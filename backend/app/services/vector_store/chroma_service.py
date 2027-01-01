@@ -1,3 +1,4 @@
+import json
 import logging
 import os
 from typing import List, Dict, Any, Optional
@@ -91,9 +92,60 @@ class ChromaVectorService:
             metadata={"hnsw:space": "cosine"}
         )
 
+        self.persist_dir = persist_dir
+        self.col_name = col_name
+        self._verify_or_init_index_metadata()
+
+    def _meta_path(self) -> str:
+        return os.path.join(self.persist_dir, f"{self.col_name}.index_meta.json")
+
+    def _verify_or_init_index_metadata(self) -> None:
+        """
+        Persists (model_name, dimension, normalize) alongside the vector index and
+        fails fast on mismatch between ingestion and retrieval models.
+        """
+        expected = {
+            "model_name": str(self.embedder.model_name),
+            "dimension": int(self.embedder.dimension),
+            "normalize": True,
+        }
+        path = self._meta_path()
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8") as f:
+                existing = json.load(f)
+            if (
+                existing.get("dimension") != expected["dimension"]
+                or existing.get("normalize") != expected["normalize"]
+                or existing.get("model_name") != expected["model_name"]
+            ):
+                raise RuntimeError(
+                    f"Vector index embedding mismatch for '{self.col_name}': "
+                    f"index expects {existing}, active embedder is {expected}."
+                )
+        elif os.path.isdir(self.persist_dir):
+            try:
+                if self.collection.count() > 0:
+                    with open(path, "w", encoding="utf-8") as f:
+                        json.dump(expected, f, indent=2)
+            except Exception as exc:
+                logger.warning("Could not write index metadata file: %s", exc)
+
     def add_chunks(self, chunks_data: List[Dict[str, Any]]):
         if not chunks_data:
             return
+        os.makedirs(self.persist_dir, exist_ok=True)
+        path = self._meta_path()
+        if not os.path.exists(path):
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "model_name": str(self.embedder.model_name),
+                        "dimension": int(self.embedder.dimension),
+                        "normalize": True,
+                    },
+                    f,
+                    indent=2,
+                )
 
         ids = [c["id"] for c in chunks_data]
         documents = [c["text"] for c in chunks_data]

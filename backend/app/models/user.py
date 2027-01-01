@@ -1,7 +1,7 @@
 import uuid
-from datetime import datetime
-from sqlalchemy import Column, String, DateTime, Enum
+from sqlalchemy import Column, String, DateTime
 from app.db.session import Base
+from app.models.utils import utcnow
 
 class User(Base):
     __tablename__ = "users"
@@ -12,4 +12,4 @@ class User(Base):
     full_name = Column(String(255), nullable=False)
     role = Column(String(32), default="citizen", nullable=False)  # "citizen", "admin"
     preferred_language = Column(String(10), default="ta", nullable=False)  # "ta", "en", "hi"
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utcnow)

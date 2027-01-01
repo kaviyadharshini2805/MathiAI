@@ -157,7 +157,7 @@ def test_api_endpoints():
     from app.api.v1.admin import get_system_stats
 
     # 1. Schemes list
-    schemes = list_schemes(None, None, None, db)
+    schemes = list_schemes(None, None, None, 50, 0, db)
     assert len(schemes) >= 6
 
     # 2. Scheme detail

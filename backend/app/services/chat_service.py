@@ -93,6 +93,7 @@ class ChatService:
         preferred_language: Optional[str] = None,
         scheme_filter: Optional[str] = None,
         user_id: Optional[str] = None,
+        anon_session_id: Optional[str] = None,
     ) -> ChatPipelineResult:
         cleaned_query = (query or "").strip()
         if not cleaned_query:
@@ -116,6 +117,8 @@ class ChatService:
             elif user_id is not None:
                 # Authenticated users may not hijack/adopt an anonymous conversation by ID
                 raise PermissionError("Not authorized to modify an anonymous conversation.")
+            elif convo.anon_session_id and convo.anon_session_id != anon_session_id:
+                raise PermissionError("Not authorized to access this anonymous conversation.")
 
         # 3. Optional cross-lingual query expansion
         expanded_query = (
@@ -145,6 +148,7 @@ class ChatService:
                 db=db,
                 convo=convo,
                 user_id=user_id,
+                anon_session_id=anon_session_id if not user_id else None,
                 cleaned_query=cleaned_query,
                 detected_lang=detected_lang,
                 target_lang=target_lang,
@@ -193,6 +197,7 @@ class ChatService:
                 db=db,
                 convo=convo,
                 user_id=user_id,
+                anon_session_id=anon_session_id if not user_id else None,
                 cleaned_query=cleaned_query,
                 detected_lang=detected_lang,
                 target_lang=target_lang,
@@ -239,6 +244,7 @@ class ChatService:
             db=db,
             convo=convo,
             user_id=user_id,
+            anon_session_id=anon_session_id if not user_id else None,
             cleaned_query=cleaned_query,
             detected_lang=detected_lang,
             target_lang=target_lang,
@@ -264,12 +270,18 @@ class ChatService:
         abstention_missing: Optional[str],
         verified_claims: List[VerifiedClaimResult],
         citations: List[Dict[str, Any]],
+        anon_session_id: Optional[str] = None,
     ) -> ChatPipelineResult:
         """Persists conversation, user message, assistant message, and claims in one transaction."""
         try:
             if convo is None:
                 title = cleaned_query[:60] + ("..." if len(cleaned_query) > 60 else "")
-                convo = Conversation(title=title, language=target_lang, user_id=user_id)
+                convo = Conversation(
+                    title=title,
+                    language=target_lang,
+                    user_id=user_id,
+                    anon_session_id=anon_session_id if not user_id else None,
+                )
                 db.add(convo)
                 db.flush()
 

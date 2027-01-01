@@ -1,8 +1,8 @@
 import uuid
-from datetime import datetime
 from sqlalchemy import Column, String, Text, Boolean, DateTime
 from sqlalchemy.orm import relationship
 from app.db.session import Base
+from app.models.utils import utcnow
 
 class Scheme(Base):
     __tablename__ = "schemes"
@@ -21,8 +21,8 @@ class Scheme(Base):
     benefit_summary_en = Column(Text, nullable=False)
     benefit_summary_ta = Column(Text, nullable=False)
     application_mode = Column(String(64), default="Online")
-    is_active = Column(Boolean, default=True)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    is_active = Column(Boolean, default=True, index=True)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
 
     # Relationships
     documents = relationship("GovernmentDocument", back_populates="scheme", cascade="all, delete-orphan")

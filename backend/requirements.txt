@@ -1,6 +1,7 @@
 # Pinned runtime & test dependencies for the MathiAI backend
 # Unused pins (bcrypt, passlib, openai) removed; argon2-cffi handles password hashing.
 # Note: google-generativeai works today but emits a deprecation notice recommending google-genai.
+alembic==1.20.0
 argon2-cffi==25.1.0
 chromadb==0.4.22
 fastapi==0.139.0

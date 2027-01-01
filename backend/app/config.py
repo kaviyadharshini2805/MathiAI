@@ -13,9 +13,13 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     ALGORITHM: str = "HS256"
 
-    # Rate Limiting (in-memory, single-process)
+    # Rate Limiting (uses Redis when REDIS_URL is set, else single-process in-memory)
     RATE_LIMIT_AUTH_PER_MIN: int = 10
     RATE_LIMIT_CHAT_PER_MIN: int = 30
+    REDIS_URL: Optional[str] = None
+    ANON_COOKIE_SECURE: bool = False
+    # Strictly False in production — use `alembic upgrade head` for schema changes
+    AUTO_CREATE_TABLES: bool = False
 
     @field_validator("SECRET_KEY")
     @classmethod
@@ -62,7 +66,7 @@ class Settings(BaseSettings):
     LLM_PROVIDER: str = os.getenv("LLM_PROVIDER", "gemini")  # "gemini", "openai", "mock"
     GEMINI_API_KEY: Optional[str] = os.getenv("GEMINI_API_KEY", None)
     OPENAI_API_KEY: Optional[str] = os.getenv("OPENAI_API_KEY", None)
-    LLM_MODEL_NAME: str = os.getenv("LLM_MODEL_NAME", "gemini-1.5-flash")
+    LLM_MODEL_NAME: str = os.getenv("LLM_MODEL_NAME", "gemini-2.0-flash")
     
     # Cross-lingual & Retriever flags (default stays MiniLM until approved)
     USE_CROSS_LINGUAL_GLOSSARY: bool = True

@@ -1,6 +1,8 @@
 import hashlib
+import logging
 import os
 import re
+import tempfile
 import uuid
 from pathlib import Path
 from typing import List
@@ -13,6 +15,7 @@ from app.api.deps import get_current_user, get_db
 from app.models.user import User
 from app.models.user_document import UserDocument
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/my-documents", tags=["Private User Documents"])
 
 ROOT_DIR = Path(__file__).resolve().parents[4]
@@ -107,21 +110,41 @@ async def upload_my_document(
     user_dir = (USER_DOCS_DIR / current_user.id).resolve()
     user_dir.mkdir(parents=True, exist_ok=True)
     dest = _user_file_path(current_user.id, stored_filename)
-    dest.write_bytes(content)
+    tmp_path = None
+    moved = False
+    try:
+        # Atomic temp-file write -> replace -> DB commit with rollback cleanup
+        with tempfile.NamedTemporaryFile(dir=str(user_dir), prefix=".upload_", suffix=".tmp", delete=False) as tf:
+            tmp_path = Path(tf.name)
+            tf.write(content)
+            tf.flush()
+            os.fsync(tf.fileno())
+        os.replace(str(tmp_path), str(dest))
+        moved = True
 
-    record = UserDocument(
-        id=doc_id,
-        user_id=current_user.id,
-        original_filename=safe_name,
-        stored_filename=stored_filename,
-        content_type=expected_mime,
-        file_size_bytes=len(content),
-        sha256_hash=sha256,
-    )
-    db.add(record)
-    db.commit()
-    db.refresh(record)
-    return _serialize(record)
+        record = UserDocument(
+            id=doc_id,
+            user_id=current_user.id,
+            original_filename=safe_name,
+            stored_filename=stored_filename,
+            content_type=expected_mime,
+            file_size_bytes=len(content),
+            sha256_hash=sha256,
+        )
+        db.add(record)
+        db.commit()
+        db.refresh(record)
+        return _serialize(record)
+    except HTTPException:
+        raise
+    except Exception:
+        db.rollback()
+        if moved and dest.exists():
+            dest.unlink(missing_ok=True)
+        elif tmp_path and tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+        logger.exception("Atomic document upload failed; rolled back DB and disk.")
+        raise HTTPException(status_code=500, detail="Failed to store document safely.")
 
 
 @router.get("/{doc_id}/download")
@@ -159,8 +182,16 @@ def delete_my_document(
         raise HTTPException(status_code=403, detail="Access denied to this document")
 
     path = _user_file_path(doc.user_id, doc.stored_filename)
+    try:
+        db.delete(doc)
+        db.commit()
+    except Exception:
+        db.rollback()
+        logger.exception("Failed deleting document metadata; rolled back.")
+        raise HTTPException(status_code=500, detail="Failed to delete document.")
     if path.exists():
-        path.unlink()
-    db.delete(doc)
-    db.commit()
+        try:
+            path.unlink()
+        except OSError as exc:
+            logger.warning("Deleted DB row %s but failed removing file: %s", doc_id, exc)
     return {"deleted": True, "id": doc_id}

@@ -1,8 +1,10 @@
 from typing import List, Optional
-from datetime import date
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
+
 
 class DocumentBrief(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: str
     title: str
     document_number: str
@@ -14,10 +16,10 @@ class DocumentBrief(BaseModel):
     authority_issuer: str
     total_pages: int
 
-    class Config:
-        from_attributes = True
 
 class RuleBrief(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: str
     rule_name: str
     rule_category: str
@@ -30,10 +32,10 @@ class RuleBrief(BaseModel):
     source_page: int
     clause_reference: Optional[str] = None
 
-    class Config:
-        from_attributes = True
 
 class SchemeResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: str
     code: str
     title_en: str
@@ -50,8 +52,6 @@ class SchemeResponse(BaseModel):
     application_mode: str
     is_active: bool
 
-    class Config:
-        from_attributes = True
 
 class SchemeDetailResponse(SchemeResponse):
     documents: List[DocumentBrief]

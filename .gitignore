@@ -26,6 +26,8 @@ node_modules/
 dist/
 .DS_Store
 
-# IDE
+# IDE & stray local folders
 .vscode/
 .idea/
+MathiAI/
+models/clip-vit-base-patch32/
